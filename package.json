@@ -1,0 +1,19 @@
+{
+  "name": "maisonax-telegram-mini-app",
+  "version": "12.3.0",
+  "private": true,
+  "description": "MAISONAX — проверка договоров (РФ/РА) как Telegram Mini App: поддержка, панель администратора, оплата Telegram Stars",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && node server.js",
+    "demo": "node build.js && SEED_DEMO=1 node server.js",
+    "test": "node tools/selftest.js",
+    "preview": "node tools/bot-preview.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
