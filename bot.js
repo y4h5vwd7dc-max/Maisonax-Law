@@ -185,6 +185,9 @@ module.exports = function createBot(o) {
   const app = (text, hash, style) => https ? Object.assign({ text, web_app: { url: WEBAPP_URL + (hash ? '#' + hash : '') } }, style ? { style } : {}) : null;
   const cb = (text, data, style) => Object.assign({ text, callback_data: data }, style ? { style } : {});
   const url = (text, href) => ({ text, url: href });
+  // клавиатура команды: понятные подписи вместо /queue, /stats…
+  const STAFF_BTN = { '📥 Очередь обращений': '/queue', '📊 Сводка за сегодня': '/stats', '🟢 Моя смена': '/shift', '↩️ Выйти из ответа': '/leave', '❓ Как отвечать': '/help' };
+  const staffKb = () => ({ keyboard: [[{ text: '📥 Очередь обращений' }, { text: '📊 Сводка за сегодня' }], [{ text: '🟢 Моя смена' }, { text: '↩️ Выйти из ответа' }], [o.WEBAPP_URL && /^https:/.test(o.WEBAPP_URL) ? { text: '⚙️ Панель администратора', web_app: { url: o.WEBAPP_URL + '#admin' } } : { text: '❓ Как отвечать' }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: 'Ответ клиенту или выберите действие' });
   const kb = rows => ({ inline_keyboard: rows.map(r => r.filter(Boolean)).filter(r => r.length) });
   const replyKb = l => ({ keyboard: [[{ text: tx(l, 'b_op') }, { text: tx(l, 'b_tickets') }], [{ text: tx(l, 'b_help') }, { text: tx(l, 'b_lang') }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: tx(l, 'kb_ph') });
   const stripStyle = m => m && m.inline_keyboard ? { inline_keyboard: m.inline_keyboard.map(r => r.map(b => { const c = Object.assign({}, b); delete c.style; return c; })) } : m;
@@ -480,7 +483,7 @@ module.exports = function createBot(o) {
     if (u.blocked && !staff) return send(m.chat.id, tx(l, 'blocked'));
     let text = (m.text || '').trim();
     if (!text && m.caption && !m.photo && !m.document && !m.voice && !m.video) text = m.caption.trim();
-    const k = BTN_TEXT[text]; const cmd = k === 'b_op' ? '/operator' : k === 'b_tickets' ? '/tickets' : k === 'b_help' ? '/help' : k === 'b_lang' ? '/lang' : (/^\/\w+/.exec(text) || [''])[0].split('@')[0];
+    const k = BTN_TEXT[text]; const cmd = staff && STAFF_BTN[text] ? STAFF_BTN[text] : k === 'b_op' ? '/operator' : k === 'b_tickets' ? '/tickets' : k === 'b_help' ? '/help' : k === 'b_lang' ? '/lang' : (/^\/\w+/.exec(text) || [''])[0].split('@')[0];
     if (cmd === '/start') {
       const arg = text.split(/\s+/)[1] || '';
       if (/^ref_\d+$/.test(arg)) { const r = core.applyRef(D, u, arg.slice(4)); if (r) { save(); await handleFx([{ t: 'ref', uid: r.id, newId: u.id }]); } }
@@ -488,9 +491,9 @@ module.exports = function createBot(o) {
       if (arg === 'faq') return send(u.id, tx(l, 'faq_h'), faqList(l));
       await send(m.chat.id, (D.settings.welcome ? `⚖️ <b>MAISONAX</b>\n\n${esc(D.settings.welcome)}` : tx(l, 'welcome')), startKb(l, staff));
       if (arg === 'operator') return callOperator(u, '');
-      return send(m.chat.id, tx(l, 'menu_on'), staff ? { keyboard: [[{ text: '/queue' }, { text: '/stats' }], [{ text: '/shift' }, { text: '/leave' }]], resize_keyboard: true, is_persistent: true } : replyKb(l));
+      return send(m.chat.id, staff ? '🎧 <b>Меню команды внизу</b>\n\n📥 <b>Очередь обращений</b> — кто ждёт ответа\n📊 <b>Сводка за сегодня</b> — обращения, оплаты, новые клиенты\n🟢 <b>Моя смена</b> — получать новые обращения или нет\n↩️ <b>Выйти из ответа</b> — перестать писать клиенту\n⚙️ <b>Панель администратора</b> — всё управление в приложении' : tx(l, 'menu_on'), staff ? staffKb() : replyKb(l));
     }
-    if (cmd === '/help') return send(m.chat.id, staff ? `🎧 <b>Команда MAISONAX</b>\n\n/queue — очередь обращений\n/stats — сводка\n/shift — на смене или нет\n/leave — выйти из режима ответа\n\n<b>Как отвечать клиенту из бота</b>\n• ответьте (reply) на карточку обращения, или\n• нажмите «✍️ Отвечать здесь» — дальше всё, что вы пишете, уходит клиенту` : tx(l, 'help'), kb([[app(staff ? '📊 Панель администратора' : tx(l, 'b_open'), staff ? 'admin' : '', 'primary')], staff ? [] : [cb(tx(l, 'b_op'), 'op:call')]]));
+    if (cmd === '/help') return send(m.chat.id, staff ? `🎧 <b>Как работать в боте</b>\n\n📥 <b>Очередь обращений</b> — список клиентов, которые ждут ответа\n📊 <b>Сводка за сегодня</b> — обращения, оплаты, новые клиенты\n🟢 <b>Моя смена</b> — включить или выключить получение новых обращений\n↩️ <b>Выйти из ответа</b> — перестать писать текущему клиенту\n\n<b>Как ответить клиенту</b>\n• нажмите «✍️ Отвечать здесь» под карточкой обращения — дальше всё, что вы напишете, уйдёт клиенту;\n• или ответьте (reply) прямо на карточку.\n\nВсё остальное — в «⚙️ Панели администратора».` : tx(l, 'help'), kb([[app(staff ? '📊 Панель администратора' : tx(l, 'b_open'), staff ? 'admin' : '', 'primary')], staff ? [] : [cb(tx(l, 'b_op'), 'op:call')]]));
     if (cmd === '/lang') return send(m.chat.id, tx(l, 'lang_pick'), langKb());
     if (cmd === '/pricing') return sendPricing(u.id, l);
     if (cmd === '/faq') return send(u.id, tx(l, 'faq_h'), faqList(l));
