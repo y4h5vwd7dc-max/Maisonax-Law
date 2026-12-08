@@ -1342,7 +1342,7 @@ html.tma .hero-cta .hero-btn,html.tma .btn,html.tma .btn2{min-height:40px}
 .tnote.on{color:var(--md);border-color:var(--md);background:color-mix(in srgb,var(--md) 12%,var(--panel))}
 .tcompose{padding-bottom:.6rem}
 html.kbd #tmaTabs{display:none}
-html.kbd .tsheet{bottom:0}
+html.kbd .tsheet{bottom:var(--kb,0px)}
 /* действия оператора */
 .tcmp{padding:.7rem .8rem}
 .tacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:.55rem}
@@ -2269,7 +2269,7 @@ html.tma dialog#tmaFill[open]{width:min(calc(100vw - 24px),620px)!important;max-
 .hai-go,.hai-mic{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:13px;font-size:14.5px;font-weight:650;cursor:pointer}
 .hai-go{border:0;background:linear-gradient(180deg,#E9C766,#C9A43A);color:#14100A}
 .hai-mic{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
-.hai-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.hai-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;margin-top:8px}
 .hai-q button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--mute);font-size:11.5px;font-weight:600;cursor:pointer;min-width:0}
 .hai-q button svg{color:var(--acc)}
 .hai-q button span{max-width:100%;text-align:center;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2279,6 +2279,27 @@ html.tma .ai-ans ul{list-style:disc!important}html.tma .ai-ans ol{list-style:dec
 @media(max-width:370px){#tmaTabs button{font-size:9.3px}#tmaTabs button svg{width:21px;height:21px}}
 .ai-new{display:flex;justify-content:center;margin-top:14px}.ai-new button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:transparent;color:var(--mute);font-size:12.5px;font-weight:600;cursor:pointer}
 #shAI .tsht h2{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}#shAI .tsht small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#shAI .ai-q{max-width:34%}
+.hai-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:14px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.hai-seg button{min-height:34px;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hai-seg button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 32%,transparent)}
+.hai-sub{margin:9px 2px 0!important;font-size:12.5px!important;line-height:1.4!important;color:var(--mute);max-width:none!important}
+.ai-hub{width:100%;max-width:560px;margin-top:22px;text-align:left}
+.ai-hub-h{margin:0 2px 10px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ai-hc{padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);transition:border-color .2s,background .2s}
+.ai-hc+.ai-hc{margin-top:8px}
+.ai-hc.on{border-color:color-mix(in srgb,var(--acc) 38%,transparent);background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+.ai-hc-t{display:flex;align-items:center;gap:11px}
+.ai-hc-t>span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.ai-hc-t b{display:block;font-size:14.5px;color:var(--ink)}
+.ai-hc-t small{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
+.ai-hc ul{margin:10px 0 0;padding:0;list-style:none!important;display:flex;flex-direction:column;gap:5px}
+.ai-hc li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.45;color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
+.ai-hc li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.ai-hc-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.ai-hc-a button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent);color:var(--ink);font-size:12.5px;font-weight:650;cursor:pointer}
+.ai-ban.ping{animation:aiPing .9s ease 2}
+@keyframes aiPing{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(min-width:900px){.ai-hub{max-width:820px}.ai-hub>.ai-hub-h{text-align:center}.ai-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ai-hub>.ai-hub-h{grid-column:1/-1;margin-bottom:0}.ai-hc+.ai-hc{margin-top:0}.ai-hc{display:flex;flex-direction:column}.ai-hc-a{margin-top:auto;padding-top:11px}}
 </style>
 </head>
 <body class="min-h-screen" id="top"><a class="mx-skip" href="#mxMain">Перейти к содержимому</a><noscript><div style="padding:1rem;text-align:center;background:#7f1d1d;color:#fff">Для работы сервиса нужен включённый JavaScript.</div></noscript>
@@ -4333,7 +4354,7 @@ loadMe();
   ];
   const answer = q => { q = q.toLowerCase(); const h = KB.find(k => k[0].test(q)); const t = h ? h[1]() : 'Пока не уверена, что поняла вопрос. Я могу помочь со стоимостью, балансом, входом, анализом договора, проверкой организации и документами. Выберите тему ниже или переформулируйте.'; return typeof mxTx === 'function' ? mxTx(t) : t; };
   async function bot(t, c) { busy = true; const d = typing(); await wait(500 + Math.min(1400, t.length * 14)); d.remove(); add(t); setChips(c || MAIN); busy = false; if (!win.classList.contains('open')) { badge.textContent = (+badge.textContent || 0) + 1; badge.style.display = ''; } }
-  async function send(t) { t = t.trim(); if (!t || busy) return; add(t, true); inp.value = ''; chips.innerHTML = ''; await bot(answer(t)); }
+  async function send(t) { t = t.trim(); if (!t) return; inp.value = ''; for (let i = 0; busy && i < 60; i++) await wait(100); /* сообщение во время ответа не теряется */ add(t, true); inp.value = ''; chips.innerHTML = ''; await bot(answer(t)); }
   async function open() { win.classList.add('open'); badge.style.display = 'none'; badge.textContent = '0'; setTimeout(() => inp.focus({ preventScroll: true }), 300);
     if (!started) { started = true; await bot('Здравствуйте! Меня зовут Мира, я виртуальный помощник (бот) MAISONAX: отвечаю по готовым подсказкам, я не юрист. Подскажу по стоимости, балансу, анализу и документам. С чего начнём?'); } }
   $('#chatFab').onclick = () => win.classList.contains('open') ? win.classList.remove('open') : open();
@@ -5710,6 +5731,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
 (function () {
   const D = window.MX_I18N_DATA; if (!D) return;
   const R = [
+    ['ИИ-юрист отвечает сразу, оператор — в живом чате', 'The AI lawyer replies instantly, an operator in a live chat', 'ԻԻ իրավաբանը պատասխանում է անմիջապես, օպերատորը՝ կենդանի չատում'], ['ИИ-юрист — ответит сразу', 'AI lawyer — instant answers', 'ԻԻ իրավաբան՝ անմիջական պատասխան'], ['Консультации, документы, разбор договора · 24/7', 'Consultations, documents, contract review · 24/7', 'Խորհրդատվություն, փաստաթղթեր, պայմանագրի վերլուծություն · 24/7'], ['ИИ-юрист и живой оператор', 'AI lawyer and a live operator', 'ԻԻ իրավաբան և կենդանի օպերատոր'],
     ['Сервисы', 'Tools', 'Գործիքներ'], ['ИИ-юрист', 'AI lawyer', 'Իրավաբան'],
     ['Шаг 1 из 4 · выберите тип договора', 'Step 1 of 4 · pick a contract type', 'Քայլ 1/4 · ընտրեք պայմանագրի տեսակը'], ['Шаг 2 из 4 · текст или файл договора', 'Step 2 of 4 · contract text or file', 'Քայլ 2/4 · պայմանագրի տեքստ կամ ֆայլ'],
     ['Шаг 3 из 4 · что нарушено и сколько вернуть', 'Step 3 of 4 · what is violated and how much to recover', 'Քայլ 3/4 · ինչ է խախտված և որքան վերադարձնել'], ['Шаг 4 из 4 · готовые документы', 'Step 4 of 4 · ready documents', 'Քայլ 4/4 · պատրաստ փաստաթղթեր'],
@@ -6596,7 +6618,8 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       }
       if (R('GET', 'admin/tickets')) {
         const st = body.status || 'live'; let list = db.tickets.slice();
-        if (!['live', 'mine', 'all', 'waiting', 'active', 'closed'].includes(st)) return err(400, 'bad status');
+        if (!['live', 'mine', 'all', 'waiting', 'active', 'closed', 'none'].includes(st)) return err(400, 'bad status');
+        if (st === 'none') list = []; // только счётчики — для значка очереди
         if (st === 'live') list = list.filter(t => t.status !== 'closed');
         else if (st === 'mine') list = list.filter(t => t.assignee === u.id && t.status !== 'closed');
         else if (st !== 'all') list = list.filter(t => t.status === st);
@@ -6881,10 +6904,11 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     <div id="tmaWall"><div><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="52 12 22 12"/><path d="M14 33V17l10 10 10-10v16" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="wallH"></h2><p class="tmute" id="wallP"></p></div></div>
     <dialog id="tmaDlg" aria-labelledby="tdH"><div class="tdbox"><span class="tdi" aria-hidden="true"></span><h3 id="tdH"></h3><p id="tdP"></p><div class="tdbtns"><button type="button" class="tdno" id="tdNo">Отмена</button><button type="button" class="tdok" id="tdOk">OK</button></div></div></dialog>`);
 
-  function confirmBox(title, text, okLabel, danger) {
+  function confirmBox(title, text, okLabel, danger, long) {
     return new Promise(res => {
-      if (W && ver('6.2')) return W.showPopup({ title: tr(title).slice(0, 64), message: tr(text).slice(0, 256), buttons: [{ id: 'ok', type: danger ? 'destructive' : 'default', text: tr(okLabel || 'OK') }, { type: 'cancel' }] }, id => res(id === 'ok'));
-      const d = Q('#tmaDlg'); Q('#tdH').textContent = title; Q('#tdP').textContent = text; Q('#tdOk').textContent = okLabel || 'OK'; Q('#tdOk').classList.toggle('danger', !!danger); d.classList.toggle('danger', !!danger); 
+      // длинный текст — в своём окне: системное окно Telegram обрезает сообщение до 256 символов
+      if (W && ver('6.2') && !long && String(tr(text)).length <= 256) try { return W.showPopup({ title: tr(title).slice(0, 64), message: tr(text).slice(0, 256), buttons: [{ id: 'ok', type: danger ? 'destructive' : 'default', text: tr(okLabel || 'OK') }, { type: 'cancel' }] }, id => res(id === 'ok')); } catch (e) { /* окно Telegram уже открыто — покажем своё */ }
+      const d = Q('#tmaDlg'); if (d.open) d.close(); Q('#tdH').textContent = title; Q('#tdP').textContent = text; Q('#tdOk').textContent = okLabel || 'OK'; Q('#tdOk').classList.toggle('danger', !!danger); d.classList.toggle('danger', !!danger); 
       const done = v => { d.close(); res(v); }; d.oncancel = e => { e.preventDefault(); done(false); }; d.onclick = e => { if (e.target === d) done(false); }; Q('#tdOk').onclick = () => done(true); Q('#tdNo').onclick = () => done(false); d.showModal();
     });
   }
@@ -6909,7 +6933,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       ${st ? `<label class="msw"><span>${svg('headset', 18)}Я на смене — получаю новые обращения</span><input type="checkbox" id="mShift" ${u.onShift !== false ? 'checked' : ''}></label>
       <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Клиенты')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
       <div class="msec">Разделы</div>
-      ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор')}
+      ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор')}
       ${mr('cases', 'case', 'Мои дела', 'Сроки ответа на претензию')}
       ${mr('plans', 'gem', 'Тарифы и оплата', 'Базовый, PRO / Суд, Бизнес')}
       ${S.health && S.health.botName ? mr('invite', 'users', 'Пригласить друга', u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой') : ''}
@@ -7025,20 +7049,20 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
   const ST_N = { waiting: 'Ждёт оператора', active: 'Оператор в чате', closed: 'Закрыто' };
   const ROOT = {};
   ROOT.support = {
-    title: 'Поддержка', sub: 'Мира отвечает сразу, оператор — в живом чате',
+    title: 'Поддержка', sub: 'ИИ-юрист отвечает сразу, оператор — в живом чате',
     async render(b) {
       const j = await api('GET', 'tickets'); S.unread = j.tickets.filter(t => t.unread).length; badges();
       const open = j.tickets.find(t => t.status !== 'closed'), rest = j.tickets.filter(t => t !== open);
       b.innerHTML = `${open ? `<button class="tlive" data-tk="${open.id}"><span class="tlive-h"><i class="pulse ${open.status}"></i>${open.status === 'waiting' ? 'Ждём оператора' : 'Оператор в чате'}<em>#T${open.id}</em></span><span class="trow">${open.status === 'active' ? ava(open.assigneeName, open.assigneePhoto) : `<span class="tav">${svg('headset', 18)}</span>`}<span class="grow"><b data-noi18n>${E(open.status === 'active' ? open.assigneeName : open.subject)}</b><span class="tmute" data-noi18n>${E(((open.msgs.filter(m => m.from !== 'system').pop() || {}).text || '').slice(0, 80))}</span></span>${open.unread ? `<i class="tcnt">${open.unread}</i>` : svg('chev', 18)}</span></button>` : ''}
         <div class="tcard tcta"><div class="trow"><span class="tav l">${svg('headset', 24)}</span><div class="grow"><h3>Живой оператор</h3><div class="tmute">${j.open ? 'Подключится в течение нескольких минут' : 'Сейчас нерабочее время — ответим в рабочие часы'}</div></div></div>
           <button class="btn w-full mt-3" data-s="call">${svg('headset', 18)} ${open ? 'Открыть диалог' : 'Позвать оператора'}</button></div>
-        <button class="titem" data-s="mira"><span class="tav">${svg('bot', 18)}</span><span class="grow"><b>Мира — виртуальный помощник</b><span class="tmute">Ответит сразу: тарифы, анализ, документы</span></span>${svg('chev', 18)}</button>
+        <button class="titem" data-s="ai"><span class="tav">${svg('ai', 18)}</span><span class="grow"><b>ИИ-юрист — ответит сразу</b><span class="tmute">Консультации, документы, разбор договора · 24/7</span></span>${svg('chev', 18)}</button>
         ${rest.length ? `<div class="msec" style="margin-top:1.1rem">История обращений</div><div class="tlist">${rest.map(t => `<button class="titem" data-tk="${t.id}"><span class="grow"><b data-noi18n>${E(t.subject)}</b><span class="tmute">#T${t.id} · ${E(t.catName)} · ${ago(t.updatedAt)}</span></span>${t.rating ? `<span class="tpill gold" data-noi18n>${'★'.repeat(t.rating)}</span>` : `<span class="tpill closed">${ST_N.closed}</span>`}</button>`).join('')}</div>` : ''}
         <div class="msec" style="margin-top:1.1rem">Частые вопросы</div><div class="tchips faq">${['Это заменяет юриста?', 'Сколько это стоит?', 'Где хранятся мои данные?', 'Как отправить претензию?'].map(q => `<button type="button" data-s="faq"><span>${q}</span></button>`).join('')}</div>
         <p class="tmute" style="margin-top:1rem">Можно писать и прямо боту в Telegram — команда /operator. Ответы оператора приходят и сюда, и сообщением от бота.</p>`;
       b.onclick = e => {
         const s = e.target.closest('[data-s]'), t = e.target.closest('[data-tk]'); if (!s && !t) return; H.tap();
-        if (s && s.dataset.s === 'mira') { hideSheets(); Q('#chatFab').click(); syncTG(); }
+        if (s && s.dataset.s === 'ai') { if (window.MXAI) MXAI.mode('consult'); ST.ai = []; showSheet('ai'); }
         if (s && s.dataset.s === 'faq') { hideSheets(); go('#secFaq'); }
         if (s && s.dataset.s === 'call') push('support', open ? chatView(open.id, false) : newTicketView());
         if (t) push('support', chatView(+t.dataset.tk, false));
@@ -7246,7 +7270,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
         <div class="tcard"><h3>Доступ</h3><div class="tbtns" style="justify-content:flex-start">${acc.join('') || (S.mode === 'server' && S.staff ? '<span class="tpill gold">Доступ сотрудника — всё открыто</span>' : '<span class="tmute">Бесплатный диагноз. Документы — по тарифу.</span>')}</div><button class="btn mt-3 w-full" data-pf="plans">Тарифы и оплата</button></div>
         ${S.staff ? `<button class="mrow" type="button" data-pf="admin">${svg('shield', 18)}<span><b>Панель администратора</b><small>${u.role === 'admin' ? 'Статистика, обращения, пользователи, настройки' : 'Обращения пользователей'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="cases">${svg('case', 18)}<span><b>Мои дела</b><small>${cases.length ? 'Дел: ' + cases.length + ' · сроки ответа на претензию' : 'Сохраните дело после аудита'}</small></span>${svg('chev', 16)}</button>
-        <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор'}</small></span>${svg('chev', 16)}</button>
+        <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор'}</small></span>${svg('chev', 16)}</button>
         ${S.health && S.health.botName ? `<button class="mrow" type="button" data-pf="invite">${svg('users', 18)}<span><b>Пригласить друга</b><small>${u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="menu">${svg('gear', 18)}<span><b>Настройки</b><small>Язык, страна, уведомления</small></span>${svg('chev', 16)}</button>
         <button class="mrow" type="button" data-pf="wipe">${svg('trash', 18)}<span><b class="tdanger" style="border:0">Удалить мои данные на устройстве</b><small>Черновик, дела, настройки</small></span></button>
@@ -8847,6 +8871,10 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
   // ── тексты ──
   const TX = {
     ru: {
+      hub: { person: ['Для физлиц', 'Доступная юридическая помощь 24/7', ['Консультация в любой ситуации с конкретными шагами', 'Проверка договора на скрытые платежи', 'Заявления, жалобы и письма за минуту', 'На связи круглосуточно'], [['consult', 'Задать вопрос'], ['check', 'Проверить договор'], ['draft:complaint', 'Написать жалобу']]],
+        lawyer: ['Для юристов', 'Позиция с анализом практики за минуты', ['Аргументированная позиция со ссылками на законы и практику', 'Краткое резюме объёмных текстов', 'Договоры, заявления и иски по форме', 'Обезличивание для безопасного обмена'], [['position', 'Правовая позиция'], ['summary', 'Выжимка'], ['draft:lawsuit', 'Составить иск'], ['anon', 'Обезличить']]],
+        business: ['Для бизнеса', 'Меньше рутины, быстрее решения', ['Консультации по правовым вопросам компании', 'Ключевое из длинных текстов', 'Деловая переписка: письма и ответы', 'Оценка коммерческих рисков и решения'], [['risks', 'Оценить риски'], ['draft:letter', 'Деловое письмо'], ['summary', 'Выжимка']]] },
+      hubH: 'Кому поможет ИИ-юрист', waitPrev: 'Дождитесь ответа на предыдущий вопрос', timeout: 'Сервер долго не отвечает. Проверьте связь и повторите.', stopped: 'Ответ остановлен',
       title: 'ИИ-юрист', sub: 'Право РФ и РА · ответы со ссылками на закон',
       modes: {
         consult: ['Консультация', 'Ответ на правовой вопрос: нормы, практика, пошаговые действия.', ['Банк навязал страховку при кредите. Как вернуть деньги?', 'Работодатель не выплатил расчёт при увольнении. Что делать?', 'Сосед затопил квартиру и отказывается платить. Как взыскать ущерб?'], 'Опишите ситуацию: что случилось, когда, какие суммы и документы есть'],
@@ -8870,7 +8898,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       limitH: 'Лимит на сегодня исчерпан', limitP: 'Он обновится завтра. В тарифах больше вопросов в день.', plans: 'Тарифы',
       demoH: 'ИИ-ответы работают в Telegram', demoP: 'Откройте MAISONAX в боте — там ИИ-юрист отвечает. Обезличивание работает и здесь.',
       offH: 'ИИ-юрист скоро заработает', offP: 'Администратор ещё не подключил ИИ. Пока доступно обезличивание и проверка договоров.',
-      consentH: 'Запрос обработает ИИ', consentP: 'Текст вопроса и документа будет передан для ответа в Anthropic (модель Claude). По условиям Anthropic данные из API не используются для обучения. Личные данные можно скрыть переключателем «Скрыть личные данные от ИИ».', agree: 'Согласен', cancel: 'Отмена',
+      consentH: 'Запрос обработает ИИ', consentP: 'Вопрос и документ передаются в Anthropic (модель Claude) только для ответа и не используются для обучения. ФИО, паспорт, адреса и телефоны можно скрыть переключателем «Скрыть личные данные от ИИ».', agree: 'Согласен', cancel: 'Отмена',
       needDoc: 'Приложите документ', needText: 'Напишите вопрос', reattach: 'Документ нужно приложить заново — он не хранится после закрытия приложения.',
       tooBig: 'Файл больше 15 МБ — сожмите его или разделите', bad: 'Не удалось прочитать файл', reading: 'Читаю файл…', ocrRun: 'Распознаю текст на устройстве…',
       scanWarn: 'Это скан: скрыть данные до отправки нельзя — ИИ увидит документ целиком. Отправить?', send2: 'Отправить',
@@ -8885,6 +8913,10 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       err: 'Не удалось получить ответ', net: 'Нет связи. Ответ продолжит готовиться — откройте этот экран позже.',
     },
     en: {
+      hub: { person: ['For individuals', 'Affordable legal help 24/7', ['A consultation for any situation with concrete steps', 'Contract check for hidden fees', 'Applications, complaints and letters in a minute', 'Available around the clock'], [['consult', 'Ask a question'], ['check', 'Check a contract'], ['draft:complaint', 'Write a complaint']]],
+        lawyer: ['For lawyers', 'A position with case-law analysis in minutes', ['A reasoned position with references to statutes and case law', 'Short summaries of long texts', 'Contracts, applications and lawsuits in proper form', 'Anonymisation for safe sharing'], [['position', 'Legal position'], ['summary', 'Summary'], ['draft:lawsuit', 'Draft a lawsuit'], ['anon', 'Anonymise']]],
+        business: ['For business', 'Less routine, faster decisions', ['Consultations on company legal issues', 'Key points from long texts', 'Business correspondence: letters and replies', 'Commercial risk assessment and solutions'], [['risks', 'Assess risks'], ['draft:letter', 'Business letter'], ['summary', 'Summary']]] },
+      hubH: 'Who the AI lawyer helps', waitPrev: 'Wait for the answer to the previous question', timeout: 'The server is taking too long. Check the connection and try again.', stopped: 'Answer stopped',
       title: 'AI lawyer', sub: 'Russian and Armenian law · answers with legal references',
       modes: {
         consult: ['Consultation', 'An answer to a legal question: rules, case law, step-by-step actions.', ['The bank forced insurance on my loan. How do I get the money back?', 'My employer did not pay my final settlement. What should I do?', 'A neighbour flooded my flat and refuses to pay. How do I recover damages?'], 'Describe the situation: what happened, when, amounts and documents'],
@@ -8923,6 +8955,10 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       err: 'Could not get an answer', net: 'No connection. The answer keeps being prepared — reopen this screen later.',
     },
     hy: {
+      hub: { person: ['Քաղաքացիների համար', 'Մատչելի իրավական օգնություն 24/7', ['Խորհրդատվություն ցանկացած իրավիճակում', 'Պայմանագրի ստուգում թաքնված վճարների համար', 'Դիմումներ, բողոքներ և նամակներ մեկ րոպեում', 'Կապի մեջ ենք շուրջօրյա'], [['consult', 'Հարց տալ'], ['check', 'Ստուգել պայմանագիրը'], ['draft:complaint', 'Գրել բողոք']]],
+        lawyer: ['Իրավաբանների համար', 'Դիրքորոշում պրակտիկայի վերլուծությամբ', ['Հիմնավորված դիրքորոշում օրենքի և պրակտիկայի հղումներով', 'Ծավալուն տեքստերի համառոտագիր', 'Պայմանագրեր, դիմումներ, հայցեր', 'Անանունացում անվտանգ փոխանակման համար'], [['position', 'Դիրքորոշում'], ['summary', 'Համառոտագիր'], ['draft:lawsuit', 'Կազմել հայց'], ['anon', 'Անանունացում']]],
+        business: ['Բիզնեսի համար', 'Քիչ ռուտին, արագ որոշումներ', ['Խորհրդատվություն ընկերության իրավական հարցերով', 'Հիմնականը երկար տեքստերից', 'Գործնական նամակագրություն', 'Առևտրային ռիսկերի գնահատում'], [['risks', 'Գնահատել ռիսկերը'], ['draft:letter', 'Գործնական նամակ'], ['summary', 'Համառոտագիր']]] },
+      hubH: 'Ում կօգնի ԻԻ իրավաբանը', waitPrev: 'Սպասեք նախորդ հարցի պատասխանին', timeout: 'Սերվերը երկար չի պատասխանում։ Ստուգեք կապը և կրկնեք։', stopped: 'Պատասխանը կանգնեցված է',
       title: 'ԻԻ իրավաբան', sub: 'ՌԴ և ՀՀ իրավունք · պատասխաններ օրենքի հղումներով',
       modes: {
         consult: ['Խորհրդատվություն', 'Պատասխան իրավական հարցին՝ նորմեր, պրակտիկա, քայլ առ քայլ գործողություններ։', ['Բանկը վարկի հետ պարտադրել է ապահովագրություն։ Ինչպե՞ս վերադարձնել գումարը', 'Գործատուն աշխատանքից ազատելիս չի վճարել վերջնահաշվարկը։ Ի՞նչ անել', 'Հարևանը ջրով լցրել է բնակարանը և չի վճարում։ Ինչպե՞ս բռնագանձել վնասը'], 'Նկարագրեք իրավիճակը՝ ինչ է եղել, երբ, ինչ գումարներ և փաստաթղթեր կան'],
@@ -9129,7 +9165,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     B = b; F = f; b.classList.add('ai-b'); f.classList.add('ai-f');
     paintBody(); paintFoot(); loadQuota();
     if (st.busy && st.busy.mode === st.mode) follow();
-    setTimeout(() => { const box = B && B.querySelector('.ai-thread'); if (box) scrollEnd(true); }, 30);
+    setTimeout(toPlace, 30);
   }
   function paintBody() {
     if (!B) return; const l = L(), m = st.mode, M = l.modes[m], t = thread();
@@ -9141,11 +9177,23 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     if (m === 'anon') opts += `<label class="ai-tg"><input type="checkbox" data-orgs${st.orgs ? ' checked' : ''}><i></i><span>${E(l.orgs)}</span></label>`;
     const intro = !t.length ? `<div class="ai-intro"><span class="ai-ii">${svg(m, 26)}</span><h3>${E(M[0])}</h3><p>${E(M[1])}</p>${COST[m] ? `<small class="ai-cost">${E(l.cost2)}</small>` : ''}
       ${(NEED_DOC[m] || m === 'translate' || m === 'anon' || m === 'ocr') && !st.docs[m] ? `<button type="button" class="ai-drop" data-a="attach">${svg('up', 22)}<b>${E(l.drop)}</b><small>${E(l.dropSub)}</small></button>` : ''}
-      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}</div>` : '';
+      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}${m === 'consult' ? hubHtml() : ''}</div>` : '';
     const banner = mode() !== 'server' && m !== 'anon' ? `<div class="ai-ban">${svg('lock', 18)}<span><b>${E(l.demoH)}</b>${E(l.demoP)}</span></div>` : mode() === 'server' && health().ai === false && m !== 'anon' ? `<div class="ai-ban">${svg('spark', 18)}<span><b>${E(l.offH)}</b>${E(l.offP)}</span></div>` : '';
     B.innerHTML = `${modes}<div class="ai-opts">${opts}</div>${banner}<div class="ai-thread" aria-live="polite">${intro}${t.map(msgHtml).join('')}</div>${t.length ? `<div class="ai-new"><button type="button" data-a="new">${svg('new', 15)}${E(l.clear)}</button></div><p class="ai-disc">${E(l.disc)}</p>` : ''}`;
     B.onclick = onBody; B.onchange = onChange;
-    const on = B.querySelector('.ai-modes .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const on = B.querySelector('.ai-modes .on'), row = B.querySelector('.ai-modes'); if (on && row) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+  }
+  const AUD_IC = { person: 'consult', lawyer: 'position', business: 'risks' };
+  function hubHtml() {
+    const l = L();
+    return `<div class="ai-hub"><div class="ai-hub-h">${E(l.hubH)}</div>${['person', 'lawyer', 'business'].map(k => { const h = l.hub[k]; return `<div class="ai-hc${st.aud === k ? ' on' : ''}"><div class="ai-hc-t"><span>${svg(AUD_IC[k], 19)}</span><div><b>${E(h[0])}</b><small>${E(h[1])}</small></div></div><ul>${h[2].map(x => `<li>${E(x)}</li>`).join('')}</ul><div class="ai-hc-a">${h[3].map(a => `<button type="button" data-go="${a[0]}" data-au="${k}">${E(a[1])}</button>`).join('')}</div></div>`; }).join('')}</div>`;
+  }
+  // переход из карточек «для кого»: режим, вид документа и стиль ответа
+  function go(g, au) {
+    if (au) { st.aud = au; LS.set('mx_ai_aud', au); }
+    if (g === 'check') { const t = T0(); try { t.hideSheets(); t.setView('check'); } catch (e) {} return; }
+    const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); }
+    setMode(m); const ta = F && F.querySelector('[data-in]'); if (ta && !NEED_DOC[m] && m !== 'anon') setTimeout(() => ta.focus(), 60);
   }
   function msgHtml(x, i) {
     const l = L();
@@ -9190,18 +9238,19 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     if (el.matches('[data-orgs]')) { st.orgs = el.checked; haptic(); }
   }
   function onBody(e) {
-    const a = e.target.closest('[data-am],[data-aud],[data-dt],[data-ex],[data-a],a[data-href]'); if (!a) return;
+    const a = e.target.closest('[data-am],[data-aud],[data-dt],[data-ex],[data-go],[data-a],a[data-href]'); if (!a) return;
     if (a.matches('a[data-href]')) { e.preventDefault(); const u = a.dataset.href; try { if (W && W.openLink) W.openLink(u); else window.open(u, '_blank', 'noopener'); } catch (er) {} return; }
     haptic();
     if (a.dataset.am) return setMode(a.dataset.am);
-    if (a.dataset.aud) { st.aud = a.dataset.aud; LS.set('mx_ai_aud', st.aud); B.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', x === a)); return; }
+    if (a.dataset.go) return go(a.dataset.go, a.dataset.au);
+    if (a.dataset.aud) { st.aud = a.dataset.aud; LS.set('mx_ai_aud', st.aud); B.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', x === a)); B.querySelectorAll('.ai-hc').forEach((c, j) => c.classList.toggle('on', ['person', 'lawyer', 'business'][j] === st.aud)); return; }
     if (a.dataset.dt) { st.docType = a.dataset.dt; LS.set('mx_ai_doct', st.docType); B.querySelectorAll('[data-dt]').forEach(x => x.setAttribute('aria-pressed', x === a)); return; }
     if (a.dataset.ex != null) { const ta = F.querySelector('[data-in]'); ta.value = a.dataset.ex; (st.draft = st.draft || {})[st.mode] = ta.value; grow(ta); ta.focus(); return; }
     const k = a.dataset.a, i = +a.dataset.i, x = thread()[i];
     if (k === 'attach') return F.querySelector('[data-file]').click();
     if (k === 'detach') { delete st.docs[st.mode]; paintFoot(); paintBody(); return; }
     if (k === 'send') return send();
-    if (k === 'stop') { if (st.busy) st.busy.stop = true; return; }
+    if (k === 'stop') { const b = st.busy; if (!b) return; b.stop = true; if (!b.id) { b.msg.pending = false; b.msg.err = L().stopped; b.msg.retry = true; st.busy = null; paintBody(); paintFoot(); } return; }
     if (k === 'mic') return mic();
     if (k === 'retry') { const t = thread(); const lastU = [...t].reverse().find(m => m.role === 'user'); t.splice(t.length - 1, 1); if (lastU) { t.splice(t.lastIndexOf(lastU), 1); const ta = F.querySelector('[data-in]'); ta.value = lastU.content || ''; } paintBody(); return send(); }
     if (k === 'plans') { const t = T0(); try { t.hideSheets(); t.setView('pricing'); } catch (er) {} return; }
@@ -9213,10 +9262,12 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     if (k === 'key') { download(new Blob(['﻿' + x.items.map(r => r.token + '\t' + r.value).join('\n')], { type: 'text/plain;charset=utf-8' }), fname((x.file || 'MAISONAX') + '_key', 'txt')); return; }
     if (k === 'speak') return speak(i, x);
   }
+  // пустой диалог — с начала экрана, с сообщениями — к последнему
+  function toPlace() { if (!B) return; if (thread().length) scrollEnd(true); else B.scrollTop = 0; }
   function setMode(m) {
     if (!MODES.includes(m)) return; stopMic(); st.mode = m; LS.set('mx_ai_mode', m); paintBody(); paintFoot();
     const hd = B && B.closest('.tsheet') && B.closest('.tsheet').querySelector('.tsht h2'); void hd;
-    if (st.busy && st.busy.mode === m) follow(); setTimeout(() => scrollEnd(true), 20);
+    if (st.busy && st.busy.mode === m) follow(); setTimeout(toPlace, 20);
   }
   async function attach(fl) {
     const l = L(), m = st.mode;
@@ -9228,18 +9279,18 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
   async function consent() {
     if (LS.get('mx_ai_ok', false)) return true;
     const l = L(), t = T0();
-    const ok = t.confirmBox ? await t.confirmBox(l.consentH, l.consentP, l.agree) : confirm(l.consentP);
+    let ok = false; try { ok = t.confirmBox ? await t.confirmBox(l.consentH, l.consentP, l.agree, false, true) : confirm(l.consentP); } catch (e) { ok = false; }
     if (ok) LS.set('mx_ai_ok', true); return ok;
   }
   async function send() {
     const l = L(), m = st.mode, ta = F && F.querySelector('[data-in]'), q = (ta ? ta.value : '').trim(), d = st.docs[m];
-    if (st.busy) { say(l.think[0]); return; }
+    if (st.busy) { say(st.busy.mode === m ? l.think[0] : l.waitPrev); haptic('bad'); return; }
     if (NEED_DOC[m] && !d) { const t = thread(); if (m === 'chat' && t.length) { say(l.reattach); } else say(l.needDoc); F.querySelector('[data-file]').click(); return; }
     if (!q && !d) { say(l.needText); ta && ta.focus(); return; }
     if (m === 'ocr' && d.kind === 'text') { say(l.needDoc); return; }
     stopMic();
     if (m === 'anon') return runAnon(q, d);
-    if (mode() !== 'server' || health().ai === false) { paintBody(); haptic('bad'); scrollEnd(true); return; }
+    if (mode() !== 'server' || health().ai === false) { paintBody(); haptic('bad'); say(mode() !== 'server' ? l.demoH : l.offH); const bn = B && B.querySelector('.ai-ban'); if (bn) { bn.classList.remove('ping'); void bn.offsetWidth; bn.classList.add('ping'); B.scrollTop = 0; } return; }
     if (!(await consent())) return;
     // что уходит на сервер: с обезличиванием — текст с метками; скан без текстового слоя — только с подтверждением
     let docOut = null, sentQ = q, items = [];
@@ -9248,7 +9299,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
         let txt = d.text;
         if (txt == null && (d.kind === 'pdf' || d.kind === 'image')) txt = await textOf(d).catch(() => '');
         if (txt) { const sep = '\n⁣⁣\n', r = MXAnon.anonymize(txt + sep + q, { lang: lang() }), cut = r.text.lastIndexOf(sep.trim()); docOut = { text: r.text.slice(0, cut).trim(), name: d.name }; sentQ = r.text.slice(cut + sep.trim().length).trim(); items = r.items; }
-        else { const t = T0(); const ok = t.confirmBox ? await t.confirmBox(l.consentH, l.scanWarn, l.send2) : confirm(l.scanWarn); if (!ok) return; docOut = { mime: d.mime, data: d.data, name: d.name }; }
+        else { const t = T0(); let ok = false; try { ok = t.confirmBox ? await t.confirmBox(l.consentH, l.scanWarn, l.send2, false, true) : confirm(l.scanWarn); } catch (e) {} if (!ok) return; docOut = { mime: d.mime, data: d.data, name: d.name }; }
       } else docOut = d.data && (m === 'ocr' || d.text == null) ? { mime: d.mime, data: d.data, name: d.name } : { text: d.text, name: d.name };
       if (docOut.data == null && docOut.text == null) { // большой PDF без base64: берём текст
         const txt = await textOf(d).catch(() => ''); if (!txt) { say(l.tooBig); return; } docOut = { text: txt, name: d.name };
@@ -9268,7 +9319,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     st.busy = { mode: m, msg: am, items: allItems, voice: st.voiceAsked }; st.voiceAsked = false;
     paintBody(); paintFoot(); scrollEnd(true);
     let r;
-    try { r = await api('POST', 'ai/start', body); }
+    try { r = await Promise.race([api('POST', 'ai/start', body), sleep(80e3).then(() => { throw Object.assign(new Error(l.timeout), { status: 0 }); })]); if (am.err) return; }
     catch (e) {
       am.pending = false; am.err = e.message || l.err; am.code = e.status === 429 ? 'limit' : ''; am.retry = e.status !== 429 && e.status !== 503; st.busy = null;
       if (e.status === 429) { loadQuota(); }
@@ -9384,11 +9435,18 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
 
   // ── карточка на главной ──
   function home() {
-    const h = Q('#hAI'); if (!h) return; const l = L();
+    const h = Q('#hAI'); if (!h) return; const l = L(), au = ['person', 'lawyer', 'business'].includes(st.aud) ? st.aud : 'person', hb = l.hub[au];
     h.innerHTML = `<div class="hai"><div class="hai-t"><span class="hai-i">${svg('spark', 22)}</span><div><b>${E(l.home[0])}</b><small>${E(l.home[1])}</small></div></div>
       <div class="hai-a"><button type="button" class="hai-go" data-ai="consult">${svg('consult', 18)}<span>${E(l.home[2])}</span></button><button type="button" class="hai-mic" data-ai="voice" aria-label="${E(l.home[3])}">${svg('mic', 18)}<span>${E(l.home[3])}</span></button></div>
-      <div class="hai-q">${Object.entries(l.homeQ).map(([k, v]) => `<button type="button" data-ai="${k}">${svg(k, 16)}<span>${E(v)}</span></button>`).join('')}</div></div>`;
-    h.onclick = e => { const b = e.target.closest('[data-ai]'); if (!b) return; e.stopPropagation(); haptic(); const k = b.dataset.ai; open(k === 'voice' ? 'consult' : k); if (k === 'voice') setTimeout(() => F && mic(), 350); };
+      <div class="hai-seg" role="tablist">${['person', 'lawyer', 'business'].map(k => `<button type="button" role="tab" data-hau="${k}" aria-selected="${k === au}">${E(l.hub[k][0])}</button>`).join('')}</div>
+      <p class="hai-sub">${E(hb[1])}</p>
+      <div class="hai-q">${hb[3].map(x => `<button type="button" data-hgo="${x[0]}">${svg(x[0].split(':')[0] === 'check' ? 'summary' : x[0].split(':')[0], 16)}<span>${E(x[1])}</span></button>`).join('')}</div></div>`;
+    h.onclick = e => {
+      const b = e.target.closest('[data-ai],[data-hau],[data-hgo]'); if (!b) return; e.stopPropagation(); haptic();
+      if (b.dataset.hau) { st.aud = b.dataset.hau; LS.set('mx_ai_aud', st.aud); home(); return; }
+      if (b.dataset.hgo) { const g = b.dataset.hgo; if (g === 'check') { try { T0().setView('check'); } catch (er) {} return; } const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); } open(m); return; }
+      const k = b.dataset.ai; open(k === 'voice' ? 'consult' : k); if (k === 'voice') setTimeout(() => F && mic(), 350);
+    };
   }
   function open(m) { if (m) setModeQuiet(m); const t = T0(); if (t.openAI) t.openAI(); }
   function setModeQuiet(m) { if (MODES.includes(m)) { st.mode = m; LS.set('mx_ai_mode', m); } }
@@ -9402,6 +9460,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     st.busy = { mode: j.mode, msg: am, id: j.id, items: [].concat(...t.filter(x => x.items && x.kind !== 'anon').map(x => x.items)) }; follow();
   }, 2500);
 
+  document.addEventListener('visibilitychange', () => { if (document.hidden && window.speechSynthesis && speaking >= 0) { speechSynthesis.cancel(); speaking = -1; } });
   window.MXAI = { render, home, t: k => L()[k], mode: setModeQuiet, open, md, docx, mergeTok, _st: st };
   setTimeout(home, 0);
 })();

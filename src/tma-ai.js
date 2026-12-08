@@ -17,6 +17,10 @@
   // ── тексты ──
   const TX = {
     ru: {
+      hub: { person: ['Для физлиц', 'Доступная юридическая помощь 24/7', ['Консультация в любой ситуации с конкретными шагами', 'Проверка договора на скрытые платежи', 'Заявления, жалобы и письма за минуту', 'На связи круглосуточно'], [['consult', 'Задать вопрос'], ['check', 'Проверить договор'], ['draft:complaint', 'Написать жалобу']]],
+        lawyer: ['Для юристов', 'Позиция с анализом практики за минуты', ['Аргументированная позиция со ссылками на законы и практику', 'Краткое резюме объёмных текстов', 'Договоры, заявления и иски по форме', 'Обезличивание для безопасного обмена'], [['position', 'Правовая позиция'], ['summary', 'Выжимка'], ['draft:lawsuit', 'Составить иск'], ['anon', 'Обезличить']]],
+        business: ['Для бизнеса', 'Меньше рутины, быстрее решения', ['Консультации по правовым вопросам компании', 'Ключевое из длинных текстов', 'Деловая переписка: письма и ответы', 'Оценка коммерческих рисков и решения'], [['risks', 'Оценить риски'], ['draft:letter', 'Деловое письмо'], ['summary', 'Выжимка']]] },
+      hubH: 'Кому поможет ИИ-юрист', waitPrev: 'Дождитесь ответа на предыдущий вопрос', timeout: 'Сервер долго не отвечает. Проверьте связь и повторите.', stopped: 'Ответ остановлен',
       title: 'ИИ-юрист', sub: 'Право РФ и РА · ответы со ссылками на закон',
       modes: {
         consult: ['Консультация', 'Ответ на правовой вопрос: нормы, практика, пошаговые действия.', ['Банк навязал страховку при кредите. Как вернуть деньги?', 'Работодатель не выплатил расчёт при увольнении. Что делать?', 'Сосед затопил квартиру и отказывается платить. Как взыскать ущерб?'], 'Опишите ситуацию: что случилось, когда, какие суммы и документы есть'],
@@ -40,7 +44,7 @@
       limitH: 'Лимит на сегодня исчерпан', limitP: 'Он обновится завтра. В тарифах больше вопросов в день.', plans: 'Тарифы',
       demoH: 'ИИ-ответы работают в Telegram', demoP: 'Откройте MAISONAX в боте — там ИИ-юрист отвечает. Обезличивание работает и здесь.',
       offH: 'ИИ-юрист скоро заработает', offP: 'Администратор ещё не подключил ИИ. Пока доступно обезличивание и проверка договоров.',
-      consentH: 'Запрос обработает ИИ', consentP: 'Текст вопроса и документа будет передан для ответа в Anthropic (модель Claude). По условиям Anthropic данные из API не используются для обучения. Личные данные можно скрыть переключателем «Скрыть личные данные от ИИ».', agree: 'Согласен', cancel: 'Отмена',
+      consentH: 'Запрос обработает ИИ', consentP: 'Вопрос и документ передаются в Anthropic (модель Claude) только для ответа и не используются для обучения. ФИО, паспорт, адреса и телефоны можно скрыть переключателем «Скрыть личные данные от ИИ».', agree: 'Согласен', cancel: 'Отмена',
       needDoc: 'Приложите документ', needText: 'Напишите вопрос', reattach: 'Документ нужно приложить заново — он не хранится после закрытия приложения.',
       tooBig: 'Файл больше 15 МБ — сожмите его или разделите', bad: 'Не удалось прочитать файл', reading: 'Читаю файл…', ocrRun: 'Распознаю текст на устройстве…',
       scanWarn: 'Это скан: скрыть данные до отправки нельзя — ИИ увидит документ целиком. Отправить?', send2: 'Отправить',
@@ -55,6 +59,10 @@
       err: 'Не удалось получить ответ', net: 'Нет связи. Ответ продолжит готовиться — откройте этот экран позже.',
     },
     en: {
+      hub: { person: ['For individuals', 'Affordable legal help 24/7', ['A consultation for any situation with concrete steps', 'Contract check for hidden fees', 'Applications, complaints and letters in a minute', 'Available around the clock'], [['consult', 'Ask a question'], ['check', 'Check a contract'], ['draft:complaint', 'Write a complaint']]],
+        lawyer: ['For lawyers', 'A position with case-law analysis in minutes', ['A reasoned position with references to statutes and case law', 'Short summaries of long texts', 'Contracts, applications and lawsuits in proper form', 'Anonymisation for safe sharing'], [['position', 'Legal position'], ['summary', 'Summary'], ['draft:lawsuit', 'Draft a lawsuit'], ['anon', 'Anonymise']]],
+        business: ['For business', 'Less routine, faster decisions', ['Consultations on company legal issues', 'Key points from long texts', 'Business correspondence: letters and replies', 'Commercial risk assessment and solutions'], [['risks', 'Assess risks'], ['draft:letter', 'Business letter'], ['summary', 'Summary']]] },
+      hubH: 'Who the AI lawyer helps', waitPrev: 'Wait for the answer to the previous question', timeout: 'The server is taking too long. Check the connection and try again.', stopped: 'Answer stopped',
       title: 'AI lawyer', sub: 'Russian and Armenian law · answers with legal references',
       modes: {
         consult: ['Consultation', 'An answer to a legal question: rules, case law, step-by-step actions.', ['The bank forced insurance on my loan. How do I get the money back?', 'My employer did not pay my final settlement. What should I do?', 'A neighbour flooded my flat and refuses to pay. How do I recover damages?'], 'Describe the situation: what happened, when, amounts and documents'],
@@ -93,6 +101,10 @@
       err: 'Could not get an answer', net: 'No connection. The answer keeps being prepared — reopen this screen later.',
     },
     hy: {
+      hub: { person: ['Քաղաքացիների համար', 'Մատչելի իրավական օգնություն 24/7', ['Խորհրդատվություն ցանկացած իրավիճակում', 'Պայմանագրի ստուգում թաքնված վճարների համար', 'Դիմումներ, բողոքներ և նամակներ մեկ րոպեում', 'Կապի մեջ ենք շուրջօրյա'], [['consult', 'Հարց տալ'], ['check', 'Ստուգել պայմանագիրը'], ['draft:complaint', 'Գրել բողոք']]],
+        lawyer: ['Իրավաբանների համար', 'Դիրքորոշում պրակտիկայի վերլուծությամբ', ['Հիմնավորված դիրքորոշում օրենքի և պրակտիկայի հղումներով', 'Ծավալուն տեքստերի համառոտագիր', 'Պայմանագրեր, դիմումներ, հայցեր', 'Անանունացում անվտանգ փոխանակման համար'], [['position', 'Դիրքորոշում'], ['summary', 'Համառոտագիր'], ['draft:lawsuit', 'Կազմել հայց'], ['anon', 'Անանունացում']]],
+        business: ['Բիզնեսի համար', 'Քիչ ռուտին, արագ որոշումներ', ['Խորհրդատվություն ընկերության իրավական հարցերով', 'Հիմնականը երկար տեքստերից', 'Գործնական նամակագրություն', 'Առևտրային ռիսկերի գնահատում'], [['risks', 'Գնահատել ռիսկերը'], ['draft:letter', 'Գործնական նամակ'], ['summary', 'Համառոտագիր']]] },
+      hubH: 'Ում կօգնի ԻԻ իրավաբանը', waitPrev: 'Սպասեք նախորդ հարցի պատասխանին', timeout: 'Սերվերը երկար չի պատասխանում։ Ստուգեք կապը և կրկնեք։', stopped: 'Պատասխանը կանգնեցված է',
       title: 'ԻԻ իրավաբան', sub: 'ՌԴ և ՀՀ իրավունք · պատասխաններ օրենքի հղումներով',
       modes: {
         consult: ['Խորհրդատվություն', 'Պատասխան իրավական հարցին՝ նորմեր, պրակտիկա, քայլ առ քայլ գործողություններ։', ['Բանկը վարկի հետ պարտադրել է ապահովագրություն։ Ինչպե՞ս վերադարձնել գումարը', 'Գործատուն աշխատանքից ազատելիս չի վճարել վերջնահաշվարկը։ Ի՞նչ անել', 'Հարևանը ջրով լցրել է բնակարանը և չի վճարում։ Ինչպե՞ս բռնագանձել վնասը'], 'Նկարագրեք իրավիճակը՝ ինչ է եղել, երբ, ինչ գումարներ և փաստաթղթեր կան'],
@@ -299,7 +311,7 @@
     B = b; F = f; b.classList.add('ai-b'); f.classList.add('ai-f');
     paintBody(); paintFoot(); loadQuota();
     if (st.busy && st.busy.mode === st.mode) follow();
-    setTimeout(() => { const box = B && B.querySelector('.ai-thread'); if (box) scrollEnd(true); }, 30);
+    setTimeout(toPlace, 30);
   }
   function paintBody() {
     if (!B) return; const l = L(), m = st.mode, M = l.modes[m], t = thread();
@@ -311,11 +323,23 @@
     if (m === 'anon') opts += `<label class="ai-tg"><input type="checkbox" data-orgs${st.orgs ? ' checked' : ''}><i></i><span>${E(l.orgs)}</span></label>`;
     const intro = !t.length ? `<div class="ai-intro"><span class="ai-ii">${svg(m, 26)}</span><h3>${E(M[0])}</h3><p>${E(M[1])}</p>${COST[m] ? `<small class="ai-cost">${E(l.cost2)}</small>` : ''}
       ${(NEED_DOC[m] || m === 'translate' || m === 'anon' || m === 'ocr') && !st.docs[m] ? `<button type="button" class="ai-drop" data-a="attach">${svg('up', 22)}<b>${E(l.drop)}</b><small>${E(l.dropSub)}</small></button>` : ''}
-      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}</div>` : '';
+      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}${m === 'consult' ? hubHtml() : ''}</div>` : '';
     const banner = mode() !== 'server' && m !== 'anon' ? `<div class="ai-ban">${svg('lock', 18)}<span><b>${E(l.demoH)}</b>${E(l.demoP)}</span></div>` : mode() === 'server' && health().ai === false && m !== 'anon' ? `<div class="ai-ban">${svg('spark', 18)}<span><b>${E(l.offH)}</b>${E(l.offP)}</span></div>` : '';
     B.innerHTML = `${modes}<div class="ai-opts">${opts}</div>${banner}<div class="ai-thread" aria-live="polite">${intro}${t.map(msgHtml).join('')}</div>${t.length ? `<div class="ai-new"><button type="button" data-a="new">${svg('new', 15)}${E(l.clear)}</button></div><p class="ai-disc">${E(l.disc)}</p>` : ''}`;
     B.onclick = onBody; B.onchange = onChange;
-    const on = B.querySelector('.ai-modes .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const on = B.querySelector('.ai-modes .on'), row = B.querySelector('.ai-modes'); if (on && row) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+  }
+  const AUD_IC = { person: 'consult', lawyer: 'position', business: 'risks' };
+  function hubHtml() {
+    const l = L();
+    return `<div class="ai-hub"><div class="ai-hub-h">${E(l.hubH)}</div>${['person', 'lawyer', 'business'].map(k => { const h = l.hub[k]; return `<div class="ai-hc${st.aud === k ? ' on' : ''}"><div class="ai-hc-t"><span>${svg(AUD_IC[k], 19)}</span><div><b>${E(h[0])}</b><small>${E(h[1])}</small></div></div><ul>${h[2].map(x => `<li>${E(x)}</li>`).join('')}</ul><div class="ai-hc-a">${h[3].map(a => `<button type="button" data-go="${a[0]}" data-au="${k}">${E(a[1])}</button>`).join('')}</div></div>`; }).join('')}</div>`;
+  }
+  // переход из карточек «для кого»: режим, вид документа и стиль ответа
+  function go(g, au) {
+    if (au) { st.aud = au; LS.set('mx_ai_aud', au); }
+    if (g === 'check') { const t = T0(); try { t.hideSheets(); t.setView('check'); } catch (e) {} return; }
+    const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); }
+    setMode(m); const ta = F && F.querySelector('[data-in]'); if (ta && !NEED_DOC[m] && m !== 'anon') setTimeout(() => ta.focus(), 60);
   }
   function msgHtml(x, i) {
     const l = L();
@@ -360,18 +384,19 @@
     if (el.matches('[data-orgs]')) { st.orgs = el.checked; haptic(); }
   }
   function onBody(e) {
-    const a = e.target.closest('[data-am],[data-aud],[data-dt],[data-ex],[data-a],a[data-href]'); if (!a) return;
+    const a = e.target.closest('[data-am],[data-aud],[data-dt],[data-ex],[data-go],[data-a],a[data-href]'); if (!a) return;
     if (a.matches('a[data-href]')) { e.preventDefault(); const u = a.dataset.href; try { if (W && W.openLink) W.openLink(u); else window.open(u, '_blank', 'noopener'); } catch (er) {} return; }
     haptic();
     if (a.dataset.am) return setMode(a.dataset.am);
-    if (a.dataset.aud) { st.aud = a.dataset.aud; LS.set('mx_ai_aud', st.aud); B.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', x === a)); return; }
+    if (a.dataset.go) return go(a.dataset.go, a.dataset.au);
+    if (a.dataset.aud) { st.aud = a.dataset.aud; LS.set('mx_ai_aud', st.aud); B.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', x === a)); B.querySelectorAll('.ai-hc').forEach((c, j) => c.classList.toggle('on', ['person', 'lawyer', 'business'][j] === st.aud)); return; }
     if (a.dataset.dt) { st.docType = a.dataset.dt; LS.set('mx_ai_doct', st.docType); B.querySelectorAll('[data-dt]').forEach(x => x.setAttribute('aria-pressed', x === a)); return; }
     if (a.dataset.ex != null) { const ta = F.querySelector('[data-in]'); ta.value = a.dataset.ex; (st.draft = st.draft || {})[st.mode] = ta.value; grow(ta); ta.focus(); return; }
     const k = a.dataset.a, i = +a.dataset.i, x = thread()[i];
     if (k === 'attach') return F.querySelector('[data-file]').click();
     if (k === 'detach') { delete st.docs[st.mode]; paintFoot(); paintBody(); return; }
     if (k === 'send') return send();
-    if (k === 'stop') { if (st.busy) st.busy.stop = true; return; }
+    if (k === 'stop') { const b = st.busy; if (!b) return; b.stop = true; if (!b.id) { b.msg.pending = false; b.msg.err = L().stopped; b.msg.retry = true; st.busy = null; paintBody(); paintFoot(); } return; }
     if (k === 'mic') return mic();
     if (k === 'retry') { const t = thread(); const lastU = [...t].reverse().find(m => m.role === 'user'); t.splice(t.length - 1, 1); if (lastU) { t.splice(t.lastIndexOf(lastU), 1); const ta = F.querySelector('[data-in]'); ta.value = lastU.content || ''; } paintBody(); return send(); }
     if (k === 'plans') { const t = T0(); try { t.hideSheets(); t.setView('pricing'); } catch (er) {} return; }
@@ -383,10 +408,12 @@
     if (k === 'key') { download(new Blob(['﻿' + x.items.map(r => r.token + '\t' + r.value).join('\n')], { type: 'text/plain;charset=utf-8' }), fname((x.file || 'MAISONAX') + '_key', 'txt')); return; }
     if (k === 'speak') return speak(i, x);
   }
+  // пустой диалог — с начала экрана, с сообщениями — к последнему
+  function toPlace() { if (!B) return; if (thread().length) scrollEnd(true); else B.scrollTop = 0; }
   function setMode(m) {
     if (!MODES.includes(m)) return; stopMic(); st.mode = m; LS.set('mx_ai_mode', m); paintBody(); paintFoot();
     const hd = B && B.closest('.tsheet') && B.closest('.tsheet').querySelector('.tsht h2'); void hd;
-    if (st.busy && st.busy.mode === m) follow(); setTimeout(() => scrollEnd(true), 20);
+    if (st.busy && st.busy.mode === m) follow(); setTimeout(toPlace, 20);
   }
   async function attach(fl) {
     const l = L(), m = st.mode;
@@ -398,18 +425,18 @@
   async function consent() {
     if (LS.get('mx_ai_ok', false)) return true;
     const l = L(), t = T0();
-    const ok = t.confirmBox ? await t.confirmBox(l.consentH, l.consentP, l.agree) : confirm(l.consentP);
+    let ok = false; try { ok = t.confirmBox ? await t.confirmBox(l.consentH, l.consentP, l.agree, false, true) : confirm(l.consentP); } catch (e) { ok = false; }
     if (ok) LS.set('mx_ai_ok', true); return ok;
   }
   async function send() {
     const l = L(), m = st.mode, ta = F && F.querySelector('[data-in]'), q = (ta ? ta.value : '').trim(), d = st.docs[m];
-    if (st.busy) { say(l.think[0]); return; }
+    if (st.busy) { say(st.busy.mode === m ? l.think[0] : l.waitPrev); haptic('bad'); return; }
     if (NEED_DOC[m] && !d) { const t = thread(); if (m === 'chat' && t.length) { say(l.reattach); } else say(l.needDoc); F.querySelector('[data-file]').click(); return; }
     if (!q && !d) { say(l.needText); ta && ta.focus(); return; }
     if (m === 'ocr' && d.kind === 'text') { say(l.needDoc); return; }
     stopMic();
     if (m === 'anon') return runAnon(q, d);
-    if (mode() !== 'server' || health().ai === false) { paintBody(); haptic('bad'); scrollEnd(true); return; }
+    if (mode() !== 'server' || health().ai === false) { paintBody(); haptic('bad'); say(mode() !== 'server' ? l.demoH : l.offH); const bn = B && B.querySelector('.ai-ban'); if (bn) { bn.classList.remove('ping'); void bn.offsetWidth; bn.classList.add('ping'); B.scrollTop = 0; } return; }
     if (!(await consent())) return;
     // что уходит на сервер: с обезличиванием — текст с метками; скан без текстового слоя — только с подтверждением
     let docOut = null, sentQ = q, items = [];
@@ -418,7 +445,7 @@
         let txt = d.text;
         if (txt == null && (d.kind === 'pdf' || d.kind === 'image')) txt = await textOf(d).catch(() => '');
         if (txt) { const sep = '\n⁣⁣\n', r = MXAnon.anonymize(txt + sep + q, { lang: lang() }), cut = r.text.lastIndexOf(sep.trim()); docOut = { text: r.text.slice(0, cut).trim(), name: d.name }; sentQ = r.text.slice(cut + sep.trim().length).trim(); items = r.items; }
-        else { const t = T0(); const ok = t.confirmBox ? await t.confirmBox(l.consentH, l.scanWarn, l.send2) : confirm(l.scanWarn); if (!ok) return; docOut = { mime: d.mime, data: d.data, name: d.name }; }
+        else { const t = T0(); let ok = false; try { ok = t.confirmBox ? await t.confirmBox(l.consentH, l.scanWarn, l.send2, false, true) : confirm(l.scanWarn); } catch (e) {} if (!ok) return; docOut = { mime: d.mime, data: d.data, name: d.name }; }
       } else docOut = d.data && (m === 'ocr' || d.text == null) ? { mime: d.mime, data: d.data, name: d.name } : { text: d.text, name: d.name };
       if (docOut.data == null && docOut.text == null) { // большой PDF без base64: берём текст
         const txt = await textOf(d).catch(() => ''); if (!txt) { say(l.tooBig); return; } docOut = { text: txt, name: d.name };
@@ -438,7 +465,7 @@
     st.busy = { mode: m, msg: am, items: allItems, voice: st.voiceAsked }; st.voiceAsked = false;
     paintBody(); paintFoot(); scrollEnd(true);
     let r;
-    try { r = await api('POST', 'ai/start', body); }
+    try { r = await Promise.race([api('POST', 'ai/start', body), sleep(80e3).then(() => { throw Object.assign(new Error(l.timeout), { status: 0 }); })]); if (am.err) return; }
     catch (e) {
       am.pending = false; am.err = e.message || l.err; am.code = e.status === 429 ? 'limit' : ''; am.retry = e.status !== 429 && e.status !== 503; st.busy = null;
       if (e.status === 429) { loadQuota(); }
@@ -554,11 +581,18 @@
 
   // ── карточка на главной ──
   function home() {
-    const h = Q('#hAI'); if (!h) return; const l = L();
+    const h = Q('#hAI'); if (!h) return; const l = L(), au = ['person', 'lawyer', 'business'].includes(st.aud) ? st.aud : 'person', hb = l.hub[au];
     h.innerHTML = `<div class="hai"><div class="hai-t"><span class="hai-i">${svg('spark', 22)}</span><div><b>${E(l.home[0])}</b><small>${E(l.home[1])}</small></div></div>
       <div class="hai-a"><button type="button" class="hai-go" data-ai="consult">${svg('consult', 18)}<span>${E(l.home[2])}</span></button><button type="button" class="hai-mic" data-ai="voice" aria-label="${E(l.home[3])}">${svg('mic', 18)}<span>${E(l.home[3])}</span></button></div>
-      <div class="hai-q">${Object.entries(l.homeQ).map(([k, v]) => `<button type="button" data-ai="${k}">${svg(k, 16)}<span>${E(v)}</span></button>`).join('')}</div></div>`;
-    h.onclick = e => { const b = e.target.closest('[data-ai]'); if (!b) return; e.stopPropagation(); haptic(); const k = b.dataset.ai; open(k === 'voice' ? 'consult' : k); if (k === 'voice') setTimeout(() => F && mic(), 350); };
+      <div class="hai-seg" role="tablist">${['person', 'lawyer', 'business'].map(k => `<button type="button" role="tab" data-hau="${k}" aria-selected="${k === au}">${E(l.hub[k][0])}</button>`).join('')}</div>
+      <p class="hai-sub">${E(hb[1])}</p>
+      <div class="hai-q">${hb[3].map(x => `<button type="button" data-hgo="${x[0]}">${svg(x[0].split(':')[0] === 'check' ? 'summary' : x[0].split(':')[0], 16)}<span>${E(x[1])}</span></button>`).join('')}</div></div>`;
+    h.onclick = e => {
+      const b = e.target.closest('[data-ai],[data-hau],[data-hgo]'); if (!b) return; e.stopPropagation(); haptic();
+      if (b.dataset.hau) { st.aud = b.dataset.hau; LS.set('mx_ai_aud', st.aud); home(); return; }
+      if (b.dataset.hgo) { const g = b.dataset.hgo; if (g === 'check') { try { T0().setView('check'); } catch (er) {} return; } const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); } open(m); return; }
+      const k = b.dataset.ai; open(k === 'voice' ? 'consult' : k); if (k === 'voice') setTimeout(() => F && mic(), 350);
+    };
   }
   function open(m) { if (m) setModeQuiet(m); const t = T0(); if (t.openAI) t.openAI(); }
   function setModeQuiet(m) { if (MODES.includes(m)) { st.mode = m; LS.set('mx_ai_mode', m); } }
@@ -572,6 +606,7 @@
     st.busy = { mode: j.mode, msg: am, id: j.id, items: [].concat(...t.filter(x => x.items && x.kind !== 'anon').map(x => x.items)) }; follow();
   }, 2500);
 
+  document.addEventListener('visibilitychange', () => { if (document.hidden && window.speechSynthesis && speaking >= 0) { speechSynthesis.cancel(); speaking = -1; } });
   window.MXAI = { render, home, t: k => L()[k], mode: setModeQuiet, open, md, docx, mergeTok, _st: st };
   setTimeout(home, 0);
 })();

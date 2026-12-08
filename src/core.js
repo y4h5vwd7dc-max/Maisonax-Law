@@ -392,7 +392,8 @@
       }
       if (R('GET', 'admin/tickets')) {
         const st = body.status || 'live'; let list = db.tickets.slice();
-        if (!['live', 'mine', 'all', 'waiting', 'active', 'closed'].includes(st)) return err(400, 'bad status');
+        if (!['live', 'mine', 'all', 'waiting', 'active', 'closed', 'none'].includes(st)) return err(400, 'bad status');
+        if (st === 'none') list = []; // только счётчики — для значка очереди
         if (st === 'live') list = list.filter(t => t.status !== 'closed');
         else if (st === 'mine') list = list.filter(t => t.assignee === u.id && t.status !== 'closed');
         else if (st !== 'all') list = list.filter(t => t.status === st);

@@ -3154,7 +3154,7 @@ loadMe();
   ];
   const answer = q => { q = q.toLowerCase(); const h = KB.find(k => k[0].test(q)); const t = h ? h[1]() : 'Пока не уверена, что поняла вопрос. Я могу помочь со стоимостью, балансом, входом, анализом договора, проверкой организации и документами. Выберите тему ниже или переформулируйте.'; return typeof mxTx === 'function' ? mxTx(t) : t; };
   async function bot(t, c) { busy = true; const d = typing(); await wait(500 + Math.min(1400, t.length * 14)); d.remove(); add(t); setChips(c || MAIN); busy = false; if (!win.classList.contains('open')) { badge.textContent = (+badge.textContent || 0) + 1; badge.style.display = ''; } }
-  async function send(t) { t = t.trim(); if (!t || busy) return; add(t, true); inp.value = ''; chips.innerHTML = ''; await bot(answer(t)); }
+  async function send(t) { t = t.trim(); if (!t) return; inp.value = ''; for (let i = 0; busy && i < 60; i++) await wait(100); /* сообщение во время ответа не теряется */ add(t, true); inp.value = ''; chips.innerHTML = ''; await bot(answer(t)); }
   async function open() { win.classList.add('open'); badge.style.display = 'none'; badge.textContent = '0'; setTimeout(() => inp.focus({ preventScroll: true }), 300);
     if (!started) { started = true; await bot('Здравствуйте! Меня зовут Мира, я виртуальный помощник (бот) MAISONAX: отвечаю по готовым подсказкам, я не юрист. Подскажу по стоимости, балансу, анализу и документам. С чего начнём?'); } }
   $('#chatFab').onclick = () => win.classList.contains('open') ? win.classList.remove('open') : open();

@@ -181,10 +181,11 @@
     <div id="tmaWall"><div><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="52 12 22 12"/><path d="M14 33V17l10 10 10-10v16" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="wallH"></h2><p class="tmute" id="wallP"></p></div></div>
     <dialog id="tmaDlg" aria-labelledby="tdH"><div class="tdbox"><span class="tdi" aria-hidden="true"></span><h3 id="tdH"></h3><p id="tdP"></p><div class="tdbtns"><button type="button" class="tdno" id="tdNo">Отмена</button><button type="button" class="tdok" id="tdOk">OK</button></div></div></dialog>`);
 
-  function confirmBox(title, text, okLabel, danger) {
+  function confirmBox(title, text, okLabel, danger, long) {
     return new Promise(res => {
-      if (W && ver('6.2')) return W.showPopup({ title: tr(title).slice(0, 64), message: tr(text).slice(0, 256), buttons: [{ id: 'ok', type: danger ? 'destructive' : 'default', text: tr(okLabel || 'OK') }, { type: 'cancel' }] }, id => res(id === 'ok'));
-      const d = Q('#tmaDlg'); Q('#tdH').textContent = title; Q('#tdP').textContent = text; Q('#tdOk').textContent = okLabel || 'OK'; Q('#tdOk').classList.toggle('danger', !!danger); d.classList.toggle('danger', !!danger); 
+      // длинный текст — в своём окне: системное окно Telegram обрезает сообщение до 256 символов
+      if (W && ver('6.2') && !long && String(tr(text)).length <= 256) try { return W.showPopup({ title: tr(title).slice(0, 64), message: tr(text).slice(0, 256), buttons: [{ id: 'ok', type: danger ? 'destructive' : 'default', text: tr(okLabel || 'OK') }, { type: 'cancel' }] }, id => res(id === 'ok')); } catch (e) { /* окно Telegram уже открыто — покажем своё */ }
+      const d = Q('#tmaDlg'); if (d.open) d.close(); Q('#tdH').textContent = title; Q('#tdP').textContent = text; Q('#tdOk').textContent = okLabel || 'OK'; Q('#tdOk').classList.toggle('danger', !!danger); d.classList.toggle('danger', !!danger); 
       const done = v => { d.close(); res(v); }; d.oncancel = e => { e.preventDefault(); done(false); }; d.onclick = e => { if (e.target === d) done(false); }; Q('#tdOk').onclick = () => done(true); Q('#tdNo').onclick = () => done(false); d.showModal();
     });
   }
@@ -209,7 +210,7 @@
       ${st ? `<label class="msw"><span>${svg('headset', 18)}Я на смене — получаю новые обращения</span><input type="checkbox" id="mShift" ${u.onShift !== false ? 'checked' : ''}></label>
       <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Клиенты')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
       <div class="msec">Разделы</div>
-      ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор')}
+      ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор')}
       ${mr('cases', 'case', 'Мои дела', 'Сроки ответа на претензию')}
       ${mr('plans', 'gem', 'Тарифы и оплата', 'Базовый, PRO / Суд, Бизнес')}
       ${S.health && S.health.botName ? mr('invite', 'users', 'Пригласить друга', u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой') : ''}
@@ -325,20 +326,20 @@
   const ST_N = { waiting: 'Ждёт оператора', active: 'Оператор в чате', closed: 'Закрыто' };
   const ROOT = {};
   ROOT.support = {
-    title: 'Поддержка', sub: 'Мира отвечает сразу, оператор — в живом чате',
+    title: 'Поддержка', sub: 'ИИ-юрист отвечает сразу, оператор — в живом чате',
     async render(b) {
       const j = await api('GET', 'tickets'); S.unread = j.tickets.filter(t => t.unread).length; badges();
       const open = j.tickets.find(t => t.status !== 'closed'), rest = j.tickets.filter(t => t !== open);
       b.innerHTML = `${open ? `<button class="tlive" data-tk="${open.id}"><span class="tlive-h"><i class="pulse ${open.status}"></i>${open.status === 'waiting' ? 'Ждём оператора' : 'Оператор в чате'}<em>#T${open.id}</em></span><span class="trow">${open.status === 'active' ? ava(open.assigneeName, open.assigneePhoto) : `<span class="tav">${svg('headset', 18)}</span>`}<span class="grow"><b data-noi18n>${E(open.status === 'active' ? open.assigneeName : open.subject)}</b><span class="tmute" data-noi18n>${E(((open.msgs.filter(m => m.from !== 'system').pop() || {}).text || '').slice(0, 80))}</span></span>${open.unread ? `<i class="tcnt">${open.unread}</i>` : svg('chev', 18)}</span></button>` : ''}
         <div class="tcard tcta"><div class="trow"><span class="tav l">${svg('headset', 24)}</span><div class="grow"><h3>Живой оператор</h3><div class="tmute">${j.open ? 'Подключится в течение нескольких минут' : 'Сейчас нерабочее время — ответим в рабочие часы'}</div></div></div>
           <button class="btn w-full mt-3" data-s="call">${svg('headset', 18)} ${open ? 'Открыть диалог' : 'Позвать оператора'}</button></div>
-        <button class="titem" data-s="mira"><span class="tav">${svg('bot', 18)}</span><span class="grow"><b>Мира — виртуальный помощник</b><span class="tmute">Ответит сразу: тарифы, анализ, документы</span></span>${svg('chev', 18)}</button>
+        <button class="titem" data-s="ai"><span class="tav">${svg('ai', 18)}</span><span class="grow"><b>ИИ-юрист — ответит сразу</b><span class="tmute">Консультации, документы, разбор договора · 24/7</span></span>${svg('chev', 18)}</button>
         ${rest.length ? `<div class="msec" style="margin-top:1.1rem">История обращений</div><div class="tlist">${rest.map(t => `<button class="titem" data-tk="${t.id}"><span class="grow"><b data-noi18n>${E(t.subject)}</b><span class="tmute">#T${t.id} · ${E(t.catName)} · ${ago(t.updatedAt)}</span></span>${t.rating ? `<span class="tpill gold" data-noi18n>${'★'.repeat(t.rating)}</span>` : `<span class="tpill closed">${ST_N.closed}</span>`}</button>`).join('')}</div>` : ''}
         <div class="msec" style="margin-top:1.1rem">Частые вопросы</div><div class="tchips faq">${['Это заменяет юриста?', 'Сколько это стоит?', 'Где хранятся мои данные?', 'Как отправить претензию?'].map(q => `<button type="button" data-s="faq"><span>${q}</span></button>`).join('')}</div>
         <p class="tmute" style="margin-top:1rem">Можно писать и прямо боту в Telegram — команда /operator. Ответы оператора приходят и сюда, и сообщением от бота.</p>`;
       b.onclick = e => {
         const s = e.target.closest('[data-s]'), t = e.target.closest('[data-tk]'); if (!s && !t) return; H.tap();
-        if (s && s.dataset.s === 'mira') { hideSheets(); Q('#chatFab').click(); syncTG(); }
+        if (s && s.dataset.s === 'ai') { if (window.MXAI) MXAI.mode('consult'); ST.ai = []; showSheet('ai'); }
         if (s && s.dataset.s === 'faq') { hideSheets(); go('#secFaq'); }
         if (s && s.dataset.s === 'call') push('support', open ? chatView(open.id, false) : newTicketView());
         if (t) push('support', chatView(+t.dataset.tk, false));
@@ -546,7 +547,7 @@
         <div class="tcard"><h3>Доступ</h3><div class="tbtns" style="justify-content:flex-start">${acc.join('') || (S.mode === 'server' && S.staff ? '<span class="tpill gold">Доступ сотрудника — всё открыто</span>' : '<span class="tmute">Бесплатный диагноз. Документы — по тарифу.</span>')}</div><button class="btn mt-3 w-full" data-pf="plans">Тарифы и оплата</button></div>
         ${S.staff ? `<button class="mrow" type="button" data-pf="admin">${svg('shield', 18)}<span><b>Панель администратора</b><small>${u.role === 'admin' ? 'Статистика, обращения, пользователи, настройки' : 'Обращения пользователей'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="cases">${svg('case', 18)}<span><b>Мои дела</b><small>${cases.length ? 'Дел: ' + cases.length + ' · сроки ответа на претензию' : 'Сохраните дело после аудита'}</small></span>${svg('chev', 16)}</button>
-        <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор'}</small></span>${svg('chev', 16)}</button>
+        <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор'}</small></span>${svg('chev', 16)}</button>
         ${S.health && S.health.botName ? `<button class="mrow" type="button" data-pf="invite">${svg('users', 18)}<span><b>Пригласить друга</b><small>${u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="menu">${svg('gear', 18)}<span><b>Настройки</b><small>Язык, страна, уведомления</small></span>${svg('chev', 16)}</button>
         <button class="mrow" type="button" data-pf="wipe">${svg('trash', 18)}<span><b class="tdanger" style="border:0">Удалить мои данные на устройстве</b><small>Черновик, дела, настройки</small></span></button>

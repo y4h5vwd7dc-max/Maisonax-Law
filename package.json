@@ -1,6 +1,6 @@
 {
   "name": "maisonax-telegram-mini-app",
-  "version": "13.0.0",
+  "version": "13.1.0",
   "private": true,
   "description": "MAISONAX — проверка договоров (РФ/РА) как Telegram Mini App: поддержка, панель администратора, оплата Telegram Stars",
   "scripts": {
