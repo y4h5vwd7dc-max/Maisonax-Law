@@ -7629,7 +7629,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
   function cta() {
     const st = ctaState();
     if (W) { ctaEl.hidden = true; return st; }
-    ctaEl.hidden = !st; if (!st) return st;
+    ctaEl.hidden = !st || !st.on; if (!st || !st.on) return st;
     ctaBtn.textContent = tr(st.text); ctaBtn.classList.toggle('dim', !st.on);
     return st;
   }
@@ -7934,9 +7934,9 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     try {
       const back = !!(openSheet || !M.hidden || S.view !== 'home' || (Q('#chatWin') && Q('#chatWin').classList.contains('open')) || document.querySelector('dialog[open]'));
       back ? W.BackButton.show() : W.BackButton.hide();
-      // главная кнопка Telegram: видна на каждом шаге проверки; пока шаг не готов — приглушена и подсказывает, что сделать
       const m = ctaState();
-      if (m) { W.MainButton.setParams({ text: tr(m.on ? m.text : (m.hint || m.text)), color: m.on ? '#D4AF37' : '#2A2F3A', text_color: m.on ? '#080C17' : '#9AA3B2', is_visible: true, is_active: !!m.on }); S.mainK = m.k; } else W.MainButton.hide();
+      // кнопка видна, только когда шаг готов: без серой кнопки-подсказки внизу
+      if (m && m.on) { W.MainButton.setParams({ text: tr(m.text), color: '#D4AF37', text_color: '#080C17', is_visible: true, is_active: true }); S.mainK = m.k; } else W.MainButton.hide();
       if (ver('6.2')) (docText && docText.value.trim().length > 50) ? W.enableClosingConfirmation() : W.disableClosingConfirmation();
     } catch (e) {}
   }
