@@ -21,17 +21,18 @@
         lawyer: ['Для юристов', 'Позиция с анализом практики за минуты', ['Аргументированная позиция со ссылками на законы и практику', 'Краткое резюме объёмных текстов', 'Договоры, заявления и иски по форме', 'Обезличивание для безопасного обмена'], [['position', 'Правовая позиция'], ['summary', 'Выжимка'], ['draft:lawsuit', 'Составить иск'], ['anon', 'Обезличить']]],
         business: ['Для бизнеса', 'Меньше рутины, быстрее решения', ['Консультации по правовым вопросам компании', 'Ключевое из длинных текстов', 'Деловая переписка: письма и ответы', 'Оценка коммерческих рисков и решения'], [['risks', 'Оценить риски'], ['draft:letter', 'Деловое письмо'], ['summary', 'Выжимка']]] },
       hubH: 'Кому поможет ИИ-юрист', waitPrev: 'Дождитесь ответа на предыдущий вопрос', timeout: 'Сервер долго не отвечает. Проверьте связь и повторите.', stopped: 'Ответ остановлен',
+      cont: 'Продолжить диалог', more: 'Другие инструменты', seg: { person: 'Гражданам', lawyer: 'Юристам', business: 'Бизнесу' }, working: 'Готовится ответ…',
       title: 'ИИ-юрист', sub: 'Право РФ и РА · ответы со ссылками на закон',
       modes: {
-        consult: ['Консультация', 'Ответ на правовой вопрос: нормы, практика, пошаговые действия.', ['Банк навязал страховку при кредите. Как вернуть деньги?', 'Работодатель не выплатил расчёт при увольнении. Что делать?', 'Сосед затопил квартиру и отказывается платить. Как взыскать ущерб?'], 'Опишите ситуацию: что случилось, когда, какие суммы и документы есть'],
-        position: ['Правовая позиция', 'Аргументированная позиция со ссылками на законы и судебную практику, контраргументы и процессуальные шаги.', ['Поставщик просрочил поставку на 45 дней, договор B2B. Позиция для взыскания неустойки и убытков', 'Позиция по оспариванию одностороннего повышения ставки банком', 'Арендодатель удерживает обеспечительный платёж без оснований. Позиция для суда'], 'Обстоятельства дела, позиция клиента и что нужно доказать'],
-        draft: ['Составить документ', 'Готовый текст письма, претензии, жалобы, доверенности или иска по форме.', ['Претензия магазину: вернуть деньги за телефон с браком, куплен 10 дней назад', 'Доверенность на представление интересов в суде по гражданскому делу', 'Деловое письмо контрагенту о переносе срока оплаты на 30 дней'], 'Кому, от кого и что нужно потребовать или сообщить'],
-        summary: ['Выжимка', 'Суть объёмного документа: стороны, ключевые условия, риски и что сделать.', [], 'Приложите документ или вставьте текст'],
-        chat: ['Чат с документом', 'Задавайте вопросы по договору или решению суда — ИИ ответит со ссылками на пункты.', ['Какие штрафы и скрытые платежи есть в договоре?', 'Могу ли я расторгнуть договор досрочно и что потеряю?', 'Какие пункты противоречат закону?'], 'Вопрос по документу'],
-        anon: ['Обезличить', 'Мгновенно скрывает ФИО, паспорта, адреса, телефоны, счета. Работает на устройстве — ничего не отправляется.', [], 'Вставьте текст или приложите файл'],
-        translate: ['Перевод', 'Юридический перевод файлов и текстов с сохранением структуры и терминологии.', [], 'Вставьте текст или приложите файл'],
-        ocr: ['Скан → Word', 'Распознаёт скан или фото документа и собирает файл Word.', [], 'Приложите скан (PDF) или фото'],
-        risks: ['Риски для бизнеса', 'Оценка коммерческих и правовых рисков договора или сделки и что изменить.', ['Оцени риски договора поставки с отсрочкой платежа 90 дней', 'Контрагент просит 100% предоплату по договору подряда. Риски и как защититься?', 'Риски при найме самозанятого вместо трудового договора'], 'Опишите сделку или приложите договор'],
+        consult: ['Консультация', 'Ответ на правовой вопрос: нормы, практика, пошаговые действия.', ['Банк навязал страховку при кредите. Как вернуть деньги?', 'Работодатель не выплатил расчёт при увольнении. Что делать?', 'Сосед затопил квартиру и отказывается платить. Как взыскать ущерб?'], 'Опишите ситуацию: что случилось, когда, какие суммы и документы есть', 'Ответ со ссылками на закон'],
+        position: ['Правовая позиция', 'Аргументированная позиция со ссылками на законы и судебную практику, контраргументы и процессуальные шаги.', ['Поставщик просрочил поставку на 45 дней, договор B2B. Позиция для взыскания неустойки и убытков', 'Позиция по оспариванию одностороннего повышения ставки банком', 'Арендодатель удерживает обеспечительный платёж без оснований. Позиция для суда'], 'Обстоятельства дела, позиция клиента и что нужно доказать', 'Нормы, практика и аргументы'],
+        draft: ['Составить документ', 'Готовый текст письма, претензии, жалобы, доверенности или иска по форме.', ['Претензия магазину: вернуть деньги за телефон с браком, куплен 10 дней назад', 'Доверенность на представление интересов в суде по гражданскому делу', 'Деловое письмо контрагенту о переносе срока оплаты на 30 дней'], 'Кому, от кого и что нужно потребовать или сообщить', 'Претензия, жалоба, иск, доверенность'],
+        summary: ['Выжимка', 'Суть объёмного документа: стороны, ключевые условия, риски и что сделать.', [], 'Приложите документ или вставьте текст', 'Суть длинного документа'],
+        chat: ['Чат с документом', 'Задавайте вопросы по договору или решению суда — ИИ ответит со ссылками на пункты.', ['Какие штрафы и скрытые платежи есть в договоре?', 'Могу ли я расторгнуть договор досрочно и что потеряю?', 'Какие пункты противоречат закону?'], 'Вопрос по документу', 'Вопросы по вашему документу'],
+        anon: ['Обезличить', 'Мгновенно скрывает ФИО, паспорта, адреса, телефоны, счета. Работает на устройстве — ничего не отправляется.', [], 'Вставьте текст или приложите файл', 'Скрыть личные данные · на устройстве'],
+        translate: ['Перевод', 'Юридический перевод файлов и текстов с сохранением структуры и терминологии.', [], 'Вставьте текст или приложите файл', 'Юридический перевод файлов'],
+        ocr: ['Скан → Word', 'Распознаёт скан или фото документа и собирает файл Word.', [], 'Приложите скан (PDF) или фото', 'Скан или фото → файл Word'],
+        risks: ['Риски для бизнеса', 'Оценка коммерческих и правовых рисков договора или сделки и что изменить.', ['Оцени риски договора поставки с отсрочкой платежа 90 дней', 'Контрагент просит 100% предоплату по договору подряда. Риски и как защититься?', 'Риски при найме самозанятого вместо трудового договора'], 'Опишите сделку или приложите договор', 'Риски сделки и что изменить'],
       },
       aud: ['Для кого ответ', { person: 'Гражданин', lawyer: 'Юрист', business: 'Бизнес' }],
       doct: { claim: 'Претензия', complaint: 'Жалоба', lawsuit: 'Иск', poa: 'Доверенность', letter: 'Письмо', reply: 'Ответ на претензию', statement: 'Заявление', contract: 'Договор' },
@@ -54,7 +55,7 @@
       micNo: 'Диктуйте с клавиатуры: нажмите 🎤 на клавиатуре телефона', micOn: 'Говорите… нажмите ещё раз, чтобы закончить', micErr: 'Нет доступа к микрофону', sttRun: 'Распознаю речь…',
       disc: 'Ответы ИИ — справочная информация. Перед подачей в суд и при крупных суммах проверьте выводы с юристом.',
       you: 'Вы', ai: 'MAISONAX', file: 'Файл',
-      home: ['ИИ-юрист 24/7', 'Консультация, правовая позиция и документы за минуту — по праву РФ и РА', 'Задать вопрос', 'Голосом'],
+      home: ['ИИ-юрист 24/7', 'Ответ, документ или разбор договора за минуту', 'Задать вопрос', 'Голосом'],
       homeQ: { position: 'Позиция', draft: 'Документ', summary: 'Выжимка', anon: 'Скрыть данные' },
       err: 'Не удалось получить ответ', net: 'Нет связи. Ответ продолжит готовиться — откройте этот экран позже.',
     },
@@ -63,17 +64,18 @@
         lawyer: ['For lawyers', 'A position with case-law analysis in minutes', ['A reasoned position with references to statutes and case law', 'Short summaries of long texts', 'Contracts, applications and lawsuits in proper form', 'Anonymisation for safe sharing'], [['position', 'Legal position'], ['summary', 'Summary'], ['draft:lawsuit', 'Draft a lawsuit'], ['anon', 'Anonymise']]],
         business: ['For business', 'Less routine, faster decisions', ['Consultations on company legal issues', 'Key points from long texts', 'Business correspondence: letters and replies', 'Commercial risk assessment and solutions'], [['risks', 'Assess risks'], ['draft:letter', 'Business letter'], ['summary', 'Summary']]] },
       hubH: 'Who the AI lawyer helps', waitPrev: 'Wait for the answer to the previous question', timeout: 'The server is taking too long. Check the connection and try again.', stopped: 'Answer stopped',
+      cont: 'Continue the chat', more: 'Other tools', seg: { person: 'Individuals', lawyer: 'Lawyers', business: 'Business' }, working: 'Preparing an answer…',
       title: 'AI lawyer', sub: 'Russian and Armenian law · answers with legal references',
       modes: {
-        consult: ['Consultation', 'An answer to a legal question: rules, case law, step-by-step actions.', ['The bank forced insurance on my loan. How do I get the money back?', 'My employer did not pay my final settlement. What should I do?', 'A neighbour flooded my flat and refuses to pay. How do I recover damages?'], 'Describe the situation: what happened, when, amounts and documents'],
-        position: ['Legal position', 'A reasoned position with references to statutes and case law, counter-arguments and procedural steps.', ['The supplier is 45 days late, B2B contract. Position for recovering penalties and damages', 'Position on challenging a unilateral rate increase by the bank', 'The landlord keeps the deposit without grounds. Position for court'], 'Facts of the case, the client’s position and what must be proven'],
-        draft: ['Draft a document', 'A ready text of a letter, claim, complaint, power of attorney or lawsuit.', ['Claim to a shop: refund for a defective phone bought 10 days ago', 'Power of attorney to represent me in a civil court case', 'Business letter asking a counterparty to postpone payment by 30 days'], 'To whom, from whom, and what to demand or say'],
-        summary: ['Summary', 'The essence of a long document: parties, key terms, risks and next steps.', [], 'Attach a document or paste the text'],
-        chat: ['Chat with a document', 'Ask about a contract or court decision — answers cite the clauses.', ['What penalties and hidden fees are in the contract?', 'Can I terminate early and what will I lose?', 'Which clauses contradict the law?'], 'Question about the document'],
-        anon: ['Anonymise', 'Instantly hides names, passports, addresses, phones, accounts. Runs on your device — nothing is sent.', [], 'Paste text or attach a file'],
-        translate: ['Translate', 'Legal translation of files and texts keeping structure and terminology.', [], 'Paste text or attach a file'],
-        ocr: ['Scan → Word', 'Recognises a scan or photo of a document and builds a Word file.', [], 'Attach a scan (PDF) or a photo'],
-        risks: ['Business risks', 'Commercial and legal risk assessment of a contract or deal and what to change.', ['Assess the risks of a supply contract with 90-day deferred payment', 'The contractor asks for 100% prepayment. Risks and protection?', 'Risks of hiring a self-employed person instead of an employee'], 'Describe the deal or attach the contract'],
+        consult: ['Consultation', 'An answer to a legal question: rules, case law, step-by-step actions.', ['The bank forced insurance on my loan. How do I get the money back?', 'My employer did not pay my final settlement. What should I do?', 'A neighbour flooded my flat and refuses to pay. How do I recover damages?'], 'Describe the situation: what happened, when, amounts and documents', 'An answer with legal references'],
+        position: ['Legal position', 'A reasoned position with references to statutes and case law, counter-arguments and procedural steps.', ['The supplier is 45 days late, B2B contract. Position for recovering penalties and damages', 'Position on challenging a unilateral rate increase by the bank', 'The landlord keeps the deposit without grounds. Position for court'], 'Facts of the case, the client’s position and what must be proven', 'Rules, case law and arguments'],
+        draft: ['Draft a document', 'A ready text of a letter, claim, complaint, power of attorney or lawsuit.', ['Claim to a shop: refund for a defective phone bought 10 days ago', 'Power of attorney to represent me in a civil court case', 'Business letter asking a counterparty to postpone payment by 30 days'], 'To whom, from whom, and what to demand or say', 'Claim, complaint, lawsuit, power of attorney'],
+        summary: ['Summary', 'The essence of a long document: parties, key terms, risks and next steps.', [], 'Attach a document or paste the text', 'The essence of a long document'],
+        chat: ['Chat with a document', 'Ask about a contract or court decision — answers cite the clauses.', ['What penalties and hidden fees are in the contract?', 'Can I terminate early and what will I lose?', 'Which clauses contradict the law?'], 'Question about the document', 'Questions about your document'],
+        anon: ['Anonymise', 'Instantly hides names, passports, addresses, phones, accounts. Runs on your device — nothing is sent.', [], 'Paste text or attach a file', 'Hide personal data · on device'],
+        translate: ['Translate', 'Legal translation of files and texts keeping structure and terminology.', [], 'Paste text or attach a file', 'Legal translation of files'],
+        ocr: ['Scan → Word', 'Recognises a scan or photo of a document and builds a Word file.', [], 'Attach a scan (PDF) or a photo', 'Scan or photo → Word file'],
+        risks: ['Business risks', 'Commercial and legal risk assessment of a contract or deal and what to change.', ['Assess the risks of a supply contract with 90-day deferred payment', 'The contractor asks for 100% prepayment. Risks and protection?', 'Risks of hiring a self-employed person instead of an employee'], 'Describe the deal or attach the contract', 'Deal risks and what to change'],
       },
       aud: ['Answer for', { person: 'Individual', lawyer: 'Lawyer', business: 'Business' }],
       doct: { claim: 'Claim', complaint: 'Complaint', lawsuit: 'Lawsuit', poa: 'Power of attorney', letter: 'Letter', reply: 'Reply to a claim', statement: 'Application', contract: 'Contract' },
@@ -96,7 +98,7 @@
       micNo: 'Use dictation: tap 🎤 on your phone keyboard', micOn: 'Speak… tap again to finish', micErr: 'No microphone access', sttRun: 'Recognising speech…',
       disc: 'AI answers are for reference. Check conclusions with a lawyer before going to court or for large amounts.',
       you: 'You', ai: 'MAISONAX', file: 'File',
-      home: ['AI lawyer 24/7', 'Consultations, legal positions and documents in a minute — Russian and Armenian law', 'Ask a question', 'By voice'],
+      home: ['AI lawyer 24/7', 'An answer, a document or a contract review in a minute', 'Ask a question', 'By voice'],
       homeQ: { position: 'Position', draft: 'Document', summary: 'Summary', anon: 'Anonymise' },
       err: 'Could not get an answer', net: 'No connection. The answer keeps being prepared — reopen this screen later.',
     },
@@ -105,17 +107,18 @@
         lawyer: ['Իրավաբանների համար', 'Դիրքորոշում պրակտիկայի վերլուծությամբ', ['Հիմնավորված դիրքորոշում օրենքի և պրակտիկայի հղումներով', 'Ծավալուն տեքստերի համառոտագիր', 'Պայմանագրեր, դիմումներ, հայցեր', 'Անանունացում անվտանգ փոխանակման համար'], [['position', 'Դիրքորոշում'], ['summary', 'Համառոտագիր'], ['draft:lawsuit', 'Կազմել հայց'], ['anon', 'Անանունացում']]],
         business: ['Բիզնեսի համար', 'Քիչ ռուտին, արագ որոշումներ', ['Խորհրդատվություն ընկերության իրավական հարցերով', 'Հիմնականը երկար տեքստերից', 'Գործնական նամակագրություն', 'Առևտրային ռիսկերի գնահատում'], [['risks', 'Գնահատել ռիսկերը'], ['draft:letter', 'Գործնական նամակ'], ['summary', 'Համառոտագիր']]] },
       hubH: 'Ում կօգնի ԻԻ իրավաբանը', waitPrev: 'Սպասեք նախորդ հարցի պատասխանին', timeout: 'Սերվերը երկար չի պատասխանում։ Ստուգեք կապը և կրկնեք։', stopped: 'Պատասխանը կանգնեցված է',
+      cont: 'Շարունակել զրույցը', more: 'Այլ գործիքներ', seg: { person: 'Քաղաքացիներին', lawyer: 'Իրավաբաններին', business: 'Բիզնեսին' }, working: 'Պատասխանը պատրաստվում է…',
       title: 'ԻԻ իրավաբան', sub: 'ՌԴ և ՀՀ իրավունք · պատասխաններ օրենքի հղումներով',
       modes: {
-        consult: ['Խորհրդատվություն', 'Պատասխան իրավական հարցին՝ նորմեր, պրակտիկա, քայլ առ քայլ գործողություններ։', ['Բանկը վարկի հետ պարտադրել է ապահովագրություն։ Ինչպե՞ս վերադարձնել գումարը', 'Գործատուն աշխատանքից ազատելիս չի վճարել վերջնահաշվարկը։ Ի՞նչ անել', 'Հարևանը ջրով լցրել է բնակարանը և չի վճարում։ Ինչպե՞ս բռնագանձել վնասը'], 'Նկարագրեք իրավիճակը՝ ինչ է եղել, երբ, ինչ գումարներ և փաստաթղթեր կան'],
-        position: ['Իրավական դիրքորոշում', 'Հիմնավորված դիրքորոշում օրենքների և դատական պրակտիկայի հղումներով, հակափաստարկներ և դատավարական քայլեր։', ['Մատակարարն ուշացրել է 45 օր, B2B պայմանագիր։ Դիրքորոշում տուժանքի բռնագանձման համար', 'Բանկի կողմից տոկոսադրույքի միակողմանի բարձրացման վիճարկում', 'Վարձատուն առանց հիմքի պահում է երաշխիքային գումարը'], 'Գործի հանգամանքները և ինչ պետք է ապացուցել'],
-        draft: ['Կազմել փաստաթուղթ', 'Նամակի, պահանջի, բողոքի, լիազորագրի կամ հայցի պատրաստ տեքստ։', ['Պահանջ խանութին՝ վերադարձնել թերի հեռախոսի գումարը', 'Լիազորագիր դատարանում ներկայացնելու համար', 'Գործնական նամակ վճարման ժամկետը 30 օրով հետաձգելու մասին'], 'Ում, ումից և ինչ պահանջել կամ հայտնել'],
-        summary: ['Համառոտագիր', 'Ծավալուն փաստաթղթի էությունը՝ կողմեր, հիմնական պայմաններ, ռիսկեր։', [], 'Կցեք փաստաթուղթ կամ տեղադրեք տեքստը'],
-        chat: ['Զրույց փաստաթղթի հետ', 'Հարցեր տվեք պայմանագրի կամ դատական ակտի վերաբերյալ՝ կետերի հղումներով։', ['Ի՞նչ տուգանքներ և թաքնված վճարներ կան պայմանագրում', 'Կարո՞ղ եմ վաղաժամկետ լուծել պայմանագիրը', 'Ո՞ր կետերն են հակասում օրենքին'], 'Հարց փաստաթղթի վերաբերյալ'],
-        anon: ['Անանունացում', 'Ակնթարթորեն թաքցնում է ԱԱՀ, անձնագրեր, հասցեներ, հեռախոսներ, հաշիվներ։ Աշխատում է սարքում՝ ոչինչ չի ուղարկվում։', [], 'Տեղադրեք տեքստը կամ կցեք ֆայլ'],
-        translate: ['Թարգմանություն', 'Ֆայլերի և տեքստերի իրավաբանական թարգմանություն՝ կառուցվածքի պահպանմամբ։', [], 'Տեղադրեք տեքստը կամ կցեք ֆայլ'],
-        ocr: ['Սկան → Word', 'Ճանաչում է փաստաթղթի սկանը կամ լուսանկարը և կազմում Word ֆայլ։', [], 'Կցեք սկան (PDF) կամ լուսանկար'],
-        risks: ['Բիզնես ռիսկեր', 'Պայմանագրի կամ գործարքի առևտրային և իրավական ռիսկերի գնահատում։', ['Գնահատիր մատակարարման պայմանագրի ռիսկերը 90 օր հետաձգված վճարմամբ', 'Կապալառուն պահանջում է 100% կանխավճար։ Ռիսկեր', 'Ռիսկեր ինքնազբաղվածին աշխատողի փոխարեն ընդունելիս'], 'Նկարագրեք գործարքը կամ կցեք պայմանագիրը'],
+        consult: ['Խորհրդատվություն', 'Պատասխան իրավական հարցին՝ նորմեր, պրակտիկա, քայլ առ քայլ գործողություններ։', ['Բանկը վարկի հետ պարտադրել է ապահովագրություն։ Ինչպե՞ս վերադարձնել գումարը', 'Գործատուն աշխատանքից ազատելիս չի վճարել վերջնահաշվարկը։ Ի՞նչ անել', 'Հարևանը ջրով լցրել է բնակարանը և չի վճարում։ Ինչպե՞ս բռնագանձել վնասը'], 'Նկարագրեք իրավիճակը՝ ինչ է եղել, երբ, ինչ գումարներ և փաստաթղթեր կան', 'Պատասխան օրենքի հղումներով'],
+        position: ['Իրավական դիրքորոշում', 'Հիմնավորված դիրքորոշում օրենքների և դատական պրակտիկայի հղումներով, հակափաստարկներ և դատավարական քայլեր։', ['Մատակարարն ուշացրել է 45 օր, B2B պայմանագիր։ Դիրքորոշում տուժանքի բռնագանձման համար', 'Բանկի կողմից տոկոսադրույքի միակողմանի բարձրացման վիճարկում', 'Վարձատուն առանց հիմքի պահում է երաշխիքային գումարը'], 'Գործի հանգամանքները և ինչ պետք է ապացուցել', 'Նորմեր, պրակտիկա, փաստարկներ'],
+        draft: ['Կազմել փաստաթուղթ', 'Նամակի, պահանջի, բողոքի, լիազորագրի կամ հայցի պատրաստ տեքստ։', ['Պահանջ խանութին՝ վերադարձնել թերի հեռախոսի գումարը', 'Լիազորագիր դատարանում ներկայացնելու համար', 'Գործնական նամակ վճարման ժամկետը 30 օրով հետաձգելու մասին'], 'Ում, ումից և ինչ պահանջել կամ հայտնել', 'Պահանջ, բողոք, հայց, լիազորագիր'],
+        summary: ['Համառոտագիր', 'Ծավալուն փաստաթղթի էությունը՝ կողմեր, հիմնական պայմաններ, ռիսկեր։', [], 'Կցեք փաստաթուղթ կամ տեղադրեք տեքստը', 'Երկար փաստաթղթի էությունը'],
+        chat: ['Զրույց փաստաթղթի հետ', 'Հարցեր տվեք պայմանագրի կամ դատական ակտի վերաբերյալ՝ կետերի հղումներով։', ['Ի՞նչ տուգանքներ և թաքնված վճարներ կան պայմանագրում', 'Կարո՞ղ եմ վաղաժամկետ լուծել պայմանագիրը', 'Ո՞ր կետերն են հակասում օրենքին'], 'Հարց փաստաթղթի վերաբերյալ', 'Հարցեր ձեր փաստաթղթի մասին'],
+        anon: ['Անանունացում', 'Ակնթարթորեն թաքցնում է ԱԱՀ, անձնագրեր, հասցեներ, հեռախոսներ, հաշիվներ։ Աշխատում է սարքում՝ ոչինչ չի ուղարկվում։', [], 'Տեղադրեք տեքստը կամ կցեք ֆայլ', 'Թաքցնել անձնական տվյալները'],
+        translate: ['Թարգմանություն', 'Ֆայլերի և տեքստերի իրավաբանական թարգմանություն՝ կառուցվածքի պահպանմամբ։', [], 'Տեղադրեք տեքստը կամ կցեք ֆայլ', 'Ֆայլերի իրավաբանական թարգմանություն'],
+        ocr: ['Սկան → Word', 'Ճանաչում է փաստաթղթի սկանը կամ լուսանկարը և կազմում Word ֆայլ։', [], 'Կցեք սկան (PDF) կամ լուսանկար', 'Սկան կամ լուսանկար → Word'],
+        risks: ['Բիզնես ռիսկեր', 'Պայմանագրի կամ գործարքի առևտրային և իրավական ռիսկերի գնահատում։', ['Գնահատիր մատակարարման պայմանագրի ռիսկերը 90 օր հետաձգված վճարմամբ', 'Կապալառուն պահանջում է 100% կանխավճար։ Ռիսկեր', 'Ռիսկեր ինքնազբաղվածին աշխատողի փոխարեն ընդունելիս'], 'Նկարագրեք գործարքը կամ կցեք պայմանագիրը', 'Գործարքի ռիսկերը և ինչ փոխել'],
       },
       aud: ['Ում համար', { person: 'Քաղաքացի', lawyer: 'Իրավաբան', business: 'Բիզնես' }],
       doct: { claim: 'Պահանջ', complaint: 'Բողոք', lawsuit: 'Հայց', poa: 'Լիազորագիր', letter: 'Նամակ', reply: 'Պատասխան պահանջին', statement: 'Դիմում', contract: 'Պայմանագիր' },
@@ -138,7 +141,7 @@
       micNo: 'Օգտվեք ստեղնաշարի 🎤 թելադրությունից', micOn: 'Խոսեք… սեղմեք ևս մեկ անգամ ավարտելու համար', micErr: 'Խոսափողը հասանելի չէ', sttRun: 'Ճանաչում եմ խոսքը…',
       disc: 'ԻԻ պատասխանները տեղեկատվական են։ Դատարան դիմելուց առաջ ստուգեք իրավաբանի հետ։',
       you: 'Դուք', ai: 'MAISONAX', file: 'Ֆայլ',
-      home: ['ԻԻ իրավաբան 24/7', 'Խորհրդատվություն, դիրքորոշում և փաստաթղթեր մեկ րոպեում՝ ՌԴ և ՀՀ իրավունքով', 'Հարց տալ', 'Ձայնով'],
+      home: ['ԻԻ իրավաբան 24/7', 'Պատասխան, փաստաթուղթ կամ պայմանագրի վերլուծություն մեկ րոպեում', 'Հարց տալ', 'Ձայնով'],
       homeQ: { position: 'Դիրքորոշում', draft: 'Փաստաթուղթ', summary: 'Համառոտագիր', anon: 'Անանունացում' },
       err: 'Չհաջողվեց ստանալ պատասխան', net: 'Կապ չկա։ Պատասխանը շարունակում է պատրաստվել։',
     },
@@ -170,6 +173,7 @@
     up: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     new: '<path d="M12 5v14M5 12h14"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>', spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
     gem: '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/>',
   };
   const svg = (k, s) => `<svg viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ''}</svg>`;
@@ -306,40 +310,54 @@
   function paintQuota() { const el = Q('#aiQ'), q = st.quota; if (!el || !q) return; el.hidden = false; el.className = 'ai-q' + (q.unlimited ? ' unl' : q.left ? '' : ' out'); el.textContent = q.unlimited ? '∞ ' + L().unl : L().qs(q.left, q.limit); el.title = q.unlimited ? L().unl : L().quota(q.left, q.limit); }
 
   // ── экран ──
-  let B = null, F = null, rec = null;
+  let B = null, F = null, R0 = null, view = 'root', rec = null;
+  const AUD_LIST = { person: ['consult', 'draft', 'chat', 'summary'], lawyer: ['position', 'summary', 'draft', 'anon'], business: ['risks', 'draft', 'summary', 'consult'] };
+  const audNow = () => (AUD_LIST[st.aud] ? st.aud : 'person');
+  // главный экран ИИ-юриста: для кого → список инструментов; диалог открывается отдельным экраном
   function render(b, f) {
-    B = b; F = f; b.classList.add('ai-b'); f.classList.add('ai-f');
+    view = 'root'; R0 = b; b.classList.add('ai-b', 'ai-root'); if (f) { f.innerHTML = ''; f.hidden = true; }
+    paintRoot(); loadQuota();
+  }
+  function paintRoot() {
+    if (!R0) return; const l = L(), au = audNow(), list = AUD_LIST[au], rest = MODES.filter(m => !list.includes(m));
+    const last = LS.get('mx_ai_last', null), lt = last && (st.threads[last.mode] || []).length ? last.mode : null;
+    const row = m => `<button type="button" class="air-row" data-om="${m}"><span class="air-i">${svg(m, 20)}</span><span class="air-t"><b>${E(l.modes[m][0])}</b><small>${E(l.modes[m][4])}</small></span>${svg('chev', 16)}</button>`;
+    R0.innerHTML = `<div class="air">
+      ${lt ? `<button type="button" class="air-cont" data-om="${lt}"><span class="air-i">${svg(lt, 18)}</span><span class="air-t"><small>${E(st.busy ? l.working : l.cont)}</small><b>${E(l.modes[lt][0])}</b></span>${st.busy ? '<i class="air-dot"></i>' : ''}${svg('chev', 16)}</button>` : ''}
+      <div class="air-seg" role="tablist">${['person', 'lawyer', 'business'].map(k => `<button type="button" role="tab" data-raud="${k}" aria-selected="${k === au}">${E(l.seg[k])}</button>`).join('')}</div>
+      <p class="air-cap">${E(l.hub[au][1])}</p>
+      <div class="air-list">${list.map(row).join('')}</div>
+      <div class="air-h">${E(l.more)}</div>
+      <div class="air-grid">${rest.map(m => `<button type="button" class="air-tile" data-om="${m}">${svg(m, 18)}<span>${E(l.modes[m][0])}</span></button>`).join('')}</div>
+    </div>`;
+    R0.onclick = e => {
+      const b = e.target.closest('[data-om],[data-raud]'); if (!b) return; haptic();
+      if (b.dataset.raud) { st.aud = b.dataset.raud; LS.set('mx_ai_aud', st.aud); paintRoot(); return; }
+      openMode(b.dataset.om);
+    };
+  }
+  function chatView(m) {
+    return { get title() { return L().modes[m][0]; }, get sub() { return L().modes[m][4]; }, get act() { return '<span id="aiQ" class="ai-q" hidden></span>'; }, foot: true, render(b, f) { return renderChat(b, f, m); } };
+  }
+  function renderChat(b, f, m) {
+    view = 'chat'; setModeQuiet(m); B = b; F = f; b.classList.add('ai-b'); f.classList.add('ai-f'); f.hidden = false;
     paintBody(); paintFoot(); loadQuota();
     if (st.busy && st.busy.mode === st.mode) follow();
     setTimeout(toPlace, 30);
   }
+  function openMode(m) { if (!MODES.includes(m)) return; stopMic(); const t = T0(); if (t.push && t.openSheet === 'ai') t.push('ai', chatView(m)); }
   function paintBody() {
     if (!B) return; const l = L(), m = st.mode, M = l.modes[m], t = thread();
-    const modes = `<div class="ai-modes" role="tablist">${MODES.map(k => `<button type="button" role="tab" aria-selected="${k === m}" data-am="${k}" class="${k === m ? 'on' : ''}">${svg(k, 17)}<span>${E(l.modes[k][0])}</span></button>`).join('')}</div>`;
     let opts = '';
-    if (AUD_MODES[m]) opts += `<div class="ai-row"><span>${E(l.aud[0])}</span><div class="ai-seg">${['person', 'lawyer', 'business'].map(k => `<button type="button" data-aud="${k}" aria-pressed="${st.aud === k}">${E(l.aud[1][k])}</button>`).join('')}</div></div>`;
     if (m === 'draft') opts += `<div class="ai-chips">${Object.keys(l.doct).map(k => `<button type="button" data-dt="${k}" aria-pressed="${st.docType === k}">${E(l.doct[k])}</button>`).join('')}</div>`;
     if (m === 'translate') opts += `<label class="ai-row"><span>${E(l.to)}</span><select data-to>${TARGETS.map(([k, n]) => `<option value="${k}"${st.to === k ? ' selected' : ''}>${E(n)}</option>`).join('')}</select></label>`;
     if (m === 'anon') opts += `<label class="ai-tg"><input type="checkbox" data-orgs${st.orgs ? ' checked' : ''}><i></i><span>${E(l.orgs)}</span></label>`;
-    const intro = !t.length ? `<div class="ai-intro"><span class="ai-ii">${svg(m, 26)}</span><h3>${E(M[0])}</h3><p>${E(M[1])}</p>${COST[m] ? `<small class="ai-cost">${E(l.cost2)}</small>` : ''}
+    const intro = !t.length ? `<div class="ai-intro"><span class="ai-ii">${svg(m, 26)}</span><p>${E(M[1])}</p>${COST[m] ? `<small class="ai-cost">${E(l.cost2)}</small>` : ''}
       ${(NEED_DOC[m] || m === 'translate' || m === 'anon' || m === 'ocr') && !st.docs[m] ? `<button type="button" class="ai-drop" data-a="attach">${svg('up', 22)}<b>${E(l.drop)}</b><small>${E(l.dropSub)}</small></button>` : ''}
-      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}${m === 'consult' ? hubHtml() : ''}</div>` : '';
+      ${M[2].length ? `<div class="ai-ex">${M[2].map(x => `<button type="button" data-ex="${E(x)}">${E(x)}</button>`).join('')}</div>` : ''}</div>` : '';
     const banner = mode() !== 'server' && m !== 'anon' ? `<div class="ai-ban">${svg('lock', 18)}<span><b>${E(l.demoH)}</b>${E(l.demoP)}</span></div>` : mode() === 'server' && health().ai === false && m !== 'anon' ? `<div class="ai-ban">${svg('spark', 18)}<span><b>${E(l.offH)}</b>${E(l.offP)}</span></div>` : '';
-    B.innerHTML = `${modes}<div class="ai-opts">${opts}</div>${banner}<div class="ai-thread" aria-live="polite">${intro}${t.map(msgHtml).join('')}</div>${t.length ? `<div class="ai-new"><button type="button" data-a="new">${svg('new', 15)}${E(l.clear)}</button></div><p class="ai-disc">${E(l.disc)}</p>` : ''}`;
+    B.innerHTML = `<div class="ai-opts">${opts}</div>${banner}<div class="ai-thread" aria-live="polite">${intro}${t.map(msgHtml).join('')}</div>${t.length ? `<div class="ai-new"><button type="button" data-a="new">${svg('new', 15)}${E(l.clear)}</button></div><p class="ai-disc">${E(l.disc)}</p>` : ''}`;
     B.onclick = onBody; B.onchange = onChange;
-    const on = B.querySelector('.ai-modes .on'), row = B.querySelector('.ai-modes'); if (on && row) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
-  }
-  const AUD_IC = { person: 'consult', lawyer: 'position', business: 'risks' };
-  function hubHtml() {
-    const l = L();
-    return `<div class="ai-hub"><div class="ai-hub-h">${E(l.hubH)}</div>${['person', 'lawyer', 'business'].map(k => { const h = l.hub[k]; return `<div class="ai-hc${st.aud === k ? ' on' : ''}"><div class="ai-hc-t"><span>${svg(AUD_IC[k], 19)}</span><div><b>${E(h[0])}</b><small>${E(h[1])}</small></div></div><ul>${h[2].map(x => `<li>${E(x)}</li>`).join('')}</ul><div class="ai-hc-a">${h[3].map(a => `<button type="button" data-go="${a[0]}" data-au="${k}">${E(a[1])}</button>`).join('')}</div></div>`; }).join('')}</div>`;
-  }
-  // переход из карточек «для кого»: режим, вид документа и стиль ответа
-  function go(g, au) {
-    if (au) { st.aud = au; LS.set('mx_ai_aud', au); }
-    if (g === 'check') { const t = T0(); try { t.hideSheets(); t.setView('check'); } catch (e) {} return; }
-    const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); }
-    setMode(m); const ta = F && F.querySelector('[data-in]'); if (ta && !NEED_DOC[m] && m !== 'anon') setTimeout(() => ta.focus(), 60);
   }
   function msgHtml(x, i) {
     const l = L();
@@ -384,12 +402,9 @@
     if (el.matches('[data-orgs]')) { st.orgs = el.checked; haptic(); }
   }
   function onBody(e) {
-    const a = e.target.closest('[data-am],[data-aud],[data-dt],[data-ex],[data-go],[data-a],a[data-href]'); if (!a) return;
+    const a = e.target.closest('[data-dt],[data-ex],[data-a],a[data-href]'); if (!a) return;
     if (a.matches('a[data-href]')) { e.preventDefault(); const u = a.dataset.href; try { if (W && W.openLink) W.openLink(u); else window.open(u, '_blank', 'noopener'); } catch (er) {} return; }
     haptic();
-    if (a.dataset.am) return setMode(a.dataset.am);
-    if (a.dataset.go) return go(a.dataset.go, a.dataset.au);
-    if (a.dataset.aud) { st.aud = a.dataset.aud; LS.set('mx_ai_aud', st.aud); B.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', x === a)); B.querySelectorAll('.ai-hc').forEach((c, j) => c.classList.toggle('on', ['person', 'lawyer', 'business'][j] === st.aud)); return; }
     if (a.dataset.dt) { st.docType = a.dataset.dt; LS.set('mx_ai_doct', st.docType); B.querySelectorAll('[data-dt]').forEach(x => x.setAttribute('aria-pressed', x === a)); return; }
     if (a.dataset.ex != null) { const ta = F.querySelector('[data-in]'); ta.value = a.dataset.ex; (st.draft = st.draft || {})[st.mode] = ta.value; grow(ta); ta.focus(); return; }
     const k = a.dataset.a, i = +a.dataset.i, x = thread()[i];
@@ -462,7 +477,7 @@
     if (!body.messages.length && !docOut) { t.pop(); return; }
     const am = { role: 'assistant', content: '', pending: true, at: Date.now(), mode: m }; t.push(am);
     if (ta) { ta.value = ''; (st.draft = st.draft || {})[m] = ''; grow(ta); }
-    st.busy = { mode: m, msg: am, items: allItems, voice: st.voiceAsked }; st.voiceAsked = false;
+    st.busy = { mode: m, msg: am, items: allItems, voice: st.voiceAsked }; st.voiceAsked = false; LS.set('mx_ai_last', { mode: m });
     paintBody(); paintFoot(); scrollEnd(true);
     let r;
     try { r = await Promise.race([api('POST', 'ai/start', body), sleep(80e3).then(() => { throw Object.assign(new Error(l.timeout), { status: 0 }); })]); if (am.err) return; }
@@ -530,6 +545,7 @@
     if (!src.trim()) { say(l.bad); return; }
     const r = MXAnon.anonymize(src, { lang: lang(), orgs: st.orgs, keepOrgs: !st.orgs });
     t.push({ role: 'user', content: d ? '' : (q.length > 400 ? q.slice(0, 400) + '…' : q), file: d ? d.name : undefined });
+    LS.set('mx_ai_last', { mode: 'anon' });
     t.push({ role: 'assistant', kind: 'anon', content: r.text, items: r.items, counts: r.counts, total: r.total, file: d ? d.name : l.anonFile, mode: 'anon' });
     delete st.docs.anon; const ta = F && F.querySelector('[data-in]'); if (ta) { ta.value = ''; (st.draft = st.draft || {}).anon = ''; }
     haptic('ok'); saveThreads(); paintBody(); paintFoot(); scrollEnd(true);
@@ -581,23 +597,19 @@
 
   // ── карточка на главной ──
   function home() {
-    const h = Q('#hAI'); if (!h) return; const l = L(), au = ['person', 'lawyer', 'business'].includes(st.aud) ? st.aud : 'person', hb = l.hub[au];
-    h.innerHTML = `<div class="hai"><div class="hai-t"><span class="hai-i">${svg('spark', 22)}</span><div><b>${E(l.home[0])}</b><small>${E(l.home[1])}</small></div></div>
-      <div class="hai-a"><button type="button" class="hai-go" data-ai="consult">${svg('consult', 18)}<span>${E(l.home[2])}</span></button><button type="button" class="hai-mic" data-ai="voice" aria-label="${E(l.home[3])}">${svg('mic', 18)}<span>${E(l.home[3])}</span></button></div>
-      <div class="hai-seg" role="tablist">${['person', 'lawyer', 'business'].map(k => `<button type="button" role="tab" data-hau="${k}" aria-selected="${k === au}">${E(l.hub[k][0])}</button>`).join('')}</div>
-      <p class="hai-sub">${E(hb[1])}</p>
-      <div class="hai-q">${hb[3].map(x => `<button type="button" data-hgo="${x[0]}">${svg(x[0].split(':')[0] === 'check' ? 'summary' : x[0].split(':')[0], 16)}<span>${E(x[1])}</span></button>`).join('')}</div></div>`;
-    h.onclick = e => {
-      const b = e.target.closest('[data-ai],[data-hau],[data-hgo]'); if (!b) return; e.stopPropagation(); haptic();
-      if (b.dataset.hau) { st.aud = b.dataset.hau; LS.set('mx_ai_aud', st.aud); home(); return; }
-      if (b.dataset.hgo) { const g = b.dataset.hgo; if (g === 'check') { try { T0().setView('check'); } catch (er) {} return; } const [m, dt] = g.split(':'); if (dt) { st.docType = dt; LS.set('mx_ai_doct', dt); } open(m); return; }
-      const k = b.dataset.ai; open(k === 'voice' ? 'consult' : k); if (k === 'voice') setTimeout(() => F && mic(), 350);
-    };
+    const h = Q('#hAI'); if (!h) return; const l = L();
+    h.innerHTML = `<div class="hai2"><button type="button" class="hai2-m" data-ai="root"><span class="hai-i">${svg('spark', 20)}</span><span class="hai2-t"><b>${E(l.home[0])}</b><small>${E(l.home[1])}</small></span>${svg('chev', 16)}</button><button type="button" class="hai2-v" data-ai="voice" aria-label="${E(l.home[3])}">${svg('mic', 20)}</button></div>`;
+    h.onclick = e => { const b = e.target.closest('[data-ai]'); if (!b) return; e.stopPropagation(); haptic(); if (b.dataset.ai === 'voice') { open('consult'); setTimeout(() => F && F.isConnected && mic(), 450); } else open(); };
   }
-  function open(m) { if (m) setModeQuiet(m); const t = T0(); if (t.openAI) t.openAI(); }
+  function open(m) { const t = T0(); if (t.openAI) t.openAI(); if (m && MODES.includes(m)) openMode(m); }
   function setModeQuiet(m) { if (MODES.includes(m)) { st.mode = m; LS.set('mx_ai_mode', m); } }
 
-  document.addEventListener('mx:lang', () => { home(); if (B && B.isConnected && T0().openSheet === 'ai') { paintBody(); paintFoot(); paintQuota(); const sh = Q('#shAI'); const h2 = sh && sh.querySelector('.tsht h2'); if (h2) h2.innerHTML = `${E(L().title)}<small>${E(L().sub)}</small>`; } });
+  document.addEventListener('mx:lang', () => {
+    home(); if (T0().openSheet !== 'ai') return; const h2 = Q('#shAI .tsht h2');
+    if (view === 'chat' && B && B.isConnected) { paintBody(); paintFoot(); if (h2) h2.innerHTML = `${E(L().modes[st.mode][0])}<small>${E(L().modes[st.mode][4])}</small>`; }
+    else if (R0 && R0.isConnected) { paintRoot(); if (h2) h2.innerHTML = `${E(L().title)}<small>${E(L().sub)}</small>`; }
+    paintQuota();
+  });
   // незавершённый ответ после перезапуска приложения — продолжаем ждать
   setTimeout(() => {
     const j = LS.get('mx_ai_job', null); if (!j || !j.id || st.busy) return;
@@ -607,6 +619,6 @@
   }, 2500);
 
   document.addEventListener('visibilitychange', () => { if (document.hidden && window.speechSynthesis && speaking >= 0) { speechSynthesis.cancel(); speaking = -1; } });
-  window.MXAI = { render, home, t: k => L()[k], mode: setModeQuiet, open, md, docx, mergeTok, _st: st };
+  window.MXAI = { render, home, t: k => L()[k], mode: setModeQuiet, open, openMode, md, docx, mergeTok, _st: st };
   setTimeout(home, 0);
 })();

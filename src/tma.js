@@ -210,8 +210,6 @@
       ${st ? `<label class="msw"><span>${svg('headset', 18)}Я на смене — получаю новые обращения</span><input type="checkbox" id="mShift" ${u.onShift !== false ? 'checked' : ''}></label>
       <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Клиенты')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
       <div class="msec">Разделы</div>
-      ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор')}
-      ${mr('cases', 'case', 'Мои дела', 'Сроки ответа на претензию')}
       ${mr('plans', 'gem', 'Тарифы и оплата', 'Базовый, PRO / Суд, Бизнес')}
       ${S.health && S.health.botName ? mr('invite', 'users', 'Пригласить друга', u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой') : ''}
       ${mr('privacy', 'shield', 'Конфиденциальность', 'Как обрабатываются данные')}
@@ -335,11 +333,10 @@
           <button class="btn w-full mt-3" data-s="call">${svg('headset', 18)} ${open ? 'Открыть диалог' : 'Позвать оператора'}</button></div>
         <button class="titem" data-s="ai"><span class="tav">${svg('ai', 18)}</span><span class="grow"><b>ИИ-юрист — ответит сразу</b><span class="tmute">Консультации, документы, разбор договора · 24/7</span></span>${svg('chev', 18)}</button>
         ${rest.length ? `<div class="msec" style="margin-top:1.1rem">История обращений</div><div class="tlist">${rest.map(t => `<button class="titem" data-tk="${t.id}"><span class="grow"><b data-noi18n>${E(t.subject)}</b><span class="tmute">#T${t.id} · ${E(t.catName)} · ${ago(t.updatedAt)}</span></span>${t.rating ? `<span class="tpill gold" data-noi18n>${'★'.repeat(t.rating)}</span>` : `<span class="tpill closed">${ST_N.closed}</span>`}</button>`).join('')}</div>` : ''}
-        <div class="msec" style="margin-top:1.1rem">Частые вопросы</div><div class="tchips faq">${['Это заменяет юриста?', 'Сколько это стоит?', 'Где хранятся мои данные?', 'Как отправить претензию?'].map(q => `<button type="button" data-s="faq"><span>${q}</span></button>`).join('')}</div>
-        <p class="tmute" style="margin-top:1rem">Можно писать и прямо боту в Telegram — команда /operator. Ответы оператора приходят и сюда, и сообщением от бота.</p>`;
+        <div class="msec" style="margin-top:1.1rem">Частые вопросы</div><div class="tchips faq">${['Это заменяет юриста?', 'Сколько это стоит?', 'Где хранятся мои данные?', 'Как отправить претензию?'].map(q => `<button type="button" data-s="faq"><span>${q}</span></button>`).join('')}</div>`;
       b.onclick = e => {
         const s = e.target.closest('[data-s]'), t = e.target.closest('[data-tk]'); if (!s && !t) return; H.tap();
-        if (s && s.dataset.s === 'ai') { if (window.MXAI) MXAI.mode('consult'); ST.ai = []; showSheet('ai'); }
+        if (s && s.dataset.s === 'ai') { if (window.MXAI) MXAI.open('consult'); else { ST.ai = []; showSheet('ai'); } }
         if (s && s.dataset.s === 'faq') { hideSheets(); go('#secFaq'); }
         if (s && s.dataset.s === 'call') push('support', open ? chatView(open.id, false) : newTicketView());
         if (t) push('support', chatView(+t.dataset.tk, false));
@@ -486,7 +483,7 @@
     const m = /^(support|admin)(?:[=-](t=)?(\w+))?$/.exec(r || '');
     if (m && m[1] === 'support') { ST.support = [ROOT.support]; showSheet('support'); if (m[3] && /^\d+$/.test(m[3])) push('support', chatView(+m[3], false)); }
     else if (m && m[1] === 'admin' && S.staff) { if (m[3] && !m[2] && A[m[3]]) aTab = m[3]; ST.admin = [ROOT.admin]; showSheet('admin'); if (m[2] && /^\d+$/.test(m[3])) { aTab = 'tickets'; push('admin', chatView(+m[3], true)); } }
-    else if (/^ai(?:[=-]\w+)?$/.test(r || '')) { const md = (r.split(/[=-]/)[1]) || ''; if (window.MXAI && md) MXAI.mode(md); ST.ai = []; showSheet('ai'); }
+    else if (/^ai(?:[=-]\w+)?$/.test(r || '')) { const md = (r.split(/[=-]/)[1]) || ''; ST.ai = []; showSheet('ai'); if (window.MXAI && md) MXAI.openMode(md); }
     else if (r === 'check') { hideSheets(); go('#secTypes'); } else if (r === 'pricing') { hideSheets(); go('#secPricing'); }
   }
   Q('#tmaBell') && (Q('#tmaBell').onclick = openNotes);
@@ -504,28 +501,31 @@
   // ИИ-юрист: экран рисует модуль tma-ai.js (свои тексты на трёх языках)
   ROOT.ai = {
     get title() { return window.MXAI ? MXAI.t('title') : 'ИИ-юрист'; }, get sub() { return window.MXAI ? MXAI.t('sub') : ''; },
-    get act() { return '<span id="aiQ" class="ai-q" hidden></span>'; }, foot: true,
+    get act() { return '<span id="aiQ" class="ai-q" hidden></span>'; },
     render(b, f, el) { if (!window.MXAI) { b.innerHTML = '<div class="tempty">…</div>'; return; } return MXAI.render(b, f, el); },
   };
+  let toolsSeg = 'calc';
   ROOT.tools = {
-    title: 'Инструменты', sub: 'Калькуляторы, шаблоны и памятки',
+    title: 'Сервисы', sub: 'Калькуляторы, шаблоны и памятки',
     render(b) {
       const it = (attr, i, t, d) => `<button class="mrow" type="button" ${attr}>${svg(i, 18)}<span><b>${t}</b><small>${d}</small></span>${svg('chev', 16)}</button>`;
       const sec = Q('#secTools'), bank = !!sec && window.MX_CC !== 'am';
-      b.innerHTML = `<div class="msec" style="margin-top:0">Расчёты и документы</div>
-        ${it('data-u="calc"', 'chart', 'Калькулятор займа и госпошлины', 'Проценты, переплата, пошлина по цене иска')}
+      // две вкладки вместо одного длинного списка
+      const calc = `${it('data-u="calc"', 'chart', 'Калькулятор займа и госпошлины', 'Проценты, переплата, пошлина')}
         ${it('data-u="tpl"', 'journal', 'Шаблоны документов', 'Претензия, отказ от услуги, жалоба')}
-        ${it('data-u="log"', 'note', 'Журнал коллекторов', 'Звонки и сообщения: нарушения по времени и частоте')}
-        ${it('data-u="hl"', 'text', 'Подсветка в тексте', 'Проблемные условия прямо в договоре')}
+        ${it('data-u="log"', 'note', 'Журнал коллекторов', 'Нарушения по времени и частоте')}
+        ${it('data-u="hl"', 'text', 'Подсветка в тексте', 'Проблемные условия в договоре')}
         ${it('data-u="ics"', 'clock', 'Напоминание о сроке ответа', 'Файл для календаря')}
-        ${bank ? it('data-tl="bank"', 'case', 'Банкротство: МФЦ или суд?', 'Ориентир по 127-ФЗ') : ''}
-        <div class="msec">Памятки</div>
-        ${it('data-t="how"', 'help', 'Как это работает', 'Шаги проверки и что вы получите')}
+        ${bank ? it('data-tl="bank"', 'case', 'Банкротство: МФЦ или суд?', 'Ориентир по 127-ФЗ') : ''}`;
+      const memo = `${it('data-t="how"', 'help', 'Как это работает', 'Шаги проверки и результат')}
         ${it('data-t="send"', 'send', 'Как отправить претензию', 'Почта, курьер, электронно')}
         ${it('data-tl="faq"', 'journal', 'Вопросы и ответы', 'Коротко о главном')}
-        ${it('data-tl="price"', 'gem', 'Тарифы', 'Что входит в каждый тариф')}
         ${it('data-tl="about"', 'journal', 'Что входит в сервис', 'Все возможности MAISONAX')}`;
-      b.onclick = e => { const x = e.target.closest('[data-tl]'); if (!x) return; H.tap(); hideSheets(); setView({ bank: 'bank', faq: 'faq', price: 'pricing', about: 'about' }[x.dataset.tl]); };
+      b.innerHTML = `<div class="tseg" role="tablist"><button type="button" role="tab" data-tseg="calc" aria-selected="${toolsSeg === 'calc'}">Расчёты и документы</button><button type="button" role="tab" data-tseg="memo" aria-selected="${toolsSeg === 'memo'}">Памятки</button></div><div class="tsegb">${toolsSeg === 'calc' ? calc : memo}</div>`;
+      b.onclick = e => {
+        const sg = e.target.closest('[data-tseg]'); if (sg) { H.tap(); toolsSeg = sg.dataset.tseg; ROOT.tools.render(b); return; }
+        const x = e.target.closest('[data-tl]'); if (!x) return; H.tap(); hideSheets(); setView({ bank: 'bank', faq: 'faq', price: 'pricing', about: 'about' }[x.dataset.tl]);
+      };
     }
   };
 
@@ -543,11 +543,10 @@
       let cases = []; try { cases = store.get('cases') || []; } catch (e) {}
       b.innerHTML = `<div class="tcard tprof"><div class="trow">${ava(u.first_name || TGU.first_name, photo, 'l')}<div class="grow"><h3 data-noi18n style="font-size:17px">${E(u.name || TGU.first_name)}</h3><div class="tmute" data-noi18n>${u.username ? '@' + E(u.username) + ' · ' : ''}ID ${E(u.id || TGU.id)}</div>${u.role && u.role !== 'user' ? `<span class="tpill gold mt-1">${u.role === 'admin' ? 'Администратор' : 'Поддержка'}</span>` : ''}</div></div>
         <div class="tstat"><div><b data-noi18n>${u.audits || 0}</b><span>аудитов</span></div><div><b data-noi18n>${u.docs || 0}</b><span>пакетов документов</span></div><div><b data-noi18n>${cases.length}</b><span>дел</span></div></div>
-        <div class="tmute mt-2">Вход через Telegram — регистрация и пароль не нужны.</div></div>
+        </div>
         <div class="tcard"><h3>Доступ</h3><div class="tbtns" style="justify-content:flex-start">${acc.join('') || (S.mode === 'server' && S.staff ? '<span class="tpill gold">Доступ сотрудника — всё открыто</span>' : '<span class="tmute">Бесплатный диагноз. Документы — по тарифу.</span>')}</div><button class="btn mt-3 w-full" data-pf="plans">Тарифы и оплата</button></div>
         ${S.staff ? `<button class="mrow" type="button" data-pf="admin">${svg('shield', 18)}<span><b>Панель администратора</b><small>${u.role === 'admin' ? 'Статистика, обращения, пользователи, настройки' : 'Обращения пользователей'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="cases">${svg('case', 18)}<span><b>Мои дела</b><small>${cases.length ? 'Дел: ' + cases.length + ' · сроки ответа на претензию' : 'Сохраните дело после аудита'}</small></span>${svg('chev', 16)}</button>
-        <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'ИИ-юрист и живой оператор'}</small></span>${svg('chev', 16)}</button>
         ${S.health && S.health.botName ? `<button class="mrow" type="button" data-pf="invite">${svg('users', 18)}<span><b>Пригласить друга</b><small>${u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="menu">${svg('gear', 18)}<span><b>Настройки</b><small>Язык, страна, уведомления</small></span>${svg('chev', 16)}</button>
         <button class="mrow" type="button" data-pf="wipe">${svg('trash', 18)}<span><b class="tdanger" style="border:0">Удалить мои данные на устройстве</b><small>Черновик, дела, настройки</small></span></button>
@@ -754,10 +753,9 @@
     <div class="hhead"><div><small id="hHello"></small><h1 id="hName"></h1></div><button type="button" class="hlaw" data-h="law" id="hLaw"></button></div>
     <button type="button" class="hcta" data-h="check"><span class="hcta-i">${svg('check', 26)}</span><span class="hcta-t"><b>Проверить договор</b><small>Бесплатно · около минуты · ссылки на закон</small></span><span class="hcta-a">${svg('chev', 20)}</span></button>
     <div id="hAI" data-noi18n></div>
-    <div class="hwhy">${[['shield', 'Найдёт незаконные условия', 'навязанные услуги, ставки выше лимита'], ['gem', 'Посчитает, сколько вернуть', 'переплата, неустойка, штраф 50%'], ['journal', 'Подготовит документы', 'претензия, жалобы, иск — за минуту']].map(x => `<div>${svg(x[0], 18)}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
     <div id="hCards"></div>
     <div class="msec">Частые проверки</div>
-    <div class="hgrid">${TILES.map(t => `<button type="button" class="htile" data-hct="${t[0]}">${svg(t[1], 20)}<b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>
+    <div class="hgrid">${TILES.map(t => `<button type="button" class="htile" data-hct="${t[0]}">${svg(t[1], 20)}<b>${t[2]}</b></button>`).join('')}</div>
     <div class="hshort">${[['pricing', 'gem', 'Тарифы'], ['faq', 'help', 'Вопросы'], ['cases', 'case', 'Мои дела'], ['about', 'journal', 'О сервисе']].map(x => `<button type="button" data-h="v:${x[0]}"><span>${svg(x[1], 22)}</span><small>${x[2]}</small></button>`).join('')}</div>
     <p class="hfoot">${svg('shield', 14)}<span>Текст договора не покидает устройство · выводы со ссылками на закон</span></p>
   </section>`);
@@ -1237,6 +1235,6 @@
     const r = decodeURIComponent((location.hash || '').slice(1) || (W && W.initDataUnsafe.start_param) || '');
     route(r);
     if (S.mode === 'local') document.documentElement.classList.add('tma-demo');
-    window.MXTMA = { S, api, showSheet, hideSheets, setView, svg, H, say, E, confirmBox, openAI: md => { if (window.MXAI && md) MXAI.mode(md); ST.ai = []; showSheet('ai'); }, get openSheet() { return openSheet; }, openMenu, onLive: () => { if (cur && cur.redraw) cur.redraw(false).catch(() => {}); } };
+    window.MXTMA = { S, api, showSheet, hideSheets, setView, svg, H, say, E, confirmBox, openAI: () => { ST.ai = []; showSheet('ai'); }, push, get openSheet() { return openSheet; }, openMenu, onLive: () => { if (cur && cur.redraw) cur.redraw(false).catch(() => {}); } };
   })();
 })();
