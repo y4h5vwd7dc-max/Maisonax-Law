@@ -952,3 +952,7 @@ html.tma dialog#tmaPriv[open]{width:min(calc(100vw - 24px),600px)!important;max-
 #tmaPriv .tpv-ok{min-height:46px;padding:0 26px;border-radius:14px;border:0;background:linear-gradient(180deg,#E9C766,#C9A43A);color:#14100A;font-size:15px;font-weight:650}
 @media(max-width:380px){#tmaPriv .tpv-sum{grid-template-columns:minmax(0,1fr)}#tmaPriv .tpv-f{grid-template-columns:1fr}}
 #tmaPriv{hyphens:manual;-webkit-hyphens:manual}#tmaPriv .tpv-f{grid-template-columns:1fr 1fr}#tmaPriv .tpv-w{font-size:12.5px;line-height:1.25;text-align:left}
+/* v13 · исправления логики шага «Текст» */
+html.tma #modeBar[style*="display: none"],html.tma #modeBar[style*="display:none"]{display:none!important}
+html.tma #mxDateW.s2date[hidden]{display:none!important}
+#tmaSum .ts-roi.ts-staff{background:color-mix(in srgb,#4CC38A 10%,transparent);color:color-mix(in srgb,#4CC38A 80%,var(--ink))}

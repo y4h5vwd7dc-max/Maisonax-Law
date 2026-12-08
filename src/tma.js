@@ -150,8 +150,9 @@
   try { const d = Q('#authDlg'); if (d && d.open) d.close(); } catch (e) {}
   try {
     const _mySub = window.mySub, _unl = window.unlocked;
-    window.mySub = function () { const s = _mySub.apply(this, arguments); if (s) return s; const u = S.user; return u && u.subUntil > Date.now() ? { until: u.subUntil } : null; };
-    window.unlocked = function () { const r = _unl.apply(this, arguments); if (r) return r; const u = S.user; return u && u.proUntil > Date.now() ? 'pro' : null; };
+    const staffAcc = () => { const u = S.user; return S.mode === 'server' && !!(u && (u.role === 'admin' || u.role === 'support')); }; // в демо-режиме замки остаются, чтобы был виден путь клиента
+    window.mySub = function () { const s = _mySub.apply(this, arguments); if (s) return s; const u = S.user; if (u && u.subUntil > Date.now()) return { until: u.subUntil }; return staffAcc() ? { until: Date.now() + 365 * 864e5, staff: true } : null; };
+    window.unlocked = function () { const r = _unl.apply(this, arguments); if (r) return r; const u = S.user; if (u && u.proUntil > Date.now()) return 'pro'; return staffAcc() ? 'pro' : null; };
   } catch (e) {}
   const consentTxt = () => { try { const p = Q('#consent p'); if (p) p.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-cookie"/></svg> ' + E(tr('Для работы сервиса используются имя и ID вашего Telegram-профиля. Продолжая, вы соглашаетесь на обработку данных.')) + ' <a href="#" data-t="privacy" class="underline">' + E(tr('Политика')) + '</a>'; } catch (e) {} };
   consentTxt(); document.addEventListener('mx:lang', () => setTimeout(consentTxt, 60)); document.addEventListener('click', e => { if (e.target.closest('button[data-cc],a[data-cc],[data-ccset]')) setTimeout(consentTxt, 120); });
@@ -916,6 +917,7 @@
     const lang = (window.mxI18n && mxI18n.lang) || 'ru', am = window.MX_CC === 'am', key = lang + am + !!Q('#s2Comp');
     const D = S2T[lang] || S2T.ru;
     const c = Q('#s2Coll'), cf = Q('#collectorFields'); if (c && cf) c.hidden = cf.classList.contains('hidden');
+    { let ct0 = ''; try { ct0 = ctype || ''; } catch (e) {} const dw = Q('#mxDateW'); if (dw) dw.hidden = !(ct0 === 'loan' && !am); }
     const dz = Q('#dropZone'), fn = Q('#fileNameText'); if (dz && fn) dz.classList.toggle('s2file', /:\s*\S/.test(fn.textContent));
     ['#modeContract', '#modeCollector', '#pasteBtn', '#demoBtn', '#clearBtn'].forEach(q => { const b = Q(q); if (!b) return;
       for (const n of [...b.childNodes]) if (n.nodeType === 3 && n.textContent.trim()) { const h = document.createElement('span'); h.className = 's2gone'; b.insertBefore(h, n); h.appendChild(n); } });
@@ -944,6 +946,13 @@
 
   // шаг 1: все типы договоров сразу раскрыты — без кнопки «Все типы»
   try { const stp = Q('#secTypes'); if (stp) stp.classList.remove('pop-on'); } catch (e) {}
+  // нажатие на уже выбранный тип договора — сразу дальше, к тексту (раньше ничего не происходило)
+  Q('#secTypes') && Q('#secTypes').addEventListener('click', e => {
+    const c = e.target.closest('.ct-card[data-ct]'); if (!c) return;
+    let cur = null; try { cur = ctype; } catch (er) {}
+    const same = c.dataset.ct === cur;
+    setTimeout(() => { try { if (same && ctype === c.dataset.ct && S.step === 'type') setStep('text'); } catch (er) {} }, 350);
+  });
   try { document.querySelectorAll('#secTypes .ct-gh').forEach(h => { if (/текущий модуль/i.test(h.textContent)) h.textContent = 'Финансы'; }); } catch (e) {}
 
   // удаление данных с устройства (из профиля и из политики конфиденциальности)
@@ -953,6 +962,12 @@
     location.reload();
   }
   window.addEventListener('mx:wipe', wipeData);
+
+  // ── доступ изменился (оплата прошла, выдан PRO, роль сотрудника) — отчёт перерисовывается без замков
+  { let was = null;
+    setInterval(() => { let now = false; try { now = !!unlocked(); } catch (e) { return; }
+      if (was !== null && now !== was) { try { if (auditResult) renderResults(); } catch (e) {} }
+      was = now; }, 500); }
 
   // ── шаг 3 «Отчёт»: короткая сводка сверху — что нашли, сколько вернуть, сколько стоит решение ──
   const RS = { key: '' };
@@ -966,15 +981,15 @@
     const risk = ar.riskIndex != null ? ar.riskIndex : parseInt((Q('#scoreVal') || {}).textContent) || 0;
     const sum = Math.round(ar.totalRefund || 0), cc = window.MX_CC === 'am' ? 'am' : 'ru';
     let pro = 1490; try { pro = TIERS.pro.price || pro; } catch (e) {}
-    const key = [risk, sum, list.length, crit, cc, (window.mxI18n && mxI18n.lang) || 'ru'].join('|'); if (key === RS.key && !el.hidden) return; RS.key = key;
+    const key = [risk, sum, list.length, crit, cc, (window.mxI18n && mxI18n.lang) || 'ru', ar.riskIndex == null ? 0 : 1].join('|') + '|' + (() => { try { return (mySub() || {}).staff ? 's' : ''; } catch (e) { return ''; } })(); if (key === RS.key && !el.hidden) return; RS.key = key;
     const money = v => { try { return fmt(v); } catch (e) { return Math.round(v).toLocaleString('ru-RU') + (cc === 'am' ? ' ֏' : ' ₽'); } };
     const lvl = risk >= 60 ? 'hi' : risk >= 30 ? 'md' : 'ok'; let lvlT = { hi: 'Высокий риск', md: 'Умеренный риск', ok: 'Низкий риск' }[lvl]; try { lvlT = riskLevel(risk).t || lvlT; } catch (e) {}
-    const k = sum > 0 ? Math.floor(sum / pro) : 0;
+    const k = sum > 0 ? Math.floor(sum / pro) : 0; let staffOn = false; try { staffOn = !!(mySub() || {}).staff; } catch (e) {}
     el.hidden = false; el.className = 'ts-' + lvl;
     el.innerHTML = `<div class="ts-top"><span class="ts-risk"><i></i>${E(tr(lvlT))}</span><span class="ts-score" data-noi18n>${risk}<small>/100</small></span></div>
       ${sum > 0 ? `<small class="ts-l">${E(tr('Можно вернуть по закону'))}</small><b class="ts-sum" data-noi18n>${E(money(sum))}</b>` : `<b class="ts-sum ts-none">${E(tr(list.length ? 'Условия, которые стоит оспорить' : 'Явных нарушений не найдено'))}</b>`}
       <div class="ts-stats"><div><b data-noi18n>${list.length}</b><span>${E(tr('нарушений'))}</span></div><div><b data-noi18n>${crit}</b><span>${E(tr('критичных'))}</span></div><div><b data-noi18n>8</b><span>${E(tr('документов в пакете'))}</span></div></div>
-      ${list.length ? `<div class="ts-roi">${k >= 2 ? `${E(tr('Пакет PRO окупается в'))} <b data-noi18n>${k}×</b> — <span data-noi18n>${E(money(pro))}</span> ${E(tr('против'))} <span data-noi18n>${E(money(sum))}</span>` : E(tr('Претензия и жалобы по вашему делу готовы за минуту'))}</div>` : ''}`;
+      ${staffOn ? `<div class="ts-roi ts-staff">${E(tr('Доступ сотрудника: отчёт и документы открыты без оплаты'))}</div>` : ''}${!staffOn && list.length ? `<div class="ts-roi">${k >= 2 ? `${E(tr('Пакет PRO окупается в'))} <b data-noi18n>${k}×</b> — <span data-noi18n>${E(money(pro))}</span> ${E(tr('против'))} <span data-noi18n>${E(money(sum))}</span>` : E(tr('Претензия и жалобы по вашему делу готовы за минуту'))}</div>` : ''}`;
   }
   setInterval(() => { if (S.view === 'check' && !document.hidden) reportSum(); }, 600);
 
