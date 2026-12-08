@@ -29,6 +29,7 @@
   const dt = t => new Date(t).toLocaleString(LOC(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const dayLbl = t => { const d = new Date(t), n = new Date(); if (d.toDateString() === n.toDateString()) return A_(3); n.setDate(n.getDate() - 1); if (d.toDateString() === n.toDateString()) return A_(4); return dLong(t); };
   const IC = {
+    ai: '<path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M7 21h10M12 17v4"/><path d="M8.5 13.5a3.5 3.5 0 1 1 7 0c0 1.5-1 2.5-1.5 3.5h-4c-.5-1-1.5-2-1.5-3.5z"/>',
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     check: '<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 13l2 2 4-4"/>',
     tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
@@ -165,13 +166,15 @@
     `<nav id="tmaTabs" aria-label="Разделы приложения">
       <button type="button" data-tab="home">${svg('home')}<span>Главная</span></button>
       <button type="button" data-tab="check">${svg('check')}<span>Проверка</span></button>
-      <button type="button" data-tab="tools">${svg('tools')}<span>Инструменты</span></button>
-      <button type="button" data-tab="support">${svg('help')}<span>Поддержка</span><i class="bd" data-noi18n></i></button>
+      <button type="button" data-tab="ai" class="tab-ai">${svg('ai')}<span>ИИ-юрист</span></button>
+      <button type="button" data-tab="tools">${svg('tools')}<span>Сервисы</span></button>
+      <button type="button" data-tab="support">${svg('help')}<span data-noi18n data-tl="support">Поддержка</span><i class="bd" data-noi18n></i></button>
       <button type="button" data-tab="profile">${svg('user')}<span>Профиль</span></button>
     </nav>
     <section class="tsheet" id="shSupport" aria-label="Поддержка"></section>
     <section class="tsheet" id="shProfile" aria-label="Профиль"></section>
     <section class="tsheet" id="shTools" aria-label="Инструменты"></section>
+    <section class="tsheet" id="shAI" aria-label="ИИ-юрист" data-noi18n></section>
     <section class="tsheet full" id="shAdmin" aria-label="Панель администратора" data-noi18n></section>
     <div id="tmaScrim" hidden></div>
     <div id="tmaMenu" class="msheet" hidden><div class="mcard" role="dialog" aria-label="Меню"></div></div>
@@ -236,8 +239,8 @@
   Q('#tmaMe') && (Q('#tmaMe').onclick = openMenu);
 
   // ── стек экранов внутри листов ──
-  const ST = { support: [], profile: [], admin: [], tools: [] };
-  const SH = { support: Q('#shSupport'), profile: Q('#shProfile'), admin: Q('#shAdmin'), tools: Q('#shTools') };
+  const ST = { support: [], profile: [], admin: [], tools: [], ai: [] };
+  const SH = { support: Q('#shSupport'), profile: Q('#shProfile'), admin: Q('#shAdmin'), tools: Q('#shTools'), ai: Q('#shAI') };
   let openSheet = null, cur = null;
   function showSheet(k, view) {
     Object.keys(SH).forEach(x => SH[x].classList.toggle('on', x === k));
@@ -252,7 +255,7 @@
     const v = ST[k][ST[k].length - 1], el = SH[k], deep = ST[k].length > 1 || k === 'admin';
     cur = v;
     // шапка раздела: корневой экран — значок раздела слева и крестик справа; вложенный — стрелка «назад» слева
-    const ico = { tools: 'tools', support: 'headset', profile: 'user', admin: 'shield' }[k] || 'note';
+    const ico = { tools: 'tools', support: 'headset', profile: 'user', admin: 'shield', ai: 'ai' }[k] || 'note';
     const xb = `<button class="tsx" type="button" data-sx aria-label="${deep ? 'Назад' : 'Закрыть'}">${svg(deep ? 'back' : 'x', 18)}</button>`;
     el.innerHTML = `<div class="tsh ${deep ? 'deep' : 'root'}">${deep ? xb : `<span class="tshi" aria-hidden="true">${svg(ico, 20)}</span>`}<div class="tsht">${v.head ? '' : `<h2>${E(v.title)}${v.sub ? `<small>${E(v.sub)}</small>` : ''}</h2>`}</div>${v.act || ''}${deep ? '' : xb}</div><div class="tsb"></div>${v.foot ? '<div class="tfoot"></div>' : ''}`;
     el.querySelector('[data-sx]').onclick = () => { H.tap(); pop(k); };
@@ -303,11 +306,14 @@
   }
   // ссылки исходной страницы (#secPricing и т. п.) открывают нужный экран
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#sec"],a[href="#mxCabinet"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.getAttribute('href')); }, true);
+  // короткая подпись вкладки поддержки по-армянски: полная не помещается в шесть вкладок
+  const tabLabels = () => { const l = (window.mxI18n && mxI18n.lang) || 'ru', sp = Q('#tmaTabs [data-tl="support"]'); if (sp) sp.textContent = { ru: 'Поддержка', en: 'Support', hy: 'Օգնություն' }[l] || 'Поддержка'; };
+  tabLabels(); document.addEventListener('mx:lang', () => setTimeout(tabLabels, 30));
   function setTab(k) { document.querySelectorAll('#tmaTabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === k)); }
   Q('#tmaTabs').addEventListener('click', e => {
     const b = e.target.closest('[data-tab]'); if (!b) return; H.sel(); const k = b.dataset.tab;
     closeMenu();
-    if (k === 'support' || k === 'profile' || k === 'tools') { if (openSheet === k) hideSheets(); else { ST[k] = []; showSheet(k); } return; }
+    if (k === 'support' || k === 'profile' || k === 'tools' || k === 'ai') { if (openSheet === k) hideSheets(); else { ST[k] = []; showSheet(k); } return; }
     hideSheets(); Q('#chatWin') && Q('#chatWin').classList.remove('open');
     if (k === 'home') { if (S.view === 'home') topNow(); else setView('home'); } else { if (S.view === 'check') topNow(); else setView('check'); }
   });
@@ -479,6 +485,7 @@
     const m = /^(support|admin)(?:[=-](t=)?(\w+))?$/.exec(r || '');
     if (m && m[1] === 'support') { ST.support = [ROOT.support]; showSheet('support'); if (m[3] && /^\d+$/.test(m[3])) push('support', chatView(+m[3], false)); }
     else if (m && m[1] === 'admin' && S.staff) { if (m[3] && !m[2] && A[m[3]]) aTab = m[3]; ST.admin = [ROOT.admin]; showSheet('admin'); if (m[2] && /^\d+$/.test(m[3])) { aTab = 'tickets'; push('admin', chatView(+m[3], true)); } }
+    else if (/^ai(?:[=-]\w+)?$/.test(r || '')) { const md = (r.split(/[=-]/)[1]) || ''; if (window.MXAI && md) MXAI.mode(md); ST.ai = []; showSheet('ai'); }
     else if (r === 'check') { hideSheets(); go('#secTypes'); } else if (r === 'pricing') { hideSheets(); go('#secPricing'); }
   }
   Q('#tmaBell') && (Q('#tmaBell').onclick = openNotes);
@@ -493,6 +500,12 @@
   }
 
   // ───────────────── ИНСТРУМЕНТЫ ─────────────────
+  // ИИ-юрист: экран рисует модуль tma-ai.js (свои тексты на трёх языках)
+  ROOT.ai = {
+    get title() { return window.MXAI ? MXAI.t('title') : 'ИИ-юрист'; }, get sub() { return window.MXAI ? MXAI.t('sub') : ''; },
+    get act() { return '<span id="aiQ" class="ai-q" hidden></span>'; }, foot: true,
+    render(b, f, el) { if (!window.MXAI) { b.innerHTML = '<div class="tempty">…</div>'; return; } return MXAI.render(b, f, el); },
+  };
   ROOT.tools = {
     title: 'Инструменты', sub: 'Калькуляторы, шаблоны и памятки',
     render(b) {
@@ -739,6 +752,7 @@
   if (main) main.insertAdjacentHTML('afterbegin', `<section id="tmaHome" aria-label="Главная">
     <div class="hhead"><div><small id="hHello"></small><h1 id="hName"></h1></div><button type="button" class="hlaw" data-h="law" id="hLaw"></button></div>
     <button type="button" class="hcta" data-h="check"><span class="hcta-i">${svg('check', 26)}</span><span class="hcta-t"><b>Проверить договор</b><small>Бесплатно · около минуты · ссылки на закон</small></span><span class="hcta-a">${svg('chev', 20)}</span></button>
+    <div id="hAI" data-noi18n></div>
     <div class="hwhy">${[['shield', 'Найдёт незаконные условия', 'навязанные услуги, ставки выше лимита'], ['gem', 'Посчитает, сколько вернуть', 'переплата, неустойка, штраф 50%'], ['journal', 'Подготовит документы', 'претензия, жалобы, иск — за минуту']].map(x => `<div>${svg(x[0], 18)}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
     <div id="hCards"></div>
     <div class="msec">Частые проверки</div>
@@ -771,6 +785,7 @@
     let cs = []; try { cs = store.get('cases') || []; } catch (e) {}
     if (cs.length) { const near = cs.filter(c => c.sentAt).map(c => c.days - Math.floor((Date.now() - c.sentAt) / 864e5)).sort((a, b) => a - b)[0]; cards.push(`<button type="button" class="hcard" data-h="cases">${svg('case', 20)}<span><b>${E(tr('Мои дела'))}: ${cs.length}</b><small>${near != null ? (near > 0 ? E(tr('Ближайший срок ответа через')) + ' ' + near + ' ' + E(tr('дн.')) : E(tr('Срок ответа истёк — пора жаловаться'))) : E(tr('Отметьте отправку претензии, чтобы пошёл срок'))}</small></span>${svg('chev', 16)}</button>`); }
     Q('#hCards').innerHTML = cards.join('');
+    try { window.MXAI && MXAI.home(); } catch (e) {}
   }
   if (main) main.addEventListener('click', e => {
     const h = e.target.closest('#tmaHome [data-h], #tmaHome [data-hct]'); if (!h) return; H.tap();
@@ -1221,6 +1236,6 @@
     const r = decodeURIComponent((location.hash || '').slice(1) || (W && W.initDataUnsafe.start_param) || '');
     route(r);
     if (S.mode === 'local') document.documentElement.classList.add('tma-demo');
-    window.MXTMA = { S, api, showSheet, openMenu, onLive: () => { if (cur && cur.redraw) cur.redraw(false).catch(() => {}); } };
+    window.MXTMA = { S, api, showSheet, hideSheets, setView, svg, H, say, E, confirmBox, openAI: md => { if (window.MXAI && md) MXAI.mode(md); ST.ai = []; showSheet('ai'); }, get openSheet() { return openSheet; }, openMenu, onLive: () => { if (cur && cur.redraw) cur.redraw(false).catch(() => {}); } };
   })();
 })();

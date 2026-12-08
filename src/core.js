@@ -13,6 +13,7 @@
     maintenanceText: 'Идут технические работы. Загляните через несколько минут.',
     stars: { base: 250, pro: 750, biz: 2000 },
     starsEnabled: true,
+    ai: { free: 3, base: 15, pro: 40, biz: 120 }, // вопросов ИИ-юристу в сутки по тарифам; сотрудникам — без лимита
     supportGreeting: 'Опишите вопрос — оператор подключится и ответит прямо в этом чате. Ответ также придёт сообщением от бота.',
     autoReply: 'Здравствуйте! Мы получили ваше обращение. Оператор подключится в течение нескольких минут.',
     offHoursReply: 'Сейчас нерабочее время поддержки. Оператор ответит в ближайшие рабочие часы — сообщение никуда не потеряется.',
@@ -40,7 +41,7 @@
     db.bot = Object.assign({ cur: {}, tm: {}, pend: {} }, db.bot || {});
     db.seq = Object.assign({ t: 1000, p: 1, e: 1, b: 1, m: 1, n: 1 }, db.seq || {});
     const s = db.settings || {};
-    db.settings = Object.assign({}, DEF, s, { hours: Object.assign({}, DEF.hours, s.hours || {}), notify: Object.assign({}, DEF.notify, s.notify || {}), stars: Object.assign({}, DEF.stars, s.stars || {}) });
+    db.settings = Object.assign({}, DEF, s, { hours: Object.assign({}, DEF.hours, s.hours || {}), notify: Object.assign({}, DEF.notify, s.notify || {}), ai: Object.assign({}, DEF.ai, s.ai || {}), stars: Object.assign({}, DEF.stars, s.stars || {}) });
     // миграция обращений старого формата
     db.tickets.forEach(t => {
       if (t.status === 'open') t.status = t.assignee ? 'active' : 'waiting';
@@ -249,6 +250,29 @@
     };
   }
 
+  // ── ИИ-юрист: суточный лимит по тарифу (сутки — по Еревану/Москве, UTC+3…+4 не важно: считаем по UTC+4) ──
+  const aiDay = t => new Date((t || now()) + 4 * 3600e3).toISOString().slice(0, 10);
+  function aiPlan(u) {
+    if (isStaff(u)) return 'staff';
+    if ((u.subUntil || 0) > now()) return 'biz';
+    if ((u.proUntil || 0) > now() || u.tier === 'pro') return 'pro';
+    if (u.tier === 'base') return 'base';
+    return 'free';
+  }
+  function aiQuota(db, u) {
+    const plan = aiPlan(u), lim = plan === 'staff' ? 9999 : Math.max(0, +(db.settings.ai || DEF.ai)[plan] || 0);
+    const a = u.ai && u.ai.d === aiDay() ? u.ai : { d: aiDay(), n: 0 };
+    return { plan, limit: lim, used: a.n, left: Math.max(0, lim - a.n), unlimited: plan === 'staff' };
+  }
+  function aiSpend(db, u, w) {
+    const q = aiQuota(db, u); w = Math.max(1, +w || 1);
+    if (!q.unlimited && q.left < w) return null;
+    if (!u.ai || u.ai.d !== aiDay()) u.ai = { d: aiDay(), n: 0 };
+    u.ai.n += w; u.aiTotal = (u.aiTotal || 0) + w; ev(db, 'ai', u.id, { w });
+    return aiQuota(db, u);
+  }
+  function aiRefund(db, u, w) { if (u.ai && u.ai.d === aiDay()) u.ai.n = Math.max(0, u.ai.n - Math.max(1, +w || 1)); u.aiTotal = Math.max(0, (u.aiTotal || 0) - Math.max(1, +w || 1)); }
+
   function handle(db, u, method, path, body) {
     body = body || {};
     const seg = path.replace(/^\/+|\/+$/g, '').split('/');
@@ -280,6 +304,8 @@
       if (type === 'lang' && /^(ru|en|hy)$/.test(clean.l)) u.lang = clean.l;
       ev(db, type, u.id, clean); return ok({ ok: 1 }, fx);
     }
+
+    if (R('GET', 'ai/quota')) return ok({ quota: aiQuota(db, u) });
 
     // ── уведомления ──
     if (R('GET', 'notes')) { const L = db.notes[u.id] || []; return ok({ notes: L.slice(0, 50), unread: L.filter(n => !n.read).length }); }
@@ -464,6 +490,6 @@
     return db;
   }
 
-  const api = { initDb, upsertUser, applyRef, handle, releaseTickets, seed, addPayment, newTicket, userMsg, staffMsg, assign, closeTicket, rate, slaTick, openTicketOf, ticketView, statusText, isOpenNow, isStaff, isAdmin, staffList, onShift, pubUser, name, short, TIERS, CATS };
+  const api = { aiPlan, aiQuota, aiSpend, aiRefund, initDb, upsertUser, applyRef, handle, releaseTickets, seed, addPayment, newTicket, userMsg, staffMsg, assign, closeTicket, rate, slaTick, openTicketOf, ticketView, statusText, isOpenNow, isStaff, isAdmin, staffList, onShift, pubUser, name, short, TIERS, CATS };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.MXCore = api;
 })(typeof self !== 'undefined' ? self : this);

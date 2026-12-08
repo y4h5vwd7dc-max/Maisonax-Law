@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import core from '../../src/core.js';
 import createBot from '../../bot.js';
+import aiMod from '../../src/ai.js';
+import aiJobs from '../../src/aijob.js';
 
 const ENV = process.env;
 export const BOT_TOKEN = ENV.BOT_TOKEN || '';
@@ -20,6 +22,7 @@ export const SUPPORT_IDS = list(ENV.SUPPORT_IDS);
 const AUTH_TTL = (+ENV.AUTH_TTL_HOURS || 24) * 3600;
 export const SECRET = ENV.WEBHOOK_SECRET || crypto.createHash('sha256').update('mx' + BOT_TOKEN).digest('hex').slice(0, 32);
 export { core };
+export const ai = aiMod;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ── хранилище ──
@@ -107,6 +110,9 @@ export function botFor(db) {
       return bot.handleFx([{ t: 'payment', pid: p.id }]);
     },
     // рассылка — в фоновой функции: обычная функция Netlify живёт секунды
+    // вопрос из бота: обработчик уже держит базу под блокировкой — лимит списываем в ней же
+    onAsk: (u, body, chat) => jobsWith(db).start(u.id, body, chat),
+    transcribe: aiMod.sttOn() ? async (fileId, lang) => { const f = await tg('getFile', { file_id: fileId }); if (!f.ok) throw new Error('file'); const r = await fetch(`${TG_API}/file/bot${BOT_TOKEN}/${f.result.file_path}`); return aiMod.stt(Buffer.from(await r.arrayBuffer()), 'audio/ogg', lang); } : null,
     onBroadcast: (bid, ids) => (SITE || (db.bot && db.bot.site)) ? fetch((SITE || db.bot.site) + '/.netlify/functions/broadcast-background', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-mx-key': SECRET }, body: JSON.stringify({ bid, ids }) }).catch(e => console.error('[broadcast]', e.message)) : null,
   });
   if (db.bot && db.bot.name) bot.setName(db.bot.name);
@@ -130,3 +136,21 @@ const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-or
 export const json = (s, obj) => new Response(JSON.stringify(obj), { status: s, headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8' }, SEC) });
 export const text = (s, t, type) => new Response(t, { status: s, headers: Object.assign({ 'Content-Type': type || 'text/plain; charset=utf-8' }, SEC) });
 export const rid = () => crypto.randomBytes(12).toString('hex');
+
+// ── ИИ-юрист: задания в Blobs, ответ пишет фоновая функция ai-background ──
+let JOBS = null;
+const jobOpts = mutate => ({
+    core, tg,
+    store: { get: async k => (await store()).get(k), set: async (k, v) => (await store()).set(k, v), del: async k => (await store()).del(k) },
+    mutate,
+    dispatch: async id => {
+      const site = SITE || ((await readDb()).bot || {}).site || '';
+      if (!site) throw new Error('no site');
+      const r = await fetch(site + '/.netlify/functions/ai-background', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-mx-key': SECRET }, body: JSON.stringify({ id }) });
+      // фоновые функции недоступны (старый тариф Netlify) — отвечаем в этом же запросе, без показа по частям
+      if (r.status >= 400) { console.warn('[ai] фоновая функция недоступна:', r.status, '— выполняю в запросе'); await jobs().process(id); }
+    },
+    followKb: () => SITE ? { inline_keyboard: [[{ text: '⚖️ Продолжить в приложении', web_app: { url: SITE + '#ai' } }]] } : undefined,
+});
+export function jobs() { return JOBS || (JOBS = aiJobs.createJobs(jobOpts((uid, fn) => withDb(async db => { const u = db.users[String(uid)]; return u ? fn(db, u) : null; })))); }
+const jobsWith = db => aiJobs.createJobs(jobOpts(async (uid, fn) => { const u = db.users[String(uid)]; return u ? fn(db, u) : null; }));

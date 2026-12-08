@@ -9,7 +9,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["src/core.js"]
+  included_files = ["src/core.js", "src/ai.js", "src/aijob.js"]
 
 [[headers]]
   for = "/*"

@@ -8,6 +8,8 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const core = require('./src/core.js');
 const createBot = require('./bot.js');
+const ai = require('./src/ai.js');
+const { createJobs } = require('./src/aijob.js');
 
 try { fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/).forEach(l => { const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/.exec(l); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ''); }); } catch (e) {}
 const ENV = process.env;
@@ -49,8 +51,19 @@ async function tg(method, body) {
     return j;
   } catch (e) { console.warn('[bot]', method, e.message); return { ok: false, description: e.message }; }
 }
+// задания ИИ-юриста: в памяти процесса, ответ пишется по частям для опроса из приложения
+const aiStore = new Map();
+const jobs = createJobs({
+  core, tg,
+  store: { get: async k => aiStore.get(k) || null, set: async (k, v) => { aiStore.set(k, v); if (aiStore.size > 4000) aiStore.delete(aiStore.keys().next().value); }, del: async k => { aiStore.delete(k); } },
+  mutate: async (uid, fn) => { const u = db.users[String(uid)]; if (!u) return null; const r = fn(db, u); save(); return r; },
+  dispatch: async id => { setImmediate(() => jobs.process(id).catch(e => console.error('[ai]', e))); },
+  followKb: () => /^https:/.test(WEBAPP_URL) ? { inline_keyboard: [[{ text: '⚖️ Продолжить в приложении', web_app: { url: WEBAPP_URL + '#ai' } }]] } : undefined,
+});
 const bot = createBot({
   db: () => db, core, tg, save, WEBAPP_URL, ADMIN_IDS, SUPPORT_IDS,
+  onAsk: (u, body, chat) => jobs.start(u.id, body, chat),
+  transcribe: ai.sttOn() ? async (fileId, lang) => { const f = await tg('getFile', { file_id: fileId }); if (!f.ok) throw new Error('file'); const r = await fetch(`${TG_API}/file/bot${BOT_TOKEN}/${f.result.file_path}`); return ai.stt(Buffer.from(await r.arrayBuffer()), 'audio/ogg', lang); } : null,
   onPreCheckout: q => {
     let okp = false;
     try { const pl = JSON.parse(q.invoice_payload); okp = core.TIERS[pl.tier] && String(pl.uid) === String(q.from.id) && q.total_amount === db.settings.stars[pl.tier]; } catch (e) {}
@@ -116,7 +129,7 @@ const files = new Map(); // временные файлы для скачива�
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, mode: DEV ? 'dev' : 'prod', bot: !!BOT_TOKEN, botName: BOTNAME, stars: !!BOT_TOKEN && db.settings.starsEnabled });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, mode: DEV ? 'dev' : 'prod', bot: !!BOT_TOKEN, botName: BOTNAME, stars: !!BOT_TOKEN && db.settings.starsEnabled, ai: ai.on(), stt: ai.sttOn() });
     if (url.pathname === '/tg/webhook' && req.method === 'POST') {
       if (!USE_WEBHOOK || req.headers['x-telegram-bot-api-secret-token'] !== WEBHOOK_SECRET) return send(res, 403, { ok: false });
       const up = await readBody(req); send(res, 200, { ok: true });
@@ -126,13 +139,19 @@ const server = http.createServer(async (req, res) => {
       const u = auth(req); if (!u) return send(res, 401, { error: 'Откройте приложение из Telegram' });
       if (limited(u.id)) return send(res, 429, { error: 'Слишком много запросов. Подождите несколько секунд.' });
       const p = url.pathname.slice(5);
-      const body = req.method === 'POST' ? await readBody(req, p === 'file' ? 9e6 : 65536) : Object.fromEntries(url.searchParams);
+      const body = req.method === 'POST' ? await readBody(req, p === 'file' || p === 'ai/start' || p === 'ai/stt' ? 9e6 : 65536) : Object.fromEntries(url.searchParams);
       if (p === 'file' && req.method === 'POST') { // временный файл для WebApp.downloadFile
         const buf = Buffer.from(String(body.data || ''), 'base64'); if (!buf.length || buf.length > 6e6) return send(res, 400, { error: 'Файл слишком большой' });
         const id = crypto.randomBytes(12).toString('hex'), name = String(body.name || 'maisonax.txt').replace(/[\\/:*?"<>|\r\n]/g, '_').slice(0, 120);
         files.set(id, { buf, name, mime: /^[\w.+-]+\/[\w.+-]+$/.test(body.mime || '') ? body.mime : 'application/octet-stream', exp: Date.now() + 15 * 60e3, uid: u.id });
         for (const [k, f] of files) if (f.exp < Date.now()) files.delete(k);
         return send(res, 200, { url: '/f/' + id, name });
+      }
+      if (p === 'ai/start' && req.method === 'POST') { if (u.blocked && !core.isStaff(u)) return send(res, 403, { error: 'blocked' }); const r = await jobs.start(u.id, body); return send(res, r.s, r.j); }
+      if (p === 'ai/job' && req.method === 'GET') { const r = await jobs.poll(u.id, body.id); return send(res, r.s, r.j); }
+      if (p === 'ai/stt' && req.method === 'POST') {
+        const b64 = String(body.data || ''); if (!b64 || b64.length > 8e6) return send(res, 400, { error: 'Запись слишком длинная' });
+        try { return send(res, 200, { text: await ai.stt(Buffer.from(b64, 'base64'), String(body.mime || ''), body.lang) }); } catch (e) { return send(res, e.code === 'nostt' ? 501 : 502, { error: ai.ERR[e.code] || ai.ERR.stt }); }
       }
       if (p === 'pay/invoice' && req.method === 'POST') {
         const tier = body.tier; if (!core.TIERS[tier]) return send(res, 400, { error: 'bad tier' });

@@ -16,7 +16,7 @@ module.exports = function createBot(o) {
   const T = {
     ru: {
       welcome: '⚖️ <b>MAISONAX</b> — проверка договоров\n\nНайду незаконные условия, посчитаю, сколько можно вернуть, и подготовлю документы — по праву 🇷🇺 России и 🇦🇲 Армении.\n\n<b>Что вы получите</b>\n🔍 Аудит договора за минуту — бесплатно\n💰 Сумму к возврату: переплата, неустойка, штраф 50%\n📄 8 готовых документов: претензия, жалобы, иск\n👤 Живого оператора, если нужен человек\n\nНажмите «Проверить договор» 👇',
-      help: '❓ <b>Как пользоваться MAISONAX</b>\n\n1️⃣ Откройте приложение и выберите тип договора\n2️⃣ Вставьте текст или загрузите файл — диагноз бесплатный\n3️⃣ Получите отчёт: нарушения со ссылками на закон и сумму к возврату\n4️⃣ Откройте пакет документов: претензия, жалобы, иск\n\n<b>Команды</b>\n/start — главное меню\n/check — проверить договор\n/pricing — тарифы и оплата\n/faq — частые вопросы\n/operator — позвать оператора\n/endchat — завершить диалог\n/tickets — мои обращения\n/invite — пригласить друга\n/lang — язык\n\n<i>Справочный сервис, не заменяет юриста.</i>',
+      help: '❓ <b>Как пользоваться MAISONAX</b>\n\n1️⃣ Откройте приложение и выберите тип договора\n2️⃣ Вставьте текст или загрузите файл — диагноз бесплатный\n3️⃣ Получите отчёт: нарушения со ссылками на закон и сумму к возврату\n4️⃣ Откройте пакет документов: претензия, жалобы, иск\n\n<b>Команды</b>\n/start — главное меню\n/check — проверить договор\n/ask — вопрос ИИ-юристу\n/pricing — тарифы и оплата\n/faq — частые вопросы\n/operator — позвать оператора\n/endchat — завершить диалог\n/tickets — мои обращения\n/invite — пригласить друга\n/lang — язык\n\n<i>Справочный сервис, не заменяет юриста.</i>',
       menu_on: 'Быстрое меню включено 👇', kb_ph: 'Напишите вопрос или выберите действие',
       b_open: '🚀 Открыть MAISONAX', b_check: '🔍 Проверить договор', b_price: '💎 Тарифы', b_op: '👤 Оператор', b_help: '❓ Помощь', b_lang: '🌐 Язык', b_tickets: '🧾 Мои обращения',
       call_ok: '✅ <b>Оператор вызван</b> · #T{num}\n\nПишите прямо сюда — сообщения сразу уйдут оператору, ответ придёт в этот чат.',
@@ -45,7 +45,7 @@ module.exports = function createBot(o) {
     },
     en: {
       welcome: '⚖️ <b>MAISONAX</b> — contract review\n\nI find unlawful terms, calculate what you can recover and prepare the documents — under 🇷🇺 Russian and 🇦🇲 Armenian law.\n\n<b>What you get</b>\n🔍 Contract audit in a minute — free\n💰 The amount to recover: overpayment, penalty, 50% fine\n📄 8 ready documents: claim, complaints, lawsuit\n👤 A live operator when you need a person\n\nTap “Check a contract” 👇',
-      help: '❓ <b>How to use MAISONAX</b>\n\n1️⃣ Open the app and pick a contract type\n2️⃣ Paste the text or upload a file — the diagnosis is free\n3️⃣ Get a report: violations with legal references and the refund amount\n4️⃣ Unlock the document pack: claim, complaints, lawsuit\n\n<b>Commands</b>\n/start — main menu\n/check — check a contract\n/pricing — plans and payment\n/faq — FAQ\n/operator — call an operator\n/endchat — end the chat\n/tickets — my requests\n/invite — invite a friend\n/lang — language\n\n<i>A reference service; it does not replace a lawyer.</i>',
+      help: '❓ <b>How to use MAISONAX</b>\n\n1️⃣ Open the app and pick a contract type\n2️⃣ Paste the text or upload a file — the diagnosis is free\n3️⃣ Get a report: violations with legal references and the refund amount\n4️⃣ Unlock the document pack: claim, complaints, lawsuit\n\n<b>Commands</b>\n/start — main menu\n/check — check a contract\n/ask — ask the AI lawyer\n/pricing — plans and payment\n/faq — FAQ\n/operator — call an operator\n/endchat — end the chat\n/tickets — my requests\n/invite — invite a friend\n/lang — language\n\n<i>A reference service; it does not replace a lawyer.</i>',
       menu_on: 'Quick menu is on 👇', kb_ph: 'Type a question or pick an action',
       b_open: '🚀 Open MAISONAX', b_check: '🔍 Check a contract', b_price: '💎 Pricing', b_op: '👤 Operator', b_help: '❓ Help', b_lang: '🌐 Language', b_tickets: '🧾 My requests',
       call_ok: '✅ <b>Operator requested</b> · #T{num}\n\nWrite right here — messages go straight to the operator and the reply arrives in this chat.',
@@ -73,7 +73,7 @@ module.exports = function createBot(o) {
     },
     hy: {
       welcome: '⚖️ <b>MAISONAX</b> — պայմանագրերի ստուգում\n\nԿգտնեմ անօրինական պայմանները, կհաշվեմ՝ որքան կարելի է վերադարձնել, և կպատրաստեմ փաստաթղթերը՝ 🇷🇺 Ռուսաստանի և 🇦🇲 Հայաստանի իրավունքով։\n\n<b>Ինչ կստանաք</b>\n🔍 Պայմանագրի աուդիտ մեկ րոպեում՝ անվճար\n💰 Վերադարձվող գումարը՝ գերավճար, տուժանք, 50% տուգանք\n📄 8 պատրաստ փաստաթուղթ՝ պահանջ, բողոքներ, հայց\n👤 Կենդանի օպերատոր, երբ մարդ է պետք\n\nՍեղմեք «Ստուգել պայմանագիրը» 👇',
-      help: '❓ <b>Ինչպես օգտվել MAISONAX-ից</b>\n\n1️⃣ Բացեք հավելվածը և ընտրեք պայմանագրի տեսակը\n2️⃣ Տեղադրեք տեքստը կամ ֆայլը՝ ախտորոշումն անվճար է\n3️⃣ Ստացեք հաշվետվություն՝ խախտումներ օրենքի հղումներով\n4️⃣ Բացեք փաստաթղթերի փաթեթը՝ պահանջ, բողոքներ, հայց\n\n<b>Հրամաններ</b>\n/start — գլխավոր ընտրացանկ\n/check — ստուգել պայմանագիրը\n/pricing — սակագներ\n/faq — հարցեր\n/operator — կանչել օպերատոր\n/endchat — ավարտել զրույցը\n/tickets — իմ դիմումները\n/invite — հրավիրել ընկերոջը\n/lang — լեզու\n\n<i>Տեղեկատվական ծառայություն է, չի փոխարինում իրավաբանին։</i>',
+      help: '❓ <b>Ինչպես օգտվել MAISONAX-ից</b>\n\n1️⃣ Բացեք հավելվածը և ընտրեք պայմանագրի տեսակը\n2️⃣ Տեղադրեք տեքստը կամ ֆայլը՝ ախտորոշումն անվճար է\n3️⃣ Ստացեք հաշվետվություն՝ խախտումներ օրենքի հղումներով\n4️⃣ Բացեք փաստաթղթերի փաթեթը՝ պահանջ, բողոքներ, հայց\n\n<b>Հրամաններ</b>\n/start — գլխավոր ընտրացանկ\n/check — ստուգել պայմանագիրը\n/ask — հարց ԻԻ իրավաբանին\n/pricing — սակագներ\n/faq — հարցեր\n/operator — կանչել օպերատոր\n/endchat — ավարտել զրույցը\n/tickets — իմ դիմումները\n/invite — հրավիրել ընկերոջը\n/lang — լեզու\n\n<i>Տեղեկատվական ծառայություն է, չի փոխարինում իրավաբանին։</i>',
       menu_on: 'Արագ ընտրացանկը միացված է 👇', kb_ph: 'Գրեք հարց կամ ընտրեք գործողություն',
       b_open: '🚀 Բացել MAISONAX', b_check: '🔍 Ստուգել պայմանագիրը', b_price: '💎 Սակագներ', b_op: '👤 Օպերատոր', b_help: '❓ Օգնություն', b_lang: '🌐 Լեզու', b_tickets: '🧾 Իմ դիմումները',
       call_ok: '✅ <b>Օպերատորը կանչված է</b> · #T{num}\n\nԳրեք անմիջապես այստեղ․ հաղորդագրությունները կուղարկվեն օպերատորին, պատասխանը կգա այս չատում։',
@@ -118,6 +118,11 @@ module.exports = function createBot(o) {
       invite: '🎁 <b>Пригласите друга в MAISONAX</b>\n\nПоделитесь ссылкой — другу пригодится бесплатная проверка договора:\n{link}\n\nПриглашено: <b>{n}</b>',
       b_share: '📤 Поделиться ссылкой', share_text: 'Проверь договор бесплатно: MAISONAX найдёт рискованные условия и посчитает переплату',
       ref_joined: '🎉 По вашей ссылке пришёл новый пользователь: <b>{n}</b>.\nВсего приглашено: <b>{c}</b>',
+      b_ai: '⚖️ ИИ-юрист 24/7', b_ask: '⚖️ Спросить ИИ-юриста', b_ask_voice: '⚖️ Спросить ИИ-юриста голосом',
+      ai_wait: '⏳ <b>ИИ-юрист готовит ответ</b>\nОбычно это занимает до минуты. Ответ придёт сюда.', ai_left: 'Осталось вопросов сегодня: {n}',
+      ai_limit: '⛔ <b>Лимит вопросов ИИ-юристу на сегодня исчерпан</b>\nОн обновится завтра. В тарифах — больше вопросов в день.', ai_off: '⚖️ ИИ-юрист скоро заработает. Пока можно проверить договор в приложении или позвать оператора.',
+      ai_usage: '⚖️ <b>ИИ-юрист</b>\nНапишите вопрос после команды, например:\n<code>/ask Банк навязал страховку при кредите, как вернуть?</code>\n\nИли просто отправьте вопрос сообщением и нажмите «Спросить ИИ-юриста». Документы, позиции и выжимки — в приложении.',
+      ai_heard: '🎤 <i>{q}</i>', ai_noheard: 'Не удалось разобрать голосовое. Попробуйте ещё раз или напишите текстом.',
       media_ask: '📎 <b>Получили вложение.</b>\nЧтобы оператор его увидел, позовите оператора — вложение уйдёт вместе с вызовом.',
       check_go: '🔍 <b>Проверка договора</b>\n\n1️⃣ Выберите тип договора\n2️⃣ Вставьте текст или загрузите файл\n3️⃣ Получите отчёт — бесплатно, около минуты',
       b_invite: '🎁 Пригласить друга',
@@ -142,6 +147,11 @@ module.exports = function createBot(o) {
       invite: '🎁 <b>Invite a friend to MAISONAX</b>\n\nShare the link — a free contract check will come in handy:\n{link}\n\nInvited: <b>{n}</b>',
       b_share: '📤 Share the link', share_text: 'Check your contract for free: MAISONAX finds risky terms and calculates overpayments',
       ref_joined: '🎉 A new user joined via your link: <b>{n}</b>.\nTotal invited: <b>{c}</b>',
+      b_ai: '⚖️ AI lawyer 24/7', b_ask: '⚖️ Ask the AI lawyer', b_ask_voice: '⚖️ Ask the AI lawyer by voice',
+      ai_wait: '⏳ <b>The AI lawyer is preparing an answer</b>\nUsually within a minute. The answer will arrive here.', ai_left: 'Questions left today: {n}',
+      ai_limit: '⛔ <b>Today’s AI question limit is used up</b>\nIt resets tomorrow. Plans include more questions per day.', ai_off: '⚖️ The AI lawyer is coming soon. Meanwhile you can check a contract in the app or call an operator.',
+      ai_usage: '⚖️ <b>AI lawyer</b>\nType your question after the command, for example:\n<code>/ask The bank forced insurance on my loan, how do I get it back?</code>\n\nOr just send the question and tap “Ask the AI lawyer”. Documents, positions and summaries are in the app.',
+      ai_heard: '🎤 <i>{q}</i>', ai_noheard: 'Could not make out the voice message. Try again or type it.',
       media_ask: '📎 <b>Attachment received.</b>\nCall an operator so they can see it — the attachment goes along with the call.',
       check_go: '🔍 <b>Contract check</b>\n\n1️⃣ Pick a contract type\n2️⃣ Paste the text or upload a file\n3️⃣ Get the report — free, about a minute',
       b_invite: '🎁 Invite a friend',
@@ -166,6 +176,11 @@ module.exports = function createBot(o) {
       invite: '🎁 <b>Հրավիրեք ընկերոջը MAISONAX</b>\n\nԿիսվեք հղումով՝\n{link}\n\nՀրավիրված է՝ <b>{n}</b>',
       b_share: '📤 Կիսվել հղումով', share_text: 'Ստուգիր պայմանագիրդ անվճար՝ MAISONAX',
       ref_joined: '🎉 Ձեր հղումով միացավ նոր օգտատեր՝ <b>{n}</b>։\nԸնդամենը՝ <b>{c}</b>',
+      b_ai: '⚖️ ԻԻ իրավաբան 24/7', b_ask: '⚖️ Հարցնել ԻԻ իրավաբանին', b_ask_voice: '⚖️ Հարցնել ԻԻ իրավաբանին ձայնով',
+      ai_wait: '⏳ <b>ԻԻ իրավաբանը պատրաստում է պատասխանը</b>\nՍովորաբար մինչև մեկ րոպե։ Պատասխանը կգա այստեղ։', ai_left: 'Այսօր մնացած հարցեր՝ {n}',
+      ai_limit: '⛔ <b>ԻԻ իրավաբանին այսօրվա հարցերի սահմանաչափը սպառված է</b>\nԱյն կթարմացվի վաղը։', ai_off: '⚖️ ԻԻ իրավաբանը շուտով կաշխատի։',
+      ai_usage: '⚖️ <b>ԻԻ իրավաբան</b>\nԳրեք հարցը հրամանից հետո, օրինակ՝\n<code>/ask Բանկը պարտադրել է ապահովագրություն, ինչպե՞ս վերադարձնել</code>\n\nԿամ ուղարկեք հարցը և սեղմեք «Հարցնել ԻԻ իրավաբանին»։',
+      ai_heard: '🎤 <i>{q}</i>', ai_noheard: 'Չհաջողվեց հասկանալ ձայնային հաղորդագրությունը։',
       media_ask: '📎 <b>Կցորդը ստացվեց։</b>\nԿանչեք օպերատոր, որ նա տեսնի այն։',
       check_go: '🔍 <b>Պայմանագրի ստուգում</b>\n\n1️⃣ Ընտրեք տեսակը\n2️⃣ Տեղադրեք տեքստը կամ ֆայլը\n3️⃣ Ստացեք հաշվետվություն՝ անվճար',
       b_invite: '🎁 Հրավիրել ընկերոջը',
@@ -188,8 +203,8 @@ module.exports = function createBot(o) {
   // клавиатура команды: понятные подписи вместо /queue, /stats…
   const STAFF_BTN = { '📥 Очередь обращений': '/queue', '📊 Сводка за сегодня': '/stats', '🟢 Моя смена': '/shift', '↩️ Выйти из ответа': '/leave', '❓ Как отвечать': '/help' };
   const staffKb = () => ({ keyboard: [[{ text: '📥 Очередь обращений' }, { text: '📊 Сводка за сегодня' }], [{ text: '🟢 Моя смена' }, { text: '↩️ Выйти из ответа' }], [o.WEBAPP_URL && /^https:/.test(o.WEBAPP_URL) ? { text: '⚙️ Панель администратора', web_app: { url: o.WEBAPP_URL + '#admin' } } : { text: '❓ Как отвечать' }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: 'Ответ клиенту или выберите действие' });
-  const kb = rows => ({ inline_keyboard: rows.map(r => r.filter(Boolean)).filter(r => r.length) });
-  const replyKb = l => ({ keyboard: [[{ text: tx(l, 'b_op') }, { text: tx(l, 'b_tickets') }], [{ text: tx(l, 'b_help') }, { text: tx(l, 'b_lang') }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: tx(l, 'kb_ph') });
+  const kb = rows => ({ inline_keyboard: rows.filter(Boolean).map(r => r.filter(Boolean)).filter(r => r.length) });
+  const replyKb = l => ({ keyboard: [https ? [{ text: tx(l, 'b_ai'), web_app: { url: WEBAPP_URL + '#ai' } }] : null, [{ text: tx(l, 'b_op') }, { text: tx(l, 'b_tickets') }], [{ text: tx(l, 'b_help') }, { text: tx(l, 'b_lang') }]].filter(Boolean), resize_keyboard: true, is_persistent: true, input_field_placeholder: tx(l, 'kb_ph') });
   const stripStyle = m => m && m.inline_keyboard ? { inline_keyboard: m.inline_keyboard.map(r => r.map(b => { const c = Object.assign({}, b); delete c.style; return c; })) } : m;
 
   /* ───────── Rich Messages (Bot API 10.3): заголовки, таблицы, цитаты и кнопки прямо внутри сообщения ─────────
@@ -342,6 +357,7 @@ module.exports = function createBot(o) {
   const rateKb = (t, l) => { const s = [1, 2, 3, 4, 5].map(n => cb('★'.repeat(n), `sp:rt:${t.id}:${n}`, n === 5 ? 'success' : undefined)); return kb([s.slice(0, 3), s.slice(3), [cb(tx(l, 'b_skip'), `sp:rs:${t.id}`)]]); };
   const startKb = (l, staff) => kb([
     [app(tx(l, 'b_open'), '', 'primary')],
+    [app(tx(l, 'b_ai'), 'ai', 'primary')],
     [app(tx(l, 'b_check'), 'check', 'success'), cb(tx(l, 'b_price'), 'm:price')],
     staff ? [app('📊 Панель администратора', 'admin', 'primary')] : [cb(tx(l, 'b_op'), 'op:call'), cb(tx(l, 'b_faq'), 'faq:open')],
     [cb(tx(l, 'b_invite'), 'm:invite'), cb(tx(l, 'b_lang'), 'm:lang')]
@@ -525,6 +541,7 @@ module.exports = function createBot(o) {
       return tg('setMessageReaction', { chat_id: u.id, message_id: m.message_id, reaction: [{ type: 'emoji', emoji: '👌' }] });
     }
     // клиент
+    if (cmd === '/ask') { const qq = text.replace(/^\/ask(@\w+)?\s*/i, '').trim(); if (!qq) return send(u.id, tx(l, 'ai_usage')); if (tooFast(u.id)) return send(u.id, tx(l, 'too_fast')); return askAI(u, l, qq); }
     if (cmd === '/operator') return callOperator(u, '');
     if (cmd === '/endchat') { const t = core.openTicketOf(D, u.id); if (!t) return send(u.id, tx(l, 'no_open')); const fx = core.closeTicket(D, t, u, true).map(f => Object.assign(f, { fromBot: true })); save(); return handleFx(fx); }
     if (cmd === '/tickets') {
@@ -538,7 +555,7 @@ module.exports = function createBot(o) {
     const open = core.openTicketOf(D, u.id);
     if (!text) {
       const kind = mediaKind(m); if (!kind) return send(u.id, tx(l, 'text_only'));
-      if (!open) { D.bot.pend[u.id] = { media: m.message_id, kind: kind + (m.caption ? ' · ' + m.caption : '') }; save(); return send(u.id, tx(l, 'media_ask'), kb([[cb(tx(l, 'b_send'), 'op:send', 'success')]])); }
+      if (!open) { const vc = m.voice && o.transcribe ? m.voice.file_id : null; D.bot.pend[u.id] = { media: m.message_id, kind: kind + (m.caption ? ' · ' + m.caption : ''), voice: vc || undefined }; save(); return send(u.id, tx(l, 'media_ask'), kb([vc && o.onAsk ? [cb(tx(l, 'b_ask_voice'), 'ai:voice', 'primary')] : null, [cb(tx(l, 'b_send'), 'op:send', 'success')]])); }
       const fx = core.userMsg(D, u, open, kind + (m.caption ? ' · ' + m.caption : ''), 'bot'); save();
       const to = open.status === 'active' && open.assignee ? [U(open.assignee)] : core.onShift(D);
       for (const op of to) if (op) await copyTo(op.id, u.id, m.message_id);
@@ -547,9 +564,19 @@ module.exports = function createBot(o) {
     }
     if (open) { const fx = core.userMsg(D, u, open, text, 'bot'); save(); await handleFx(fx); return tg('setMessageReaction', { chat_id: u.id, message_id: m.message_id, reaction: [{ type: 'emoji', emoji: '👌' }] }); }
     D.bot.pend[u.id] = text.slice(0, 4000); save();
-    return send(u.id, tx(l, 'ask_send', { q: quote(text) }), kb([[cb(tx(l, 'b_send'), 'op:send', 'success')], [app(tx(l, 'b_open'), '', 'primary')]]));
+    return send(u.id, tx(l, 'ask_send', { q: quote(text) }), kb([o.onAsk ? [cb(tx(l, 'b_ask'), 'ai:ask', 'primary')] : null, [cb(tx(l, 'b_send'), 'op:send', 'success')], [app(tx(l, 'b_open'), '', 'primary')]]));
   }
 
+  // ── вопрос ИИ-юристу из чата: ответ придёт отдельным сообщением из фона ──
+  async function askAI(u, l, text) {
+    if (!o.onAsk) return send(u.id, tx(l, 'ai_off'));
+    const body = { mode: 'consult', lang: l, cc: u.country === 'am' ? 'am' : 'ru', aud: 'person', messages: [{ role: 'user', content: String(text).slice(0, 8000) }] };
+    let r; try { r = await o.onAsk(u, body, u.id); } catch (e) { r = { s: 500, j: {} }; }
+    if (r.s === 200) { const qd = r.j.quota; return send(u.id, tx(l, 'ai_wait') + (qd && !qd.unlimited ? '\n<i>' + tx(l, 'ai_left', { n: qd.left }) + '</i>' : '')); }
+    if (r.s === 429) return send(u.id, tx(l, 'ai_limit'), priceKb(l));
+    if (r.s === 503) return send(u.id, tx(l, 'ai_off'));
+    return send(u.id, '⚠️ ' + esc((r.j && r.j.error) || 'Ошибка'));
+  }
   async function onCallback(q) {
     const D = db(), u = core.upsertUser(D, q.from, o.ADMIN_IDS, o.SUPPORT_IDS), l = LG(u), data = q.data || '';
     const chat = q.message && q.message.chat.id, mid = q.message && q.message.message_id;
@@ -563,6 +590,18 @@ module.exports = function createBot(o) {
     if (p[0] === 'pay') { if (!core.TIERS[p[1]] || !D.settings.starsEnabled) return answer(q.id, 'Оплата сейчас недоступна', true); await answer(q.id); return sendInvoice(u, l, p[1]); }
     if (p[0] === 'm') { await answer(q.id); return p[1] === 'help' ? send(u.id, tx(l, 'help'), kb([[app(tx(l, 'b_open'), '', 'primary')], [cb(tx(l, 'b_op'), 'op:call')]])) : send(u.id, tx(l, 'lang_pick'), langKb()); }
     if (p[0] === 'news') { u.botNews = false; save(); await answer(q.id); return send(u.id, tx(l, 'unsub_ok')); }
+    if (p[0] === 'ai') {
+      await answer(q.id);
+      const pend = D.bot.pend[u.id]; delete D.bot.pend[u.id]; save(); if (chat) await stripKb(chat, mid);
+      if (p[1] === 'ask' && typeof pend === 'string' && pend.trim()) return askAI(u, l, pend);
+      if (p[1] === 'voice' && pend && pend.voice && o.transcribe) {
+        let heard = ''; try { heard = await o.transcribe(pend.voice, l); } catch (e) { heard = ''; }
+        if (!heard) return send(u.id, tx(l, 'ai_noheard'));
+        await send(u.id, tx(l, 'ai_heard', { q: esc(heard.slice(0, 600)) }));
+        return askAI(u, l, heard);
+      }
+      return send(u.id, tx(l, 'ai_usage'));
+    }
     if (p[0] === 'op') {
       await answer(q.id);
       if (u.blocked) return send(u.id, tx(l, 'blocked'));
@@ -624,7 +663,7 @@ module.exports = function createBot(o) {
     BOTNAME = name || '';
     if (!https) console.warn('[bot] WEBAPP_URL должен начинаться с https:// — иначе кнопки приложения не появятся');
     else await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'MAISONAX', web_app: { url: WEBAPP_URL } } });
-    const cm = l => [['start', { ru: 'Главное меню', en: 'Main menu', hy: 'Գլխավոր ընտրացանկ' }], ['operator', { ru: 'Позвать оператора', en: 'Call an operator', hy: 'Կանչել օպերատոր' }], ['endchat', { ru: 'Завершить диалог', en: 'End the chat', hy: 'Ավարտել զրույցը' }], ['check', { ru: 'Проверить договор', en: 'Check a contract', hy: 'Ստուգել պայմանագիրը' }], ['pricing', { ru: 'Тарифы и оплата', en: 'Plans and payment', hy: 'Սակագներ' }], ['faq', { ru: 'Частые вопросы', en: 'FAQ', hy: 'Հարցեր' }], ['tickets', { ru: 'Мои обращения', en: 'My requests', hy: 'Իմ դիմումները' }], ['invite', { ru: 'Пригласить друга', en: 'Invite a friend', hy: 'Հրավիրել ընկերոջը' }], ['help', { ru: 'Помощь', en: 'Help', hy: 'Օգնություն' }], ['lang', { ru: 'Язык', en: 'Language', hy: 'Լեզու' }]].map(([c, d]) => ({ command: c, description: d[l] }));
+    const cm = l => [['start', { ru: 'Главное меню', en: 'Main menu', hy: 'Գլխավոր ընտրացանկ' }], ['operator', { ru: 'Позвать оператора', en: 'Call an operator', hy: 'Կանչել օպերատոր' }], ['endchat', { ru: 'Завершить диалог', en: 'End the chat', hy: 'Ավարտել զրույցը' }], ['check', { ru: 'Проверить договор', en: 'Check a contract', hy: 'Ստուգել պայմանագիրը' }], ['ask', { ru: 'Вопрос ИИ-юристу', en: 'Ask the AI lawyer', hy: 'Հարց ԻԻ իրավաբանին' }], ['pricing', { ru: 'Тарифы и оплата', en: 'Plans and payment', hy: 'Սակագներ' }], ['faq', { ru: 'Частые вопросы', en: 'FAQ', hy: 'Հարցեր' }], ['tickets', { ru: 'Мои обращения', en: 'My requests', hy: 'Իմ դիմումները' }], ['invite', { ru: 'Пригласить друга', en: 'Invite a friend', hy: 'Հրավիրել ընկերոջը' }], ['help', { ru: 'Помощь', en: 'Help', hy: 'Օգնություն' }], ['lang', { ru: 'Язык', en: 'Language', hy: 'Լեզու' }]].map(([c, d]) => ({ command: c, description: d[l] }));
     await tg('setMyCommands', { commands: cm('ru') });
     await tg('setMyCommands', { language_code: 'en', commands: cm('en') });
     await tg('setMyCommands', { language_code: 'hy', commands: cm('hy') });
