@@ -2089,6 +2089,61 @@ html.tma #mxDateW.s2date[hidden]{display:none!important}
 /* шаг 1: подзаголовок «Выберите тип договора» дублирует шапку */
 html.tma #secTypes .ct-lbl,html.tma #secTypes>.lbl{display:none!important}
 #tmaSteps{grid-template-columns:.82fr .95fr .95fr 1.38fr!important}
+/* v15 · данные из договора → документы */
+#mxFill{margin:0 0 14px}
+#mxFill[hidden]{display:none!important}
+#mxFill .mf-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:start;padding:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--acc) 11%,transparent),transparent 62%),color-mix(in srgb,var(--panel) 96%,transparent)}
+#mxFill .mf-card.on{border-color:color-mix(in srgb,#4CC38A 30%,transparent);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,#4CC38A 10%,transparent),transparent 62%),color-mix(in srgb,var(--panel) 96%,transparent)}
+#mxFill .mf-i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#mxFill .on .mf-i{color:#4CC38A;background:color-mix(in srgb,#4CC38A 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#4CC38A 26%,transparent)}
+#mxFill .mf-t{min-width:0}
+#mxFill .mf-t small{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+#mxFill .mf-t b{display:block;margin-top:3px;font-size:15.5px;font-weight:650;line-height:1.3;color:var(--ink)}
+#mxFill .mf-t p{margin:4px 0 0!important;font-size:13px!important;line-height:1.45!important;color:var(--mute)}
+#mxFill .mf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#mxFill .mf-chips span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:550;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+#mxFill .mf-a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+#mxFill .mf-b1,#tmaFill .mf-ok{flex:1 1 auto;min-height:44px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(180deg,#E9C766,#C9A43A);color:#14100A;font-size:14.5px;font-weight:650;cursor:pointer}
+#mxFill .mf-b2{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+#mxFill .mf-b3,#tmaFill .mf-b3{min-height:42px;padding:0 16px;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:transparent;color:var(--mute);font-size:13.5px;font-weight:600;cursor:pointer}
+@media(min-width:700px){#mxFill .mf-card{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}#mxFill .mf-a{grid-column:auto;flex-wrap:nowrap}#mxFill .mf-b1{flex:none}}
+html.tma dialog#tmaFill[open]{width:min(calc(100vw - 24px),620px)!important;max-height:calc(100dvh - 32px)!important;padding:0!important;overflow:hidden;display:flex}
+#tmaFill .mf{display:flex;flex-direction:column;width:100%;max-height:calc(100dvh - 32px);margin:0}
+#tmaFill .mf-h{position:relative;display:flex;align-items:center;gap:14px;padding:20px 18px 16px;background:radial-gradient(130% 160% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%)}
+#tmaFill .mf-h::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 50%,transparent),color-mix(in srgb,var(--ink) 8%,transparent) 50%,transparent)}
+#tmaFill .mf-hi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:var(--acc);background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 24%,transparent),color-mix(in srgb,var(--acc) 6%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+#tmaFill .mf-h>div{flex:1;min-width:0}
+#tmaFill h2{margin:0;font-size:18px!important;font-weight:650;line-height:1.25;color:var(--ink)!important}
+#tmaFill .mf-h small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+#tmaFill .mf-x{flex:none;align-self:flex-start;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--mute);cursor:pointer}
+#tmaFill .mf-b{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 18px 18px;-webkit-overflow-scrolling:touch}
+#tmaFill .mf-side{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+#tmaFill .mf-side>span{font-size:12px;font-weight:600;color:var(--mute)}
+#tmaFill .mf-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+#tmaFill .mf-seg button{min-height:38px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+#tmaFill .mf-seg button[aria-checked="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent),0 6px 16px -10px rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+#tmaFill .mf-note{margin:8px 0 0!important;padding:9px 12px;border-radius:12px;font-size:12.5px!important;line-height:1.45!important;color:var(--ink);background:color-mix(in srgb,#F0B44C 10%,transparent);border:1px solid color-mix(in srgb,#F0B44C 28%,transparent)}
+#tmaFill .mf-g{margin-top:18px}
+#tmaFill .mf-g h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px!important;font-weight:650;color:var(--ink)}
+#tmaFill .mf-g h3 svg{color:var(--acc)}
+#tmaFill .mf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:560px){#tmaFill .mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tmaFill .mf-f.w{grid-column:1/-1}}
+#tmaFill .mf-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+#tmaFill .mf-l{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
+#tmaFill .mf-l em{font-style:normal;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:650;letter-spacing:.02em;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#tmaFill .mf-l em.saved{color:var(--mute);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#tmaFill input,#tmaFill textarea{width:100%;min-height:44px;margin:0;padding:11px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);background:color-mix(in srgb,var(--ink) 3.5%,transparent);color:var(--ink);font:inherit;font-size:16px;line-height:1.35;resize:none;outline:none;box-shadow:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+#tmaFill textarea{display:block;overflow:hidden}
+#tmaFill input::placeholder,#tmaFill textarea::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+#tmaFill input:focus,#tmaFill textarea:focus{border-color:color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 5%,transparent)}
+#tmaFill .mf-f.bad input,#tmaFill .mf-f.bad textarea{border-color:color-mix(in srgb,#ef4444 55%,transparent);background:color-mix(in srgb,#ef4444 5%,transparent)}
+#tmaFill .mf-e{display:block;font-style:normal;font-size:12px;line-height:1.35;color:#ef6b6b}
+#tmaFill .mf-e:empty{display:none}
+#tmaFill .mf-priv{display:flex;align-items:center;gap:8px;margin:18px 0 0!important;font-size:12px!important;line-height:1.4!important;color:var(--mute)}
+#tmaFill .mf-priv svg{flex:none;color:var(--acc)}
+#tmaFill .mf-ft{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);background:color-mix(in srgb,var(--panel) 92%,var(--bg))}
+#tmaFill .mf-ok{min-height:46px}
+@media(max-width:360px){#tmaFill .mf-ft{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="min-h-screen" id="top"><a class="mx-skip" href="#mxMain">Перейти к содержимому</a><noscript><div style="padding:1rem;text-align:center;background:#7f1d1d;color:#fff">Для работы сервиса нужен включённый JavaScript.</div></noscript>
@@ -7736,7 +7791,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       sec: [
         ['Кто обрабатывает данные', '<p>Оператор персональных данных — <b>{name}</b>, {idl} <b>{id}</b>, адрес: {address}. Связь по вопросам данных: <b>{email}</b> или чат поддержки в приложении.</p><p>Политика действует для мини-приложения MAISONAX в Telegram, бота MAISONAX и их веб-версии.</p>'],
         ['Какие данные мы получаем', '<ul><li><b>Из Telegram при входе:</b> ID, имя и фамилия, @username, язык интерфейса. Телефон и контакты мы не запрашиваем.</li><li><b>Итоги проверок:</b> тип договора, страна права, число нарушений, ориентировочная сумма к возврату. Сам текст договора на сервер не передаётся.</li><li><b>Обращения в поддержку:</b> ваши сообщения, файлы и фото, которые вы отправили, ответы операторов, оценка.</li><li><b>Платежи:</b> тариф, сумма в Stars, дата, идентификатор платежа Telegram.</li><li><b>Технические данные:</b> дата первого и последнего входа, число визитов, выбранные настройки (язык, страна, уведомления).</li></ul>'],
-        ['Что хранится только на вашем устройстве', '<ul><li>Текст договора и черновик, загруженные файлы.</li><li>Раздел «Мои дела»: суммы, сроки претензий, статусы.</li><li>Готовые документы — до момента скачивания. Чтобы Telegram мог сохранить файл, документ на 15 минут размещается на сервере по одноразовой ссылке и затем удаляется.</li></ul><p>Эти данные хранятся в памяти приложения (localStorage) и удаляются кнопкой «Удалить мои данные».</p>'],
+        ['Что хранится только на вашем устройстве', '<ul><li>Текст договора и черновик, загруженные файлы.</li><li>Данные для документов, которые вы подтвердили: ФИО, паспорт, адрес, телефон, реквизиты договора. Они нужны только для подстановки в документы и на сервер не отправляются.</li><li>Раздел «Мои дела»: суммы, сроки претензий, статусы.</li><li>Готовые документы — до момента скачивания. Чтобы Telegram мог сохранить файл, документ на 15 минут размещается на сервере по одноразовой ссылке и затем удаляется.</li></ul><p>Эти данные хранятся в памяти приложения (localStorage) и удаляются кнопкой «Удалить мои данные».</p>'],
         ['Зачем мы их используем', '<ul><li>Узнать вас при входе без пароля и показать ваши обращения и оплаты.</li><li>Ответить в поддержке и сохранить историю диалога.</li><li>Открыть доступ к оплаченному тарифу и при необходимости вернуть платёж.</li><li>Присылать в бот итог проверки и уведомления — только если сообщения не отключены.</li><li>Считать общую статистику (сколько проверок, какие типы договоров) для улучшения сервиса.</li></ul><p>Мы <b>не продаём</b> данные, не показываем рекламу и не используем сторонние трекеры.</p>'],
         ['Правовые основания', '<p><b>Россия:</b> Федеральный закон № 152-ФЗ «О персональных данных» — согласие пользователя и исполнение договора (оказание услуги), ст. 6.</p><p><b>Армения:</b> Закон РА «О защите персональных данных» — согласие субъекта данных и необходимость для оказания услуги.</p><p>Нажимая «Принять» или продолжая пользоваться сервисом, вы даёте согласие на обработку данных на условиях этой политики. Согласие можно отозвать — см. раздел «Ваши права».</p>'],
         ['Кому мы передаём данные', '<ul><li><b>Telegram</b> — вход, сообщения бота и платежи проходят через его инфраструктуру по правилам Telegram.</li><li><b>Операторы поддержки MAISONAX</b> — видят ваше имя, @username и переписку только в рамках обращения.</li><li><b>Юрист-партнёр</b> — только если вы сами отправили заявку и отдельно согласились на передачу.</li><li><b>Госорганы</b> — только по законному требованию.</li></ul>'],
@@ -7761,7 +7816,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       sec: [
         ['Who processes the data', '<p>The data controller is <b>{name}</b>, {idl} <b>{id}</b>, address: {address}. Data questions: <b>{email}</b> or the support chat in the app.</p><p>This policy covers the MAISONAX mini app in Telegram, the MAISONAX bot and their web version.</p>'],
         ['What we receive', '<ul><li><b>From Telegram at sign-in:</b> ID, first and last name, @username, interface language. We do not request your phone number or contacts.</li><li><b>Check results:</b> contract type, governing law, number of violations, estimated recoverable amount. The contract text itself is not sent to the server.</li><li><b>Support requests:</b> your messages, files and photos, operators’ replies, your rating.</li><li><b>Payments:</b> plan, amount in Stars, date, Telegram payment ID.</li><li><b>Technical data:</b> first and last visit, number of visits, chosen settings (language, country, notifications).</li></ul>'],
-        ['What stays only on your device', '<ul><li>The contract text, draft and uploaded files.</li><li>“My cases”: amounts, claim deadlines, statuses.</li><li>Generated documents until you download them. So that Telegram can save a file, it is placed on the server for 15 minutes behind a one-time link and then deleted.</li></ul><p>This data lives in the app’s storage (localStorage) and is erased with “Delete my data”.</p>'],
+        ['What stays only on your device', '<ul><li>The contract text, draft and uploaded files.</li><li>The details you confirmed for documents: name, passport, address, phone, contract details. They are used only to fill in documents and are never sent to the server.</li><li>“My cases”: amounts, claim deadlines, statuses.</li><li>Generated documents until you download them. So that Telegram can save a file, it is placed on the server for 15 minutes behind a one-time link and then deleted.</li></ul><p>This data lives in the app’s storage (localStorage) and is erased with “Delete my data”.</p>'],
         ['Why we use it', '<ul><li>To recognise you without a password and show your requests and payments.</li><li>To answer you in support and keep the conversation history.</li><li>To unlock a paid plan and refund it if needed.</li><li>To send the check summary and notifications to the bot — only if messages are on.</li><li>To count overall statistics (number of checks, contract types) to improve the service.</li></ul><p>We <b>do not sell</b> data, show ads or use third-party trackers.</p>'],
         ['Legal grounds', '<p><b>Russia:</b> Federal Law No. 152-FZ “On Personal Data” — user consent and performance of the service, Art. 6.</p><p><b>Armenia:</b> RA Law “On Protection of Personal Data” — consent of the data subject and necessity for providing the service.</p><p>By tapping “Accept” or continuing to use the service you consent to processing under this policy. You may withdraw consent — see “Your rights”.</p>'],
         ['Who we share data with', '<ul><li><b>Telegram</b> — sign-in, bot messages and payments run on its infrastructure under Telegram’s rules.</li><li><b>MAISONAX support operators</b> — see your name, @username and the conversation only within your request.</li><li><b>Partner lawyer</b> — only if you sent a request yourself and separately agreed to the transfer.</li><li><b>Authorities</b> — only upon a lawful demand.</li></ul>'],
@@ -7786,7 +7841,7 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
       sec: [
         ['Ով է մշակում տվյալները', '<p>Անձնական տվյալների օպերատորը՝ <b>{name}</b>, {idl} <b>{id}</b>, հասցե՝ {address}։ Տվյալների հարցերով՝ <b>{email}</b> կամ հավելվածի աջակցության չատը։</p><p>Քաղաքականությունը գործում է Telegram-ի MAISONAX մինի-հավելվածի, MAISONAX բոտի և դրանց վեբ տարբերակի համար։</p>'],
         ['Ինչ տվյալներ ենք ստանում', '<ul><li><b>Telegram-ից մուտքի ժամանակ՝</b> ID, անուն և ազգանուն, @username, ինտերֆեյսի լեզու։ Հեռախոսահամար և կոնտակտներ չենք պահանջում։</li><li><b>Ստուգումների արդյունքներ՝</b> պայմանագրի տեսակ, կիրառելի իրավունք, խախտումների թիվ, վերադարձվող մոտավոր գումար։ Պայմանագրի տեքստը սերվեր չի ուղարկվում։</li><li><b>Դիմումներ աջակցությանը՝</b> ձեր հաղորդագրությունները, ֆայլերն ու լուսանկարները, օպերատորների պատասխանները, գնահատականը։</li><li><b>Վճարումներ՝</b> սակագին, գումար Stars-ով, ամսաթիվ, Telegram-ի վճարման նույնացուցիչ։</li><li><b>Տեխնիկական տվյալներ՝</b> առաջին և վերջին մուտքի ամսաթիվ, այցերի թիվ, ընտրված կարգավորումներ։</li></ul>'],
-        ['Ինչն է պահվում միայն ձեր սարքում', '<ul><li>Պայմանագրի տեքստը, սևագիրը և վերբեռնված ֆայլերը։</li><li>«Իմ գործերը»՝ գումարներ, պահանջների ժամկետներ, կարգավիճակներ։</li><li>Պատրաստի փաստաթղթերը՝ մինչև ներբեռնումը։ Որպեսզի Telegram-ը կարողանա պահպանել ֆայլը, այն 15 րոպեով տեղադրվում է սերվերում միանգամյա հղումով, ապա ջնջվում։</li></ul><p>Այս տվյալները պահվում են հավելվածի հիշողությունում (localStorage) և ջնջվում են «Ջնջել իմ տվյալները» կոճակով։</p>'],
+        ['Ինչն է պահվում միայն ձեր սարքում', '<ul><li>Պայմանագրի տեքստը, սևագիրը և վերբեռնված ֆայլերը։</li><li>Փաստաթղթերի համար ձեր հաստատած տվյալները՝ ԱԱՀ, անձնագիր, հասցե, հեռախոս, պայմանագրի վավերապայմաններ։ Դրանք օգտագործվում են միայն փաստաթղթերը լրացնելու համար և սերվեր չեն ուղարկվում։</li><li>«Իմ գործերը»՝ գումարներ, պահանջների ժամկետներ, կարգավիճակներ։</li><li>Պատրաստի փաստաթղթերը՝ մինչև ներբեռնումը։ Որպեսզի Telegram-ը կարողանա պահպանել ֆայլը, այն 15 րոպեով տեղադրվում է սերվերում միանգամյա հղումով, ապա ջնջվում։</li></ul><p>Այս տվյալները պահվում են հավելվածի հիշողությունում (localStorage) և ջնջվում են «Ջնջել իմ տվյալները» կոճակով։</p>'],
         ['Ինչի համար ենք օգտագործում', '<ul><li>Ճանաչել ձեզ առանց գաղտնաբառի և ցույց տալ ձեր դիմումներն ու վճարումները։</li><li>Պատասխանել աջակցությունում և պահպանել զրույցի պատմությունը։</li><li>Բացել վճարված սակագինը և անհրաժեշտության դեպքում վերադարձնել վճարումը։</li><li>Բոտին ուղարկել ստուգման արդյունքն ու ծանուցումները՝ միայն եթե հաղորդագրություններն անջատված չեն։</li><li>Հաշվել ընդհանուր վիճակագրություն՝ ծառայությունը բարելավելու համար։</li></ul><p>Մենք <b>չենք վաճառում</b> տվյալներ, գովազդ չենք ցուցադրում և երրորդ կողմի հետագծիչներ չենք օգտագործում։</p>'],
         ['Իրավական հիմքեր', '<p><b>Ռուսաստան՝</b> «Անձնական տվյալների մասին» թիվ 152-ФЗ դաշնային օրենք՝ օգտատիրոջ համաձայնություն և ծառայության մատուցում, հոդ. 6։</p><p><b>Հայաստան՝</b> ՀՀ «Անձնական տվյալների պաշտպանության մասին» օրենք՝ տվյալների սուբյեկտի համաձայնություն և ծառայության մատուցման անհրաժեշտություն։</p><p>Սեղմելով «Ընդունել» կամ շարունակելով օգտվել ծառայությունից՝ դուք համաձայնում եք տվյալների մշակմանը այս քաղաքականության պայմաններով։ Համաձայնությունը կարելի է հետ վերցնել։</p>'],
         ['Ում ենք փոխանցում տվյալները', '<ul><li><b>Telegram</b>՝ մուտքը, բոտի հաղորդագրություններն ու վճարումներն անցնում են նրա ենթակառուցվածքով։</li><li><b>MAISONAX-ի աջակցության օպերատորներ</b>՝ տեսնում են ձեր անունը, @username-ը և նամակագրությունը միայն դիմումի շրջանակում։</li><li><b>Գործընկեր իրավաբան</b>՝ միայն եթե դուք ինքներդ եք հայտ ուղարկել և առանձին համաձայնել։</li><li><b>Պետական մարմիններ</b>՝ միայն օրինական պահանջով։</li></ul>'],
@@ -7840,6 +7895,613 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){var c=d.getElement
     if (!t) return;
     e.preventDefault(); e.stopImmediatePropagation(); window.mxPrivacy();
   }, true);
+})();
+</script>
+<script id="tma-fill">/* MAISONAX · автозаполнение документов данными из договора.
+   Принципы: ничего не придумываем; извлекаем только то, что прошло проверку формата;
+   в документы подставляется лишь то, что пользователь подтвердил в карточке.
+   Модуль без зависимостей: работает в браузере (window.MXF) и в Node (тесты). */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.MXF = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ── общие шаблоны ──
+  const L = 'А-Яа-яЁёA-Za-z';
+  const NB = `(?<![${L}])`, NA = `(?![${L}])`;
+  const UP = 'А-ЯЁ', LO = 'а-яё';
+  const MON = { 'январ': 1, 'феврал': 2, 'март': 3, 'апрел': 4, 'ма': 5, 'июн': 6, 'июл': 7, 'август': 8, 'сентябр': 9, 'октябр': 10, 'ноябр': 11, 'декабр': 12 };
+  const MON_RE = 'января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря';
+
+  const norm = s => String(s || '')
+    .replace(/\r/g, '')
+    .replace(/[    ]/g, ' ')
+    .replace(/[“”„‟″]/g, '"')
+    .replace(/[‘’‛′]/g, "'")
+    .replace(/[‐‑‒–—―]/g, '—')
+    .replace(/[ \t]{2,}/g, ' ');
+  const clean = s => String(s || '').replace(/\s+/g, ' ').replace(/^[\s,;:—-]+|[\s,;:—-]+$/g, '').trim();
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const pad = n => String(n).padStart(2, '0');
+
+  // ── проверки ──
+  function validDate(d, m, y) {
+    d = +d; m = +m; y = +y; if (y < 100) y += 2000;
+    if (!(y >= 1950 && y <= 2100 && m >= 1 && m <= 12 && d >= 1)) return null;
+    const dim = new Date(y, m, 0).getDate(); if (d > dim) return null;
+    return `${pad(d)}.${pad(m)}.${y}`;
+  }
+  function parseDate(s) {
+    s = norm(s).toLowerCase();
+    let m = /(\d{1,2})[./](\d{1,2})[./](\d{2,4})/.exec(s); if (m) return validDate(m[1], m[2], m[3]);
+    m = /«?\s*(\d{1,2})\s*»?\s*([а-яё]+)\s+(\d{4})/.exec(s);
+    if (m) { const k = Object.keys(MON).find(p => m[2].startsWith(p) && (p !== 'ма' || /^ма[йя]$/.test(m[2]))); if (k) return validDate(m[1], MON[k], m[3]); }
+    return null;
+  }
+  const DATE_SRC = `(?:«\\s*\\d{1,2}\\s*»\\s*(?:${MON_RE})\\s+\\d{4}|\\d{1,2}\\s+(?:${MON_RE})\\s+\\d{4}|\\d{1,2}[./]\\d{1,2}[./](?:\\d{4}|\\d{2}(?!\\d)))(?:\\s*г(?:ода|\\.)?)?`;
+  function innOk(v) {
+    const d = String(v).split('').map(Number), k = (w) => w.reduce((s, x, i) => s + x * d[i], 0) % 11 % 10;
+    if (d.length === 10) return k([2, 4, 10, 3, 5, 9, 4, 6, 8]) === d[9];
+    if (d.length === 12) return k([7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === d[10] && k([3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === d[11];
+    return false;
+  }
+  function ogrnOk(v) {
+    v = String(v); if (!/^\d{13}$|^\d{15}$/.test(v)) return false;
+    const n = BigInt(v.slice(0, -1)), mod = v.length === 13 ? 11n : 13n;
+    return Number(n % mod % 10n) === +v.slice(-1);
+  }
+  function phoneNorm(raw) {
+    const d = String(raw).replace(/\D/g, '');
+    if (/^[78]\d{10}$/.test(d)) return `+7 (${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9)}`;
+    if (/^374\d{8}$/.test(d)) return `+374 ${d.slice(3, 5)} ${d.slice(5, 8)}-${d.slice(8)}`;
+    if (/^0\d{8}$/.test(d)) return `+374 ${d.slice(1, 3)} ${d.slice(3, 6)}-${d.slice(6)}`;
+    return null;
+  }
+
+  // ── стороны договора: пары ролей (основы слов) ──
+  const PAIRS = {
+    loan: [['заёмщик', 'заемщик'], ['займодав', 'кредитор', 'микрофинанс']],
+    rent: [['арендатор', 'наниматель'], ['арендодател', 'наймодател']],
+    sale: [['покупател'], ['продав']],
+    gift: [['дарител'], ['одаряем']],
+    serv: [['заказчик'], ['исполнител']],
+    work: [['заказчик'], ['подрядчик']],
+    agent: [['принципал', 'доверител', 'комитент'], ['агент', 'поверенн', 'комиссионер']],
+    cargo: [['грузоотправител', 'отправител', 'заказчик'], ['перевозчик', 'экспедитор']],
+    store: [['поклажедател'], ['хранител']],
+    supply: [['покупател'], ['поставщик']],
+    ins: [['страховател', 'застрахованн'], ['страховщик']],
+  };
+  PAIRS.bizrent = PAIRS.rent; PAIRS.bizserv = PAIRS.serv; PAIRS.bizwork = PAIRS.work;
+  // как назвать роль в карточке (именительный падеж)
+  const ROLE_NAME = { 'заёмщик': 'Заёмщик', 'заемщик': 'Заёмщик', 'займодав': 'Займодавец', 'кредитор': 'Кредитор', 'микрофинанс': 'Займодавец', 'арендатор': 'Арендатор', 'наниматель': 'Наниматель', 'арендодател': 'Арендодатель', 'наймодател': 'Наймодатель', 'покупател': 'Покупатель', 'продав': 'Продавец', 'одаряем': 'Одаряемый', 'дарител': 'Даритель', 'заказчик': 'Заказчик', 'исполнител': 'Исполнитель', 'подрядчик': 'Подрядчик', 'принципал': 'Принципал', 'доверител': 'Доверитель', 'комитент': 'Комитент', 'агент': 'Агент', 'поверенн': 'Поверенный', 'комиссионер': 'Комиссионер', 'грузоотправител': 'Грузоотправитель', 'отправител': 'Отправитель', 'перевозчик': 'Перевозчик', 'экспедитор': 'Экспедитор', 'поклажедател': 'Поклажедатель', 'хранител': 'Хранитель', 'поставщик': 'Поставщик', 'страховател': 'Страхователь', 'застрахованн': 'Застрахованное лицо', 'страховщик': 'Страховщик' };
+  const ALL_STEMS = Object.keys(ROLE_NAME).sort((a, b) => b.length - a.length);
+  const ROLE_RE = new RegExp(`${NB}(${ALL_STEMS.join('|')})[${LO}]{0,5}${NA}`, 'gi');
+  const stemOf = w => { w = String(w).toLowerCase(); return ALL_STEMS.find(s => w.startsWith(s)) || null; };
+
+  // ── поиск лиц и организаций ──
+  const SUR = `[${UP}][${LO}]+(?:-[${UP}][${LO}]+)?`, NM = `[${UP}][${LO}]+`;
+  const PATR = `[${UP}][${LO}]+(?:вич|вна|ична|инична|чна|ьич|ич)(?:а|у|ем|е|ой|ы)?|[${UP}][${LO}]+\\s(?:оглы|кызы)`;
+  const PERSON_RE = new RegExp(`${NB}(${SUR})\\s+(${NM})\\s+(${PATR})${NA}`, 'g');
+  const INIT_RE = new RegExp(`${NB}(${SUR})\\s+([${UP}])\\.\\s?([${UP}])\\.`, 'g');
+  const ORG_FORMS = 'Общество с ограниченной ответственностью|Публичное акционерное общество|Непубличное акционерное общество|Акционерное общество|Закрытое акционерное общество|Открытое акционерное общество|Микрофинансовая компания|Микрокредитная компания|Кредитный потребительский кооператив|Индивидуальный предприниматель|ООО\\s+МФК|ООО\\s+МКК|ООО|ОАО|ЗАО|ПАО|НАО|АО|МФК|МКК|КПК|ПК|НКО|ФГУП|ГУП|МУП|ТСЖ|СПК|ՍՊԸ|ФАБ|УКО';
+  const ORG_RE = new RegExp(`${NB}(${ORG_FORMS})\\s*(?:(?:МФК|МКК)\\s*)?(?:«([^»\\n]{2,80})»|"([^"\\n]{2,80})")`, 'g');
+  const BANK_RE = /(?<![А-Яа-яЁё])(ПАО|АО)\s+(Сбербанк|ВТБ|Совкомбанк|Почта Банк|Банк\s+[«"]?[А-ЯЁ][А-Яа-яЁё-]+[»"]?)/g;
+  const IP_RE = new RegExp(`${NB}(?:ИП|Индивидуальн[${LO}]+\\s+предпринимател[${LO}]+)\\s+(${SUR}\\s+(?:${NM}\\s+(?:${PATR})|[${UP}]\\.\\s?[${UP}]\\.))`, 'g');
+
+  // падеж: приводим ФИО к именительному только в простых и надёжных случаях
+  function nominative(sur, nm, patr) {
+    let s = sur, n = nm, p = patr;
+    const fem = /(вна|ична|инична|чна|кызы)$/.test(p.replace(/(ой|е|у|ы)$/, '')) || /(вной|вне|вну|вны|чной|чне|чну)$/.test(p);
+    if (!fem && /(вича|вичу|вичем|виче)$/.test(p)) { p = p.replace(/(вича|вичу|вичем|виче)$/, 'вич'); n = n.replace(/(а|у|ем|е|я|ю)$/, m => ({ 'а': '', 'у': '', 'ем': '', 'е': '' })[m] ?? m); s = s.replace(/(ова|ева|ина|ына|ого|ому|ым|ом)$/, m => ({ 'ова': 'ов', 'ева': 'ев', 'ина': 'ин', 'ына': 'ын' })[m] ?? m); return null; }
+    if (fem && /(вной|вне|вну|вны|чной|чне|чну)$/.test(p)) return null;
+    return `${s} ${n} ${p}`;
+  }
+
+  function findEntities(T) {
+    const out = [];
+    const push = (e) => { if (!out.some(x => e.start < x.end && x.start < e.end)) out.push(e); };
+    let m;
+    IP_RE.lastIndex = 0; while ((m = IP_RE.exec(T))) push({ kind: 'org', name: 'ИП ' + clean(m[1]), start: m.index, end: m.index + m[0].length });
+    ORG_RE.lastIndex = 0; while ((m = ORG_RE.exec(T))) { const nm = clean(m[2] || m[3]); if (nm.length < 2) continue; push({ kind: 'org', name: `${m[1].replace(/\s+/g, ' ')} «${nm}»`, start: m.index, end: m.index + m[0].length }); }
+    BANK_RE.lastIndex = 0; while ((m = BANK_RE.exec(T))) push({ kind: 'org', name: `${m[1]} ${clean(m[2]).replace(/^Банк\s+[«"]?/, 'Банк «').replace(/[»"]?$/, m[2].includes('Банк ') ? '»' : '')}`, start: m.index, end: m.index + m[0].length });
+    PERSON_RE.lastIndex = 0;
+    while ((m = PERSON_RE.exec(T))) {
+      const before = T.slice(Math.max(0, m.index - 60), m.index);
+      if (/в\s+лице\s+([а-яё-]+\s+){0,4}$/i.test(before) || /(директор[а-я]*|представител[а-я]*|доверенност[а-я]*)\s*$/i.test(before)) continue; // подписант организации, не сторона
+      const nom = nominative(m[1], m[2], m[3]); if (!nom) continue; // косвенный падеж — не рискуем
+      push({ kind: 'person', name: nom, start: m.index, end: m.index + m[0].length });
+    }
+    INIT_RE.lastIndex = 0;
+    while ((m = INIT_RE.exec(T))) {
+      const before = T.slice(Math.max(0, m.index - 60), m.index);
+      if (/в\s+лице\s+([а-яё-]+\s+){0,4}$/i.test(before)) continue;
+      push({ kind: 'person', name: `${m[1]} ${m[2]}. ${m[3]}.`, initials: true, start: m.index, end: m.index + m[0].length });
+    }
+    return out.sort((a, b) => a.start - b.start);
+  }
+
+  // ── реквизиты рядом со стороной ──
+  // конец предложения — точка, но не после сокращений в адресе (г. ул. д. кв. …)
+  const SENT_END = `(?<!(?:^|[\\s,.(])(?:г|ул|д|кв|пр|пр-т|просп|обл|корп|к|стр|пер|наб|ш|б-р|бул|пос|п|с|мкр|респ|р-н|оф|пом|эт|лит|вл|пл|тер|снт|дер|х))\\.\\s+[${UP}]`;
+  const ADDR_HINT = /(г\.|город|ул\.|улица|пр-?т|проспект|пер\.|переулок|ш\.|шоссе|б-р|бульвар|наб\.|д\.\s*\d|дом\s*\d|кв\.|корп|стр\.|обл\.|область|край|р-н|район|респ|\b\d{6}\b|Ереван|марз|пос\.|с\.\s|мкр)/i;
+  function details(seg) {
+    const r = {};
+    let m = new RegExp(`паспорт[${LO}]*(?:\\s+гражданина\\s+(?:РФ|Российской Федерации|РА|Республики Армения))?\\s*:?\\s*(?:серии|серия|сер\\.)?\\s*(\\d{2}\\s?\\d{2})\\s*(?:№|номер|N|н\\.)?\\s*(\\d{6})(?!\\d)`, 'i').exec(seg);
+    if (m) {
+      let p = `${m[1].replace(/\s/g, '')} ${m[2]}`;
+      const rest = seg.slice(m.index + m[0].length, m.index + m[0].length + 260);
+      const iss = /^\s*,?\s*(?:выдан[а-я]*|кем выдан)\s*:?\s*(.+?)(?=\s*(?:,\s*)?(?:дата выдачи|код подразделения|к\.\s?п\.|,\s*зарегистр|,\s*прожива|,\s*адрес|,\s*тел|;|\(|именуем|\n|$))/i.exec(rest);
+      if (iss) {
+        let who = clean(iss[1]); const dm = new RegExp(`[,\\s]*(${DATE_SRC})$`, 'i').exec(who);
+        let when = null; if (dm) { when = parseDate(dm[1]); who = clean(who.slice(0, dm.index)); }
+        if (!when) { const d2 = new RegExp(`(?:дата выдачи\\s*:?\\s*)?(${DATE_SRC})`, 'i').exec(rest.slice(iss.index + iss[0].length, iss.index + iss[0].length + 60)); if (d2) when = parseDate(d2[1]); }
+        if (who.length >= 3 && who.length <= 160 && !/\d{6,}/.test(who)) p += `, выдан ${who}`;
+        if (when) p += `, ${when}`;
+      }
+      const code = /(?:код подразделения|к\.\s?п\.)\s*:?\s*(\d{3}-\d{3})/i.exec(rest); if (code) p += `, код подразделения ${code[1]}`;
+      r.passport = p;
+    } else if ((m = /паспорт[а-я]*\s*:?\s*(?:№\s*)?([A-Z]{2}\s?\d{7})(?!\d)/i.exec(seg))) r.passport = m[1].replace(/\s/g, '').toUpperCase();
+    else if ((m = /(?:ID[\s-]?карт[а-я]*|идентификационн[а-я]+\s+карт[а-я]*)\s*:?\s*(?:№\s*)?(\d{9})(?!\d)/i.exec(seg))) r.passport = 'ID-карта ' + m[1];
+    const am = new RegExp(`(?:зарегистрирован[${LO}]*\\s+(?:по\\s+адресу|по\\s+месту\\s+жительства)|проживающ[${LO}]*\\s+по\\s+адресу|адрес(?:\\s+(?:регистрации|места\\s+жительства|проживания|места\\s+нахождения))?|место\\s+(?:жительства|нахождения)|юридический\\s+адрес|местонахождение)\\s*:?\\s*(.{6,220}?)(?=\\s*(?:,\\s*(?:именуем|паспорт|тел|e-?mail|эл\\.|инн|огрн|кпп|в\\s+лице|далее|с\\s+одной|с\\s+другой|почтов|р/с|банк)|;|\\n|${SENT_END}|\\.$|\\(|$))`, 'i').exec(seg);
+    if (am) { const a = clean(am[1]).replace(/\.$/, ''); if (ADDR_HINT.test(a) && a.length >= 8) r.address = a; }
+    if ((m = /(?:^|[^А-Яа-яЁё])ИНН\s*:?\s*(\d{12}|\d{10})(?!\d)/.exec(seg)) && innOk(m[1])) r.inn = m[1];
+    if ((m = /(?:ИНН\s+РА|ՀՎՀՀ|УНН|ИНН\s*\(РА\))\s*:?\s*(\d{8})(?!\d)/.exec(seg))) r.inn = m[1];
+    if ((m = /ОГРН(?:ИП)?\s*:?\s*(\d{15}|\d{13})(?!\d)/.exec(seg)) && ogrnOk(m[1])) r.ogrn = m[1];
+    if ((m = /(?:тел(?:ефон)?[а-я]*\.?|моб\.?|т\.)\s*:?\s*(\+?\d[\d\s\-()]{8,18}\d)/i.exec(seg))) { const ph = phoneNorm(m[1]); if (ph) r.phone = ph; }
+    if ((m = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.exec(seg))) r.email = m[0];
+    return r;
+  }
+
+  // ── главное: извлечение ──
+  function extract(text, ctype) {
+    const T = norm(text), head = T.slice(0, 900);
+    const res = { contract: {}, parties: [], pair: PAIRS[ctype] || null };
+    // номер договора
+    let m = /догов[а-яё]*[^№\n]{0,80}?(?:№|N|No\.?)\s*([A-Za-zА-Яа-яЁё0-9][A-Za-zА-Яа-яЁё0-9\-\/.]{0,30})/i.exec(head);
+    if (m) { const no = m[1].replace(/[.\-\/]+$/, ''); if (!/^от$/i.test(no) && /\d/.test(no)) res.contract.no = no; }
+    // дата договора: «№ … от ДАТА», затем первая дата шапки (не дата выдачи паспорта и не дата рождения)
+    m = new RegExp(`(?:№|N)\\s*\\S+\\s+от\\s+(${DATE_SRC})`, 'i').exec(head) || new RegExp(`догов[${LO}]*[^\\n.]{0,60}?\\sот\\s+(${DATE_SRC})`, 'i').exec(head);
+    if (m) res.contract.date = parseDate(m[1]);
+    if (!res.contract.date) {
+      const re = new RegExp(DATE_SRC, 'gi'); let d;
+      while ((d = re.exec(T.slice(0, 600)))) { const b = T.slice(Math.max(0, d.index - 70), d.index); if (/(выдан|рождени|г\.\s?р\.|дата выдачи)[^.\n]*$/i.test(b) || /^\s*(?:г\.?|года)?\s*(?:рожд|г\.\s?р)/i.test(T.slice(d.index + d[0].length, d.index + d[0].length + 25))) continue; res.contract.date = parseDate(d[0]); if (res.contract.date) break; }
+    }
+    // город: в шапке до первой стороны
+    const ents = findEntities(T), firstEnt = ents.length ? ents[0].start : 400;
+    m = new RegExp(`(?:^|[\\s,(])(?:г\\.|город)\\s*([${UP}][${LO}]+(?:-[${UP}][${LO}]+)?)`).exec(T.slice(0, Math.min(firstEnt, 500)));
+    if (m && !/^(Ул|Улица)/.test(m[1])) res.contract.city = m[1].replace(/\s+(Российская|Республика).*$/, '');
+    else if (/(?:^|[\s,(])Ереван(?![а-яё])/.test(T.slice(0, Math.min(firstEnt, 500)))) res.contract.city = 'Ереван';
+
+    // привязка ролей к лицам
+    const roleHits = []; ROLE_RE.lastIndex = 0; let r;
+    while ((r = ROLE_RE.exec(T))) roleHits.push({ stem: stemOf(r[1]), pos: r.index, end: r.index + r[0].length });
+    const assign = new Map(); // entity index → stem
+    ents.forEach((e, i) => {
+      const next = ents[i + 1] ? ents[i + 1].start : T.length;
+      const tail = T.slice(e.end, Math.min(next, e.end + 420));
+      // «…, именуемый в дальнейшем „Заёмщик“» / «(далее — Заёмщик)» / «(Арендатор)»
+      const nm = new RegExp(`(?:именуем[${LO}]*|далее(?:\\s+по\\s+тексту)?)\\s*[—-]?\\s*(?:в\\s+дальнейшем\\s*)?[—-]?\\s*[«"(]?\\s*(${ALL_STEMS.join('|')})[${LO}]{0,5}`, 'i').exec(tail)
+        || new RegExp(`^\\s*[,]?\\s*\\(\\s*(?:далее\\s*[—-]?\\s*)?[«"]?\\s*(${ALL_STEMS.join('|')})[${LO}]{0,5}[»"]?\\s*\\)`, 'i').exec(tail);
+      if (nm) { assign.set(i, stemOf(nm[1])); return; }
+      // «Заёмщик: Иванов Иван Иванович» — роль непосредственно перед лицом
+      const before = T.slice(Math.max(0, e.start - 40), e.start);
+      const lb = new RegExp(`(${ALL_STEMS.join('|')})[${LO}]{0,5}\\s*(?:\\([^)]{0,30}\\))?\\s*[:—-]\\s*(?:гражданин[${LO}]*\\s+(?:РФ|РА)?\\s*)?$`, 'i').exec(before);
+      if (lb) assign.set(i, stemOf(lb[1]));
+    });
+    const pair = res.pair;
+    // запасной вариант для займа: одна организация и одно лицо в шапке
+    if (ctype === 'loan' && ![...assign.values()].length) {
+      const top = ents.filter(e => e.start < 1500), orgs = top.filter(e => e.kind === 'org'), ppl = top.filter(e => e.kind === 'person');
+      if (orgs.length === 1 && ppl.length === 1) { assign.set(ents.indexOf(orgs[0]), 'займодав'); assign.set(ents.indexOf(ppl[0]), 'заёмщик'); res.guessed = true; }
+    }
+    // собираем стороны: одна роль — одно лицо (первое упоминание), реквизиты — из шапки и из блока «Реквизиты сторон»
+    const byStem = new Map();
+    assign.forEach((stem, i) => {
+      if (!stem) return; const e = ents[i];
+      const key = (pair && (pair[0].includes(stem) ? 'me' : pair[1].includes(stem) ? 'cp' : null)) || stem;
+      const next = ents.find((x, j) => j > i && assign.has(j) && assign.get(j) !== stem);
+      const seg = T.slice(e.start, next ? next.start : Math.min(T.length, e.end + 700));
+      const d = details(seg);
+      const prev = byStem.get(key);
+      if (!prev) byStem.set(key, { key, stem, role: ROLE_NAME[stem] || cap(stem), kind: e.kind, name: e.name, initials: !!e.initials, ...d });
+      else {
+        if (prev.initials && !e.initials && e.name.split(' ')[0] === prev.name.split(' ')[0]) { prev.name = e.name; prev.initials = false; }
+        for (const k of ['passport', 'address', 'inn', 'ogrn', 'phone', 'email']) if (!prev[k] && d[k]) prev[k] = d[k];
+      }
+    });
+    res.parties = [...byStem.values()];
+    return res;
+  }
+
+  // ── поля для документов ──
+  const EMPTY = () => ({ name: '', passport: '', address: '', phone: '', email: '', inn: '', ogrn: '', bank: '', city: '' });
+  function fieldsFrom(ex, swap) {
+    const pick = k => ex.parties.find(p => p.key === k);
+    let me = pick('me'), cp = pick('cp'); if (swap) [me, cp] = [cp, me];
+    const F = { me: Object.assign(EMPTY(), me || {}), cp: Object.assign(EMPTY(), cp || {}), c: { no: ex.contract.no || '', date: ex.contract.date || '', city: ex.contract.city || '' }, doc: { date: '' } };
+    for (const s of ['me', 'cp']) { delete F[s].key; delete F[s].stem; delete F[s].kind; delete F[s].initials; F[s].role = (s === 'me' ? me : cp) ? (s === 'me' ? me : cp).role : ''; }
+    const cityOf = a => { const m = /(?:г\.|город)\s*([А-ЯЁ][а-яё]+(?:[\s-][А-ЯЁ][а-яё]+)?)/.exec(a || '') || /(Ереван)/.exec(a || ''); return m ? m[1] : ''; };
+    F.me.city = cityOf(F.me.address);
+    return F;
+  }
+  // роли для выбора стороны в карточке
+  function roleNames(ctype, ex) {
+    const p = PAIRS[ctype]; const found = k => (ex && ex.parties.find(x => x.key === k) || {}).role;
+    if (!p) return [found('me') || 'Сторона 1', found('cp') || 'Сторона 2'];
+    return [found('me') || ROLE_NAME[p[0][0]], found('cp') || ROLE_NAME[p[1][0]]];
+  }
+
+  // ── подстановка в текст документа ──
+  const PH_RE = /\[[^\]\[\n]{1,90}\]/g;
+  // что означает одна часть заглушки (по русскому тексту)
+  function partKey(p) {
+    p = p.trim().toLowerCase().replace(/ё/g, 'е');
+    if (/^(фио|ваше фио|фио заемщика|фио заявителя|фио \/ наименование|фио \/ наименование заявителя|фио\/организация)$/.test(p)) return 'P.name';
+    if (/^(наименование \/ фио контрагента|наименование мфо|наименование банка \/ кредитной организации)$/.test(p)) return 'cp.name';
+    if (/^(адрес контрагента|юридический адрес мфо|адрес кредитора)$/.test(p)) return 'cp.address';
+    if (/^(ваш адрес|адрес заявителя)$/.test(p)) return 'me.address';
+    if (/^адрес$/.test(p)) return 'P.address';
+    if (/^(серия, номер, выдан|номер, кем и когда выдан|паспорт)$/.test(p)) return 'P.passport';
+    if (/^(ваш телефон|телефон)$/.test(p)) return 'P.phone';
+    if (/^e-mail$/.test(p)) return 'P.email';
+    if (/^(инн|инн ра)$/.test(p)) return 'P.inn';
+    if (/^огрн$/.test(p)) return 'P.ogrn';
+    if (/^номер договора$/.test(p)) return 'c.no';
+    if (/^ваш город$/.test(p)) return 'me.city';
+    if (/^(сч[её]т, банк, бик|банк, номер сч[её]та)$/.test(p)) return 'me.bank';
+    return null;
+  }
+  // чья это строка: ближайшая подсказка перед заглушкой («Даритель:», «Ответчик:», «От:», «Подпись»)
+  function sideByContext(before, inner, F) {
+    const lo = x => x.toLowerCase().replace(/ё/g, 'е');
+    const il = lo(inner);
+    if (/контрагент/.test(il)) return 'cp';
+    if (/заявител|заемщик/.test(il)) return 'me';
+    const line = lo(before.slice(before.lastIndexOf('\n') + 1));
+    const cues = [];
+    const stemsOf = side => { const r = F && F[side] && F[side].role; const st = r ? stemOf(lo(r)) : null; return st ? [lo(st)] : []; };
+    for (const side of ['me', 'cp']) for (const st of stemsOf(side)) cues.push([st, side]);
+    [['ответчик', 'cp'], ['контрагент', 'cp'], ['истец', 'me'], ['заявител', 'me'], ['от:', 'me'], ['подпись', 'me']].forEach(c => cues.push(c));
+    let best = null, at = -1;
+    for (const [w, side] of cues) { const i = line.lastIndexOf(w); if (i > at) { at = i; best = side; } }
+    return best || 'me';
+  }
+  // план подстановки по русскому тексту: для каждой строки — список заглушек с ключами частей
+  function plan(ru, F) {
+    return String(ru).split('\n').map((line, li, all) => {
+      const out = []; let m; const re = new RegExp(PH_RE.source, 'g');
+      const prevTail = li ? all[li - 1].slice(-60) + '\n' : '';
+      while ((m = re.exec(line))) {
+        const inner = m[0].slice(1, -1), before = prevTail + line.slice(0, m.index), after = line.slice(m.index + m[0].length, m.index + m[0].length + 30);
+        let parts;
+        if (inner === '__' && /организация\s*:/i.test(before) && /(ИНН(?:\s+РА)?|,\s*адрес)\s*$/.test(before)) parts = [/адрес\s*$/.test(before) ? 'cp.address' : 'cp.inn'];
+        else if (/^(дата|__)$/i.test(inner)) {
+          if (/полис[^\n]{0,40}$/i.test(before)) parts = [null];
+          else if (/(№|N)\s*(\[[^\]]*\]|\S+)\s+от\s*$/i.test(before) || /догов[а-яё]*[^\n]{0,60}\sот\s*$/i.test(before)) parts = ['c.date'];
+          else if (/^\s*между\s/i.test(after) && /(^|\n)\s*$/.test(before)) parts = ['c.date'];
+          else if (/(^|\n)\s*дата\s*:\s*$/i.test(before)) parts = ['doc.date'];
+          else parts = [null];
+        } else if (/^номер$/i.test(inner)) parts = [/догов[^\n]{0,80}(№|N)\s*$/i.test(before) ? 'c.no' : null];
+        else if (/наименование страховой|^юридический адрес$|номер полиса|^реквизиты$|^дата претензии$/i.test(inner)) parts = [null];
+        else {
+          const who = sideByContext(before, inner, F), fix = k => k ? k.replace(/^P\./, who + '.') : null;
+          const whole = partKey(inner);
+          parts = whole ? [fix(whole)] : inner.split(/,\s+/).map(p => fix(partKey(p)));
+        }
+        out.push({ ph: m[0], parts });
+      }
+      return out;
+    });
+  }
+  const get = (F, k) => { if (!k) return ''; const [a, b] = k.split('.'); return (F[a] && F[a][b]) ? String(F[a][b]).replace(/\s+/g, ' ').trim() : ''; };
+  // одна заглушка → значение; в составной недостающие части остаются в скобках на языке текста, порядок сохраняется
+  function one(ph, p, F) {
+    if (!p || p.parts.every(k => !k)) return ph;
+    if (p.parts.length === 1) return get(F, p.parts[0]) || ph;
+    const labels = ph.slice(1, -1).split(/,\s+/);
+    if (labels.length !== p.parts.length) { const all = p.parts.map(k => get(F, k)); return all.every(Boolean) ? all.join(', ') : ph; }
+    const seq = []; let miss = [];
+    p.parts.forEach((k, j) => { const v = get(F, k); if (v) { if (miss.length) { seq.push(`[${miss.join(', ')}]`); miss = []; } seq.push(v); } else miss.push(labels[j]); });
+    if (miss.length) seq.push(`[${miss.join(', ')}]`);
+    return seq.some(x => !x.startsWith('[')) ? seq.join(', ') : ph;
+  }
+  // применить план к тексту (русскому или переведённому): строки переводятся по одной, поэтому сверяем построчно,
+  // строку с другим числом заглушек не трогаем
+  function applyPlan(txt, pl, F) {
+    const lines = String(txt).split('\n'); if (lines.length !== pl.length) return txt;
+    return lines.map((line, i) => {
+      const lp = pl[i], n = (line.match(PH_RE) || []).length; if (!lp.length || n !== lp.length) return line;
+      let j = 0; return line.replace(PH_RE, ph => one(ph, lp[j++], F));
+    }).join('\n');
+  }
+  // текст документа с подстановкой: ru — исходный русский текст генератора, cur — показываемый (русский или перевод)
+  function fillText(ru, cur, F) { if (typeof ru !== 'string' || typeof cur !== 'string') return cur; return applyPlan(cur, plan(ru, F), F); }
+  const countPH = s => (String(s).match(PH_RE) || []).length;
+  function hash(s) { s = norm(s); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + '.' + s.length; }
+  const today = () => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
+  // проверка значений из карточки: '' — порядок, иначе код ошибки
+  function check(k, v) {
+    v = String(v || '').trim(); if (!v) return '';
+    if (/\.date$/.test(k)) return parseDate(v) ? '' : 'date';
+    if (/passport$/.test(k)) return /\d{2}\s?\d{2}\s?\d{6}|[A-Z]{2}\s?\d{7}|\d{9}/i.test(v) ? '' : 'pass';
+    if (/\.inn$/.test(k)) return /^\d{8}$/.test(v) || innOk(v) ? '' : 'inn';
+    if (/\.ogrn$/.test(k)) return ogrnOk(v) ? '' : 'ogrn';
+    if (/\.phone$/.test(k)) return phoneNorm(v) ? '' : 'phone';
+    if (/\.email$/.test(k)) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'email';
+    return '';
+  }
+  // приведение к единому виду при сохранении
+  function tidy(k, v) {
+    v = String(v || '').replace(/\s+/g, ' ').trim(); if (!v) return '';
+    if (/\.date$/.test(k)) return parseDate(v) || v;
+    if (/\.phone$/.test(k)) return phoneNorm(v) || v;
+    if (/\.(inn|ogrn)$/.test(k)) return v.replace(/\s/g, '');
+    return v;
+  }
+  return { extract, fieldsFrom, roleNames, plan, applyPlan, fillText, countPH, stemOf, hash, today, check, tidy, ROLE_NAME, parseDate, innOk, ogrnOk, phoneNorm, PAIRS, norm };
+});
+</script>
+<script id="tma-fill-ui">/* MAISONAX · карточка «Данные из договора» на шаге документов.
+   Найденное в договоре показывается для проверки; в документы попадает только то, что пользователь подтвердил.
+   Всё хранится на устройстве (localStorage: mx_fill — по текущему договору, mx_fill_me — контакты для следующих документов). */
+(function () {
+  'use strict';
+  const X = window.MXF; if (!X) return;
+  const Q = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  const lang = () => (window.mxI18n && mxI18n.lang) || 'ru';
+  const G = { docs() { try { return generatedDocs; } catch (e) { return []; } }, ct() { try { return ctype || ''; } catch (e) { return ''; } }, idx() { try { return activeDocIdx || 0; } catch (e) { return 0; } } };
+  const haptic = t => { try { const h = Telegram.WebApp.HapticFeedback; t === 'ok' ? h.notificationOccurred('success') : t === 'bad' ? h.notificationOccurred('error') : h.selectionChanged(); } catch (e) {} };
+  const say = m => { try { toast(m); } catch (e) {} };
+
+  // ── тексты ──
+  const T = {
+    ru: {
+      kick: 'Данные для документов', foundH: 'Мы нашли данные в договоре', foundP: 'Проверьте их — и они появятся во всех документах вместо пустых полей.',
+      noneH: 'Заполните данные один раз', noneP: 'Имя, адрес и реквизиты договора подставятся во все документы пакета.',
+      okH: 'Данные подставлены', okP: n => `Заполнено полей: ${n}. Пустые места остались в квадратных скобках.`,
+      check: 'Проверить и подставить', fill: 'Заполнить', edit: 'Изменить', off: 'Убрать',
+      title: 'Данные для документов', sub: 'Проверьте каждое поле. В документы попадёт только то, что вы подтвердите.',
+      side: 'Ваша роль в договоре', you: 'Вы', other: 'Другая сторона', contract: 'Договор', docs: 'Документы',
+      f: { name: 'ФИО или наименование', passport: 'Паспорт: серия, номер, кем и когда выдан', address: 'Адрес', phone: 'Телефон', email: 'E-mail', inn: 'ИНН', ogrn: 'ОГРН', bank: 'Счёт для возврата: банк, номер счёта, БИК', city: 'Ваш город', no: 'Номер договора', date: 'Дата договора', ddate: 'Дата документов' },
+      ph: { name: 'Иванов Иван Иванович', passport: '4510 123456, выдан …', address: 'г. Москва, ул. …, д. …, кв. …', phone: '+7 900 000-00-00', email: 'name@mail.ru', inn: '10 или 12 цифр', ogrn: '13 или 15 цифр', bank: 'ПАО Сбербанк, 4081…, БИК 0445…', city: 'Москва', no: '58-2428', date: 'ДД.ММ.ГГГГ', ddate: 'ДД.ММ.ГГГГ' },
+      src: 'из договора', saved: 'сохранено ранее', notFound: 'не найдено — можно вписать',
+      err: { date: 'Дата в формате ДД.ММ.ГГГГ', pass: 'Проверьте серию и номер паспорта', inn: 'ИНН не проходит проверку контрольной суммы', ogrn: 'ОГРН не проходит проверку контрольной суммы', phone: 'Номер в формате +7 … или +374 …', email: 'Проверьте e-mail' },
+      fix: 'Исправьте отмеченные поля', save: 'Подставить в документы', cancel: 'Отмена', clear: 'Очистить',
+      priv: 'Данные остаются на вашем устройстве и не отправляются на сервер.', done: n => `Готово: данные подставлены в документы (${n})`, removed: 'Подстановка убрана',
+      guess: 'Стороны определены по формам «организация — гражданин». Проверьте роли.', empty: 'Заполните хотя бы одно поле', edited: 'Документы, которые вы правили вручную, оставлены как есть.',
+    },
+    en: {
+      kick: 'Details for documents', foundH: 'We found details in your contract', foundP: 'Check them — they will replace the blanks in every document.',
+      noneH: 'Fill in your details once', noneP: 'Your name, address and contract details will appear in every document of the pack.',
+      okH: 'Details filled in', okP: n => `Fields filled: ${n}. Blanks remain in square brackets.`,
+      check: 'Check and fill in', fill: 'Fill in', edit: 'Edit', off: 'Remove',
+      title: 'Details for documents', sub: 'Check every field. Only what you confirm goes into the documents.',
+      side: 'Your role in the contract', you: 'You', other: 'Other party', contract: 'Contract', docs: 'Documents',
+      f: { name: 'Full name or company name', passport: 'Passport: series, number, issued by and on', address: 'Address', phone: 'Phone', email: 'E-mail', inn: 'Tax ID (INN)', ogrn: 'OGRN', bank: 'Refund account: bank, account number, BIC', city: 'Your city', no: 'Contract number', date: 'Contract date', ddate: 'Document date' },
+      ph: { name: 'Ivanov Ivan Ivanovich', passport: '4510 123456, issued by …', address: 'City, street, building, flat', phone: '+7 900 000-00-00', email: 'name@mail.com', inn: '8, 10 or 12 digits', ogrn: '13 or 15 digits', bank: 'Bank, account, BIC', city: 'Moscow', no: '58-2428', date: 'DD.MM.YYYY', ddate: 'DD.MM.YYYY' },
+      src: 'from contract', saved: 'saved earlier', notFound: 'not found — you can type it',
+      err: { date: 'Use the DD.MM.YYYY format', pass: 'Check the passport series and number', inn: 'The tax ID fails the checksum', ogrn: 'The OGRN fails the checksum', phone: 'Use +7 … or +374 …', email: 'Check the e-mail' },
+      fix: 'Fix the highlighted fields', save: 'Fill in the documents', cancel: 'Cancel', clear: 'Clear',
+      priv: 'The data stays on your device and is not sent to the server.', done: n => `Done: details filled into the documents (${n})`, removed: 'Filled details removed',
+      guess: 'Parties were matched by type (company vs. individual). Please check the roles.', empty: 'Fill in at least one field', edited: 'Documents you edited by hand were left as they are.',
+    },
+    hy: {
+      kick: 'Տվյալներ փաստաթղթերի համար', foundH: 'Պայմանագրում գտանք տվյալներ', foundP: 'Ստուգեք դրանք՝ և դրանք կհայտնվեն բոլոր փաստաթղթերում դատարկ դաշտերի փոխարեն։',
+      noneH: 'Լրացրեք տվյալները մեկ անգամ', noneP: 'Անունը, հասցեն և պայմանագրի տվյալները կտեղադրվեն փաթեթի բոլոր փաստաթղթերում։',
+      okH: 'Տվյալները տեղադրված են', okP: n => `Լրացված դաշտեր՝ ${n}։ Դատարկ տեղերը մնացել են քառակուսի փակագծերում։`,
+      check: 'Ստուգել և տեղադրել', fill: 'Լրացնել', edit: 'Փոխել', off: 'Հեռացնել',
+      title: 'Տվյալներ փաստաթղթերի համար', sub: 'Ստուգեք յուրաքանչյուր դաշտ։ Փաստաթղթերում կհայտնվի միայն այն, ինչ հաստատեք։',
+      side: 'Ձեր դերը պայմանագրում', you: 'Դուք', other: 'Մյուս կողմը', contract: 'Պայմանագիր', docs: 'Փաստաթղթեր',
+      f: { name: 'ԱԱՀ կամ անվանում', passport: 'Անձնագիր՝ սերիա, համար, ում կողմից և երբ է տրված', address: 'Հասցե', phone: 'Հեռախոս', email: 'Էլ. փոստ', inn: 'ՀՎՀՀ / ИНН', ogrn: 'ОГРН', bank: 'Վերադարձի հաշիվ՝ բանկ, հաշվեհամար', city: 'Ձեր քաղաքը', no: 'Պայմանագրի համար', date: 'Պայմանագրի ամսաթիվ', ddate: 'Փաստաթղթերի ամսաթիվ' },
+      ph: { name: 'Պետրոսյան Արամ Աշոտի', passport: 'AN1234567', address: 'ք. Երևան, փ. …, շ. …, բն. …', phone: '+374 77 123-456', email: 'name@mail.am', inn: '8 նիշ', ogrn: '13 կամ 15 նիշ', bank: 'Բանկ, հաշվեհամար', city: 'Երևան', no: '1-145/26', date: 'ՕՕ.ԱԱ.ՏՏՏՏ', ddate: 'ՕՕ.ԱԱ.ՏՏՏՏ' },
+      src: 'պայմանագրից', saved: 'պահպանված', notFound: 'չի գտնվել — կարող եք լրացնել',
+      err: { date: 'Ամսաթիվը՝ ՕՕ.ԱԱ.ՏՏՏՏ ձևաչափով', pass: 'Ստուգեք անձնագրի սերիան և համարը', inn: 'ՀՎՀՀ-ն չի անցնում ստուգումը', ogrn: 'ОГРН-ը չի անցնում ստուգումը', phone: 'Համարը՝ +374 … կամ +7 …', email: 'Ստուգեք էլ. փոստը' },
+      fix: 'Ուղղեք նշված դաշտերը', save: 'Տեղադրել փաստաթղթերում', cancel: 'Չեղարկել', clear: 'Մաքրել',
+      priv: 'Տվյալները մնում են ձեր սարքում և չեն ուղարկվում սերվեր։', done: n => `Պատրաստ է․ տվյալները տեղադրված են փաստաթղթերում (${n})`, removed: 'Տեղադրումը հեռացված է',
+      guess: 'Կողմերը որոշվել են ըստ տեսակի (կազմակերպություն — քաղաքացի)։ Ստուգեք դերերը։', empty: 'Լրացրեք գոնե մեկ դաշտ', edited: 'Ձեռքով խմբագրված փաստաթղթերը թողնվել են անփոփոխ։',
+    },
+  };
+  const ROLE_T = {
+    en: { 'Заёмщик': 'Borrower', 'Займодавец': 'Lender', 'Кредитор': 'Creditor', 'Арендатор': 'Tenant', 'Наниматель': 'Tenant', 'Арендодатель': 'Landlord', 'Наймодатель': 'Landlord', 'Покупатель': 'Buyer', 'Продавец': 'Seller', 'Одаряемый': 'Donee', 'Даритель': 'Donor', 'Заказчик': 'Customer', 'Исполнитель': 'Contractor', 'Подрядчик': 'Contractor', 'Принципал': 'Principal', 'Доверитель': 'Principal', 'Комитент': 'Consignor', 'Агент': 'Agent', 'Поверенный': 'Attorney', 'Комиссионер': 'Commission agent', 'Грузоотправитель': 'Shipper', 'Отправитель': 'Sender', 'Перевозчик': 'Carrier', 'Экспедитор': 'Forwarder', 'Поклажедатель': 'Bailor', 'Хранитель': 'Custodian', 'Поставщик': 'Supplier', 'Страхователь': 'Policyholder', 'Застрахованное лицо': 'Insured person', 'Страховщик': 'Insurer', 'Сторона 1': 'Party 1', 'Сторона 2': 'Party 2' },
+    hy: { 'Заёмщик': 'Վարկառու', 'Займодавец': 'Փոխատու', 'Кредитор': 'Վարկատու', 'Арендатор': 'Վարձակալ', 'Наниматель': 'Վարձակալ', 'Арендодатель': 'Վարձատու', 'Наймодатель': 'Վարձատու', 'Покупатель': 'Գնորդ', 'Продавец': 'Վաճառող', 'Одаряемый': 'Նվեր ստացող', 'Даритель': 'Նվիրատու', 'Заказчик': 'Պատվիրատու', 'Исполнитель': 'Կատարող', 'Подрядчик': 'Կապալառու', 'Принципал': 'Պրինցիպալ', 'Доверитель': 'Լիազորող', 'Комитент': 'Կոմիտենտ', 'Агент': 'Գործակալ', 'Поверенный': 'Հավատարմատար', 'Комиссионер': 'Կոմիսիոներ', 'Грузоотправитель': 'Բեռնառաքող', 'Отправитель': 'Ուղարկող', 'Перевозчик': 'Փոխադրող', 'Экспедитор': 'Առաքիչ', 'Поклажедатель': 'Ի պահ հանձնող', 'Хранитель': 'Պահառու', 'Поставщик': 'Մատակարար', 'Страхователь': 'Ապահովադիր', 'Застрахованное лицо': 'Ապահովագրված անձ', 'Страховщик': 'Ապահովագրող', 'Сторона 1': 'Կողմ 1', 'Сторона 2': 'Կողմ 2' },
+  };
+  const L = () => T[lang()] || T.ru;
+  const roleT = r => (ROLE_T[lang()] || {})[r] || r;
+  const ICO = {
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    bldg: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  };
+  const svg = (k, s) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+
+  // ── состояние ──
+  const textNow = () => { const t = Q('#docText'); return t ? t.value : ''; };
+  const keyNow = () => X.hash(textNow()) + '|' + G.ct();
+  let ex = null, exKey = '';
+  function extracted() { const k = keyNow(); if (k !== exKey) { exKey = k; try { ex = X.extract(textNow(), G.ct()); } catch (e) { ex = { contract: {}, parties: [] }; } } return ex; }
+  // сохранённое подтверждение действует только для того же договора и того же типа
+  function state() { const s = LS.get('mx_fill'); return s && s.key === keyNow() && s.F ? s : null; }
+  const B2B = ['bizrent', 'bizserv', 'bizwork', 'cargo', 'supply'];
+  function fieldList(ct, cc) {
+    const me = ['name', 'passport', 'address', 'phone', 'email', 'inn'];
+    if (B2B.includes(ct)) me.push('ogrn');
+    if (ct === 'loan') { me.push('bank'); if (cc !== 'am') me.push('city'); }
+    const cp = ['name', 'address', 'inn']; if (ct === 'gift') cp.splice(1, 0, 'passport');
+    return { me, cp };
+  }
+  // поля карточки: подтверждённые ранее → найденные в договоре → сохранённые контакты
+  function draft(swap) {
+    const st = state(), e = extracted();
+    const D = X.fieldsFrom(e, swap), src = {};
+    for (const s of ['me', 'cp']) for (const k of Object.keys(D[s])) if (D[s][k] && k !== 'role' && k !== 'city') src[s + '.' + k] = 'src';
+    if (D.c.no) src['c.no'] = 'src'; if (D.c.date) src['c.date'] = 'src';
+    const roles = X.roleNames(G.ct(), e); D.me.role = swap ? roles[1] : roles[0]; D.cp.role = swap ? roles[0] : roles[1];
+    const saved = LS.get('mx_fill_me') || {};
+    for (const k of ['phone', 'email', 'bank']) if (!D.me[k] && saved[k]) { D.me[k] = saved[k]; src['me.' + k] = 'saved'; }
+    D.doc.date = X.today();
+    if (st && !!st.swap === !!swap) return { D: JSON.parse(JSON.stringify(st.F)), src: st.src || src };
+    return { D, src };
+  }
+  const isOn = () => !!state();
+  const countFilled = F => ['me', 'cp', 'c'].reduce((n, s) => n + Object.entries(F[s] || {}).filter(([k, v]) => k !== 'role' && String(v || '').trim()).length, 0);
+
+  // ── применение к документам ──
+  const nativeText = (() => { const d = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent'); return n => (d && d.get ? d.get.call(n) : n.textContent); })();
+  let skippedEdited = 0;
+  function commitEditor() {
+    const pre = Q('#docContent'), docs = G.docs();
+    if (pre && pre._src === docs && docs[G.idx()]) { docs[G.idx()][1] = nativeText(pre); pre._src = null; }
+  }
+  // свежий текст генератора (или его перевод) — его можно заполнять; иначе пользователь правил документ вручную
+  const fresh = (x, base) => { const ru = x.__ru ? x.__ru[1] : null; if (ru == null) return true; if (base === ru) return true; try { return window.mxI18n && mxI18n.lang !== 'ru' && base === mxI18n.trWith(ru, mxI18n.lang); } catch (e) { return false; } };
+  function sync() {
+    const docs = G.docs(); if (!Array.isArray(docs) || !docs.length) return;
+    const st = state(); skippedEdited = 0;
+    docs.forEach(x => {
+      if (!Array.isArray(x) || typeof x[1] !== 'string') return;
+      const ours = x.__mxOut != null && x[1] === x.__mxOut, base = ours ? x.__mxPre : x[1];
+      if (x.__mxOut != null && !ours && !fresh(x, base)) { skippedEdited++; return; } // правки пользователя не трогаем
+      if (!st) { x[1] = base; x.__mxOut = x.__mxPre = null; return; }
+      const ru = x.__ru ? x.__ru[1] : base, out = X.fillText(ru, base, st.F);
+      x.__mxPre = base; x.__mxOut = out; x[1] = out;
+    });
+  }
+  function rerender() { try { commitEditor(); sync(); const pre = Q('#docContent'); if (pre) pre._src = null; if (G.docs().length) renderDocTab(G.idx()); } catch (e) {} }
+  if (typeof window.renderDocTab === 'function') {
+    const o = window.renderDocTab;
+    window.renderDocTab = function (i) { try { commitEditor(); sync(); } catch (e) {} const r = o.apply(this, arguments); try { card(); } catch (e) {} return r; };
+  }
+  // текст документа показываем как есть: он уже переведён генератором, а имена и адреса нельзя «переводить»
+  { const p = Q('#docContent'); if (p) p.setAttribute('data-noi18n', ''); }
+
+  // ── карточка на шаге документов ──
+  function card() {
+    const sec = Q('#secDocs'), tabs = Q('#docTabs'); if (!sec || !tabs) return;
+    let c = Q('#mxFill');
+    if (!c) { c = document.createElement('div'); c.id = 'mxFill'; c.setAttribute('data-noi18n', ''); tabs.parentNode.insertBefore(c, tabs); c.addEventListener('click', onCard); }
+    const l = L(), st = state(), e = extracted();
+    const docs = G.docs(); if (!docs.length) { c.hidden = true; return; } c.hidden = false;
+    let cls, ic, h, p, btns, chips = '';
+    if (st) {
+      cls = 'on'; ic = 'ok'; h = l.okH; p = l.okP(countFilled(st.F));
+      btns = `<button type="button" class="mf-b2" data-mf="open">${svg('pen', 15)}<span>${esc(l.edit)}</span></button><button type="button" class="mf-b3" data-mf="off">${esc(l.off)}</button>`;
+    } else {
+      const D = X.fieldsFrom(e, false), found = [D.me.name, D.cp.name, D.c.no && '№ ' + D.c.no, D.c.date].filter(Boolean);
+      if (found.length) { cls = 'found'; ic = 'spark'; h = l.foundH; p = l.foundP; chips = `<div class="mf-chips">${found.slice(0, 4).map(v => `<span>${esc(v)}</span>`).join('')}</div>`; btns = `<button type="button" class="mf-b1" data-mf="open">${esc(l.check)}</button>`; }
+      else { cls = 'none'; ic = 'doc'; h = l.noneH; p = l.noneP; btns = `<button type="button" class="mf-b1" data-mf="open">${esc(l.fill)}</button>`; }
+    }
+    const html = `<div class="mf-card ${cls}"><span class="mf-i">${svg(ic, 20)}</span><div class="mf-t"><small>${esc(l.kick)}</small><b>${esc(h)}</b><p>${esc(p)}</p>${chips}</div><div class="mf-a">${btns}</div></div>`;
+    if (c._h !== html) { c.innerHTML = html; c._h = html; }
+  }
+  function onCard(ev) {
+    const b = ev.target.closest('[data-mf]'); if (!b) return;
+    haptic();
+    if (b.dataset.mf === 'open') openDlg();
+    if (b.dataset.mf === 'off') { const st = LS.get('mx_fill'); if (st) { st.key = ''; LS.set('mx_fill', st); } rerender(); card(); say(L().removed); }
+  }
+
+  // ── окно проверки ──
+  let swap = false, cur = null;
+  function dlg() {
+    let d = Q('#tmaFill');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'tmaFill'; d.setAttribute('data-noi18n', ''); d.setAttribute('aria-labelledby', 'tflH'); document.body.appendChild(d);
+      d.addEventListener('click', onDlg); d.addEventListener('input', onInput); d.addEventListener('cancel', () => haptic());
+    }
+    return d;
+  }
+  function field(s, k, D, src) {
+    const l = L(), id = `${s}.${k}`, v = (D[s] || {})[k] || '', badge = src[id] ? `<em class="${src[id]}">${esc(src[id] === 'src' ? l.src : l.saved)}</em>` : '';
+    const lab = k === 'date' && s === 'doc' ? l.f.ddate : l.f[k], ph = k === 'date' && s === 'doc' ? l.ph.ddate : l.ph[k];
+    const mode = /date|inn|ogrn/.test(k) ? ' inputmode="numeric"' : k === 'phone' ? ' inputmode="tel" autocomplete="tel"' : k === 'email' ? ' inputmode="email" autocomplete="email"' : '';
+    const big = k === 'passport' || k === 'address' || k === 'bank' || k === 'name';
+    const ctl = big ? `<textarea rows="1" data-k="${id}" placeholder="${esc(ph)}" spellcheck="false">${esc(v)}</textarea>` : `<input type="text" data-k="${id}" value="${esc(v)}" placeholder="${esc(ph)}"${mode} spellcheck="false" autocapitalize="off">`;
+    return `<label class="mf-f${big ? ' w' : ''}"><span class="mf-l">${esc(lab)}${badge}</span>${ctl}<i class="mf-e" data-e="${id}"></i></label>`;
+  }
+  function openDlg() {
+    const st = state(); swap = st ? !!st.swap : false;
+    cur = draft(swap); render(); const d = dlg(); if (!d.open) d.showModal();
+    const b = d.querySelector('.mf-b'); if (b) b.scrollTop = 0; fit();
+  }
+  function render() {
+    const l = L(), d = dlg(), { D, src } = cur, e = extracted(), roles = X.roleNames(G.ct(), e), fl = fieldList(G.ct(), window.MX_CC);
+    const grp = (s, title, ico, keys) => `<section class="mf-g"><h3>${svg(ico, 16)}<span>${esc(title)}</span></h3><div class="mf-grid">${keys.map(k => field(s, k, D, src)).join('')}</div></section>`;
+    d.innerHTML = `<form class="mf" novalidate>
+      <header class="mf-h"><span class="mf-hi">${svg('spark', 22)}</span><div><h2 id="tflH">${esc(l.title)}</h2><small>${esc(l.sub)}</small></div>
+        <button type="button" class="mf-x" data-mf="close" aria-label="${esc(l.cancel)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div class="mf-b">
+        <div class="mf-side"><span>${esc(l.side)}</span><div class="mf-seg" role="radiogroup">${roles.map((r, i) => `<button type="button" role="radio" aria-checked="${(i === 1) === swap}" data-mf="side" data-v="${i}">${esc(roleT(r))}</button>`).join('')}</div></div>
+        ${e.guessed && !state() ? `<p class="mf-note">${esc(l.guess)}</p>` : ''}
+        ${grp('me', `${l.you} · ${roleT(D.me.role)}`, 'user', fl.me)}
+        ${grp('cp', `${l.other} · ${roleT(D.cp.role)}`, 'bldg', fl.cp)}
+        ${grp('c', l.contract, 'doc', ['no', 'date'])}
+        ${grp('doc', l.docs, 'cal', ['date'])}
+        <p class="mf-priv">${svg('lock', 14)}<span>${esc(l.priv)}</span></p>
+      </div>
+      <footer class="mf-ft"><button type="button" class="mf-b3" data-mf="clear">${esc(l.clear)}</button><button type="submit" class="mf-ok" data-mf="save">${esc(l.save)}</button></footer>
+    </form>`;
+    d.querySelector('form').onsubmit = ev => { ev.preventDefault(); save(); };
+  }
+  // поле растёт по содержимому
+  function fit(t) { (t ? [t] : dlg().querySelectorAll('textarea')).forEach(a => { a.style.setProperty('height', 'auto', 'important'); a.style.setProperty('height', Math.min(160, a.scrollHeight + 2) + 'px', 'important'); }); }
+  function readForm() {
+    const d = dlg(), D = JSON.parse(JSON.stringify(cur.D));
+    d.querySelectorAll('[data-k]').forEach(n => { const [s, k] = n.dataset.k.split('.'); (D[s] = D[s] || {})[k] = n.value; });
+    return D;
+  }
+  function onInput(ev) {
+    const n = ev.target.closest('[data-k]'); if (!n) return;
+    if (n.tagName === 'TEXTAREA') fit(n);
+    const e = dlg().querySelector(`[data-e="${n.dataset.k}"]`); if (e && e.textContent) { e.textContent = ''; n.closest('.mf-f').classList.remove('bad'); }
+    const id = n.dataset.k; if (cur.src[id]) { delete cur.src[id]; const em = n.closest('.mf-f').querySelector('.mf-l em'); if (em) em.remove(); }
+  }
+  function onDlg(ev) {
+    const d = dlg();
+    if (ev.target === d) { d.close(); return; }
+    const b = ev.target.closest('[data-mf]'); if (!b) return;
+    const a = b.dataset.mf;
+    if (a === 'close') { haptic(); d.close(); }
+    if (a === 'side') { const v = b.dataset.v === '1'; if (v === swap) return; haptic(); const D = readForm(); swap = v;
+      // меняем стороны местами: имя, адрес, паспорт и ИНН переходят к другой роли, контакты остаются вашими
+      const t = D.me; D.me = Object.assign({}, D.me, { name: D.cp.name || '', address: D.cp.address || '', passport: D.cp.passport || '', inn: D.cp.inn || '', ogrn: D.cp.ogrn || '' }); D.cp = Object.assign({}, D.cp, { name: t.name || '', address: t.address || '', passport: t.passport || '', inn: t.inn || '', ogrn: t.ogrn || '' });
+      const r = D.me.role; D.me.role = D.cp.role; D.cp.role = r;
+      // телефон и e-mail из договора принадлежат стороне договора — переходят вместе с ней; вписанные вами остаются
+      const mv = {}; ['phone', 'email'].forEach(k => { mv[k] = cur.src['me.' + k] === 'src' || cur.src['cp.' + k] === 'src'; if (mv[k]) { const mine = t[k] || ''; D.me[k] = D.cp[k] || ''; D.cp[k] = mine; } });
+      const src = {}; Object.keys(cur.src).forEach(k => { const m = /^(me|cp)\.(name|address|passport|inn|ogrn|phone|email)$/.exec(k); const moves = m && (!/phone|email/.test(m[2]) || mv[m[2]]); src[moves ? (m[1] === 'me' ? 'cp' : 'me') + '.' + m[2] : k] = cur.src[k]; });
+      cur = { D, src }; const sc = d.querySelector('.mf-b').scrollTop; render(); d.querySelector('.mf-b').scrollTop = sc; fit(); }
+    if (a === 'clear') { haptic(); d.querySelectorAll('[data-k]').forEach(n => { if (n.dataset.k !== 'doc.date') { n.value = ''; } }); cur.src = {}; d.querySelectorAll('.mf-l em').forEach(x => x.remove()); d.querySelectorAll('.mf-f.bad').forEach(x => x.classList.remove('bad')); d.querySelectorAll('.mf-e').forEach(x => x.textContent = ''); fit(); }
+  }
+  function save() {
+    const l = L(), d = dlg(), D = readForm(); let first = null;
+    d.querySelectorAll('[data-k]').forEach(n => {
+      const code = X.check(n.dataset.k, n.value), e = d.querySelector(`[data-e="${n.dataset.k}"]`);
+      e.textContent = code ? l.err[code] : ''; n.closest('.mf-f').classList.toggle('bad', !!code); if (code && !first) first = n;
+    });
+    if (first) { haptic('bad'); first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); say(l.fix); return; }
+    for (const s of ['me', 'cp', 'c', 'doc']) for (const k of Object.keys(D[s] || {})) if (k !== 'role') D[s][k] = X.tidy(`${s}.${k}`, D[s][k]);
+    if (!countFilled(D)) { haptic('bad'); say(l.empty); return; }
+    // город для мирового судьи — из адреса, если не вписан
+    if (!D.me.city) { const m = /(?:г\.|город)\s*([А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?)/.exec(D.me.address || ''); if (m) D.me.city = m[1]; }
+    LS.set('mx_fill', { key: keyNow(), F: D, swap, src: cur.src, at: Date.now() });
+    const keep = {}; ['phone', 'email', 'bank'].forEach(k => { if (D.me[k]) keep[k] = D.me[k]; }); LS.set('mx_fill_me', keep);
+    d.close(); rerender(); card(); haptic('ok');
+    say(l.done(G.docs().length) + (skippedEdited ? ' · ' + l.edited : ''));
+  }
+
+  // язык сменился — карточка и окно на новом языке; документы перевёл генератор, подстановка повторяется в renderDocTab
+  document.addEventListener('mx:lang', () => { const c = Q('#mxFill'); if (c) c._h = ''; card(); const d = Q('#tmaFill'); if (d && d.open) { cur = { D: readForm(), src: cur.src }; render(); fit(); } });
+  // документы скрыты/сброшены — карточку прячем
+  { const sec = Q('#secDocs'); if (sec) new MutationObserver(() => { try { card(); } catch (e) {} }).observe(sec, { attributes: true, attributeFilter: ['class'] }); }
 })();
 </script>
 </body>
