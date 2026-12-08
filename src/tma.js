@@ -134,7 +134,7 @@
   }
   const notify = n => { H.ok(); const host = Q('#mxPush'); if (!host) return; const el = document.createElement('button'); el.type = 'button'; el.className = 'mx-push tnote-push'; el.setAttribute('data-noi18n', ''); el.innerHTML = `<small>MAISONAX</small><b>${E(n.title)}</b>${n.text ? `<p>${E(n.text)}</p>` : ''}`; el.onclick = () => { el.remove(); route(n.link); }; host.appendChild(el); setTimeout(() => el.remove(), 6000); };
   const live = () => { if (window.MXTMA && MXTMA.onLive) MXTMA.onLive(); pollUnread(); };
-  const track = (type, data) => api('POST', 'event', { type, data }).catch(() => {});
+  const track = (type, data) => { try { if (S.user && (type === 'audit' || type === 'docs')) S.user[type === 'audit' ? 'audits' : 'docs'] = (S.user[type === 'audit' ? 'audits' : 'docs'] || 0) + 1; } catch (e) {} return api('POST', 'event', { type, data }).catch(() => {}); };
 
   // ───────────────── связь с исходным приложением ─────────────────
   function bindAccount(u) {
@@ -204,7 +204,7 @@
       <label class="msw"><span>${svg('bell', 18)}Новости и уведомления от бота</span><input type="checkbox" id="mNews" ${u.botNews !== false ? 'checked' : ''}></label>
       <label class="msw"><span>${svg('text', 18)}Крупный шрифт</span><input type="checkbox" id="mBig" ${big ? 'checked' : ''}></label>
       ${st ? `<label class="msw"><span>${svg('headset', 18)}Я на смене — получаю новые обращения</span><input type="checkbox" id="mShift" ${u.onShift !== false ? 'checked' : ''}></label>
-      <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Пользователи')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
+      <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Клиенты')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
       <div class="msec">Разделы</div>
       ${mr('support', 'help', 'Поддержка', S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор')}
       ${mr('cases', 'case', 'Мои дела', 'Сроки ответа на претензию')}
@@ -530,7 +530,7 @@
       b.innerHTML = `<div class="tcard tprof"><div class="trow">${ava(u.first_name || TGU.first_name, photo, 'l')}<div class="grow"><h3 data-noi18n style="font-size:17px">${E(u.name || TGU.first_name)}</h3><div class="tmute" data-noi18n>${u.username ? '@' + E(u.username) + ' · ' : ''}ID ${E(u.id || TGU.id)}</div>${u.role && u.role !== 'user' ? `<span class="tpill gold mt-1">${u.role === 'admin' ? 'Администратор' : 'Поддержка'}</span>` : ''}</div></div>
         <div class="tstat"><div><b data-noi18n>${u.audits || 0}</b><span>аудитов</span></div><div><b data-noi18n>${u.docs || 0}</b><span>пакетов документов</span></div><div><b data-noi18n>${cases.length}</b><span>дел</span></div></div>
         <div class="tmute mt-2">Вход через Telegram — регистрация и пароль не нужны.</div></div>
-        <div class="tcard"><h3>Доступ</h3><div class="tbtns" style="justify-content:flex-start">${acc.join('') || '<span class="tmute">Бесплатный диагноз. Документы — по тарифу.</span>'}</div><button class="btn mt-3 w-full" data-pf="plans">Тарифы и оплата</button></div>
+        <div class="tcard"><h3>Доступ</h3><div class="tbtns" style="justify-content:flex-start">${acc.join('') || (S.mode === 'server' && S.staff ? '<span class="tpill gold">Доступ сотрудника — всё открыто</span>' : '<span class="tmute">Бесплатный диагноз. Документы — по тарифу.</span>')}</div><button class="btn mt-3 w-full" data-pf="plans">Тарифы и оплата</button></div>
         ${S.staff ? `<button class="mrow" type="button" data-pf="admin">${svg('shield', 18)}<span><b>Панель администратора</b><small>${u.role === 'admin' ? 'Статистика, обращения, пользователи, настройки' : 'Обращения пользователей'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="cases">${svg('case', 18)}<span><b>Мои дела</b><small>${cases.length ? 'Дел: ' + cases.length + ' · сроки ответа на претензию' : 'Сохраните дело после аудита'}</small></span>${svg('chev', 16)}</button>
         <button class="mrow" type="button" data-pf="support">${svg('headset', 18)}<span><b>Поддержка</b><small>${S.unread ? 'Новых ответов: ' + S.unread : 'Мира и живой оператор'}</small></span>${svg('chev', 16)}</button>
@@ -732,13 +732,12 @@
 
   // ───────────────── ГЛАВНЫЙ ЭКРАН, ШАГИ ПРОВЕРКИ, ЗНАКОМСТВО ─────────────────
   const main = Q('#mxMain');
-  const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер'; };
   const TILES = [['loan', 'card', 'Займ и МФО', 'Переплата, проценты, страховки'], ['rent', 'home', 'Аренда', 'Залог, расторжение, ремонт'], ['serv', 'tools', 'Услуги', 'Сроки, качество, возврат'], ['sale', 'gem', 'Купля-продажа', 'Авто, жильё, товары'], ['collect', 'bell', 'Коллекторы', 'Звонки, угрозы, 230-ФЗ'], ['all', 'check', 'Все 14 типов', 'Подряд, поставка, страхование…']];
   if (main) main.insertAdjacentHTML('afterbegin', `<div id="tmaVbar" hidden><button type="button" class="vb-back" aria-label="Назад">${svg('back', 20)}</button><div><h1 id="vbT"></h1><small id="vbS"></small></div><button type="button" class="vb-law" hidden></button></div>`);
   Q('#tmaVbar .vb-back') && (Q('#tmaVbar .vb-back').onclick = () => { H.tap(); viewBack(); });
   Q('#tmaVbar .vb-law') && (Q('#tmaVbar .vb-law').onclick = () => openMenu());
   if (main) main.insertAdjacentHTML('afterbegin', `<section id="tmaHome" aria-label="Главная">
-    <div class="hhead"><div><small id="hHello"></small><h1 id="hName" data-noi18n></h1></div><button type="button" class="hlaw" data-h="law" id="hLaw"></button></div>
+    <div class="hhead"><div><small id="hHello"></small><h1 id="hName"></h1></div><button type="button" class="hlaw" data-h="law" id="hLaw"></button></div>
     <button type="button" class="hcta" data-h="check"><span class="hcta-i">${svg('check', 26)}</span><span class="hcta-t"><b>Проверить договор</b><small>Бесплатно · около минуты · ссылки на закон</small></span><span class="hcta-a">${svg('chev', 20)}</span></button>
     <div class="hwhy">${[['shield', 'Найдёт незаконные условия', 'навязанные услуги, ставки выше лимита'], ['gem', 'Посчитает, сколько вернуть', 'переплата, неустойка, штраф 50%'], ['journal', 'Подготовит документы', 'претензия, жалобы, иск — за минуту']].map(x => `<div>${svg(x[0], 18)}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
     <div id="hCards"></div>
@@ -758,8 +757,9 @@
   }
   function home() {
     const u = S.user || {}, hello = Q('#hHello'); if (!hello) return;
-    hello.textContent = tr(greet()) + ',';
-    Q('#hName').textContent = u.first_name || TGU.first_name || '';
+    // без личного приветствия: коротко о том, что даёт сервис
+    hello.textContent = tr('Юридический аудит договоров');
+    Q('#hName').textContent = tr('Узнайте, что не так в договоре');
     Q('#hLaw').innerHTML = (window.MX_CC === 'am' ? '🇦🇲 ' + E(tr('Право РА · ֏')) : '🇷🇺 ' + E(tr('Право РФ · ₽'))) + svg('chev', 14);
     const cards = [];
     try {
@@ -921,7 +921,7 @@
     const dz = Q('#dropZone'), fn = Q('#fileNameText'); if (dz && fn) dz.classList.toggle('s2file', /:\s*\S/.test(fn.textContent));
     ['#modeContract', '#modeCollector', '#pasteBtn', '#demoBtn', '#clearBtn'].forEach(q => { const b = Q(q); if (!b) return;
       for (const n of [...b.childNodes]) if (n.nodeType === 3 && n.textContent.trim()) { const h = document.createElement('span'); h.className = 's2gone'; b.insertBefore(h, n); h.appendChild(n); } });
-    { const D0 = S2T[(window.mxI18n && mxI18n.lang) || 'ru'] || S2T.ru, si = Q('#mfoSearchInput'), ph = am && D0 === S2T.ru ? 'ИНН РА или название' : D0.ph; if (si && si.placeholder !== ph) si.placeholder = ph; }
+    { const D0 = S2T[(window.mxI18n && mxI18n.lang) || 'ru'] || S2T.ru, si = Q('#mfoSearchInput'), ph = D0.ph; if (si && si.placeholder !== ph) si.placeholder = ph; }
     if (key === s2.lang) return; s2.lang = key;
     document.querySelectorAll('[data-s2]').forEach(e => { e.textContent = D[e.dataset.s2] || ''; });
     const mk = Q('#modeContract'), mc = Q('#modeCollector');
@@ -931,6 +931,23 @@
     for (const q in lab) { const b = Q(q); if (b) b.dataset.t = lab[q]; }
   }
   step2(); setInterval(() => { if (S.view === 'check' && !document.hidden) step2(); }, 700);
+
+  // право договора и выбранное право не совпадают (рубли и ГК РФ при праве РА, драмы при праве РФ) — подсказка с переключением в один тап
+  const NB = '(?<![А-Яа-яЁёA-Za-z])', NA = '(?![А-Яа-яЁёA-Za-z])'; // границы слова и для кириллицы (\b в JS — только латиница)
+  const LAWX = { ru: new RegExp(`(${NB}руб(\\.|л[ейяьюи]|${NA})|₽|${NB}ГК РФ${NA}|Российской Федерации|${NB}РФ${NA}|${NB}ИНН\\s*\\d{10,12}${NA}|${NB}г\\.\\s?(Москва|Санкт-Петербург))`, 'i'),
+    am: new RegExp(`(${NB}драм|֏|${NB}AMD${NA}|${NB}ГК РА${NA}|Республики Армения|${NB}РА${NA}|Ереван|ՀՀ|դրամ)`, 'i') };
+  function lawHint() {
+    const ta = Q('#docText'), box = Q('#s2Comp'); if (!ta || !box) return;
+    let h = Q('#s2Law'); const t = ta.value || '', cc = window.MX_CC === 'am' ? 'am' : 'ru', other = cc === 'am' ? 'ru' : 'am';
+    const want = t.length > 40 && LAWX[other].test(t) && !LAWX[cc].test(t) ? other : '';
+    if (!want) { if (h) h.hidden = true; return; }
+    if (!h) { h = document.createElement('div'); h.id = 's2Law'; box.parentNode.insertBefore(h, box); h.addEventListener('click', e => { const b = e.target.closest('[data-law]'); if (!b) return; H.sel(); const x = Q(`#ccSw [data-cc="${b.dataset.law}"]`); if (x) x.click(); h.hidden = true; say(b.dataset.law === 'ru' ? 'Выбрано право России' : 'Выбрано право Армении'); }); }
+    if (h.dataset.w !== want || h.hidden) {
+      h.dataset.w = want; h.hidden = false;
+      h.innerHTML = `<span>${svg('shield', 16)}</span><p>${E(tr(want === 'ru' ? 'Похоже, договор по праву России (рубли, ГК РФ), а выбрано право Армении.' : 'Похоже, договор по праву Армении (драмы, ГК РА), а выбрано право России.'))}</p><button type="button" data-law="${want}">${E(tr(want === 'ru' ? 'Право РФ' : 'Право РА'))}</button>`;
+    }
+  }
+  setInterval(() => { if (S.view === 'check' && S.step === 'text' && !document.hidden) lawHint(); }, 900);
 
   // после оплаты документы формируются сами — клиенту не нужно искать кнопку ещё раз
   try {
@@ -954,6 +971,7 @@
     setTimeout(() => { try { if (same && ctype === c.dataset.ct && S.step === 'type') setStep('text'); } catch (er) {} }, 350);
   });
   try { document.querySelectorAll('#secTypes .ct-gh').forEach(h => { if (/текущий модуль/i.test(h.textContent)) h.textContent = 'Финансы'; }); } catch (e) {}
+  try { document.querySelectorAll('#secTypes div.uppercase').forEach(d => { if (/^\s*Выберите тип договора\s*$/i.test(d.textContent)) d.style.display = 'none'; }); } catch (e) {} // дублирует шапку «Шаг 1 из 4 · выберите тип»
 
   // удаление данных с устройства (из профиля и из политики конфиденциальности)
   async function wipeData() {
@@ -1068,12 +1086,15 @@
     const origShow = HTMLDialogElement.prototype.showModal;
     HTMLDialogElement.prototype.showModal = function () {
       origShow.call(this);
+      if (this.id === 'planDlg' && stars()) {
+        this.querySelectorAll('[data-tier]').forEach(b => { const pr = b.parentElement && b.parentElement.querySelector('.pr'); const n = S.settings.stars[b.dataset.tier]; if (pr && n) { pr.setAttribute('data-noi18n', ''); pr.innerHTML = `${n} ⭐${b.dataset.tier === 'biz' ? ' <small>/ 30 дней</small>' : ''}`; } });
+      }
       if (this.id === 'payDlg') {
         const on = stars(), card = ['#pyNum', '#pyExp', '#pyCvc'].map(s => Q(s) && Q(s).closest('label'));
         card.forEach(l => l && (l.style.display = on ? 'none' : ''));
         const g = Q('#pyExp') && Q('#pyExp').closest('.grid'); if (g) g.style.display = on ? 'none' : '';
         const note = Q('#payForm p.text-\\[10px\\]');
-        if (on && payJob) { go.textContent = tr('Оплатить {0} ⭐ Telegram Stars').replace('{0}', S.settings.stars[payJob.tier]); if (note) note.textContent = tr('Оплата проходит в Telegram. Доступ откроется сразу после платежа.'); }
+        if (on && payJob) { const sv = Q('#paySumV'); if (sv) sv.textContent = S.settings.stars[payJob.tier] + ' ⭐'; go.textContent = tr('Оплатить {0} ⭐ Telegram Stars').replace('{0}', S.settings.stars[payJob.tier]); if (note) note.textContent = tr('Оплата проходит в Telegram. Доступ откроется сразу после платежа.'); }
         else if (note) note.textContent = tr('Демо-оплата: данные карты не нужны и никуда не передаются, деньги не списываются.');
       }
     };
