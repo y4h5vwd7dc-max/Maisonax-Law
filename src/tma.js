@@ -209,9 +209,6 @@
       <label class="msw"><span>${svg('text', 18)}Крупный шрифт</span><input type="checkbox" id="mBig" ${big ? 'checked' : ''}></label>
       ${st ? `<label class="msw"><span>${svg('headset', 18)}Я на смене — получаю новые обращения</span><input type="checkbox" id="mShift" ${u.onShift !== false ? 'checked' : ''}></label>
       <div class="msec">Команда</div><div class="mgrid">${mt('a:tickets', 'headset', 'Обращения', S.waiting ? String(S.waiting) : '')}${mt('a:dash', 'chart', 'Статистика')}${mt('a:users', 'users', 'Клиенты')}${mt('a:team', 'shield', 'Команда')}${adm ? mt('a:cast', 'mega', 'Рассылка') + mt('a:pay', 'card', 'Платежи') + mt('a:log', 'journal', 'Журнал') + mt('a:set', 'gear', 'Настройки') : ''}</div>` : ''}
-      <div class="msec">Разделы</div>
-      ${mr('plans', 'gem', 'Тарифы и оплата', 'Базовый, PRO / Суд, Бизнес')}
-      ${S.health && S.health.botName ? mr('invite', 'users', 'Пригласить друга', u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой') : ''}
       ${mr('privacy', 'shield', 'Конфиденциальность', 'Как обрабатываются данные')}
       ${S.mode === 'local' ? '<p class="mdemo">Демо-просмотр вне Telegram: данные хранятся на этом устройстве, вы видите приложение как администратор.</p>' : ''}`;
     M.hidden = false; syncTG();
@@ -332,8 +329,7 @@
         <div class="tcard tcta"><div class="trow"><span class="tav l">${svg('headset', 24)}</span><div class="grow"><h3>Живой оператор</h3><div class="tmute">${j.open ? 'Подключится в течение нескольких минут' : 'Сейчас нерабочее время — ответим в рабочие часы'}</div></div></div>
           <button class="btn w-full mt-3" data-s="call">${svg('headset', 18)} ${open ? 'Открыть диалог' : 'Позвать оператора'}</button></div>
         <button class="titem" data-s="ai"><span class="tav">${svg('ai', 18)}</span><span class="grow"><b>ИИ-юрист — ответит сразу</b><span class="tmute">Консультации, документы, разбор договора · 24/7</span></span>${svg('chev', 18)}</button>
-        ${rest.length ? `<div class="msec" style="margin-top:1.1rem">История обращений</div><div class="tlist">${rest.map(t => `<button class="titem" data-tk="${t.id}"><span class="grow"><b data-noi18n>${E(t.subject)}</b><span class="tmute">#T${t.id} · ${E(t.catName)} · ${ago(t.updatedAt)}</span></span>${t.rating ? `<span class="tpill gold" data-noi18n>${'★'.repeat(t.rating)}</span>` : `<span class="tpill closed">${ST_N.closed}</span>`}</button>`).join('')}</div>` : ''}
-        <div class="msec" style="margin-top:1.1rem">Частые вопросы</div><div class="tchips faq">${['Это заменяет юриста?', 'Сколько это стоит?', 'Где хранятся мои данные?', 'Как отправить претензию?'].map(q => `<button type="button" data-s="faq"><span>${q}</span></button>`).join('')}</div>`;
+        ${rest.length ? `<div class="msec" style="margin-top:1.1rem">История обращений</div><div class="tlist">${rest.map(t => `<button class="titem" data-tk="${t.id}"><span class="grow"><b data-noi18n>${E(t.subject)}</b><span class="tmute">#T${t.id} · ${E(t.catName)} · ${ago(t.updatedAt)}</span></span>${t.rating ? `<span class="tpill gold" data-noi18n>${'★'.repeat(t.rating)}</span>` : `<span class="tpill closed">${ST_N.closed}</span>`}</button>`).join('')}</div>` : ''}`;
       b.onclick = e => {
         const s = e.target.closest('[data-s]'), t = e.target.closest('[data-tk]'); if (!s && !t) return; H.tap();
         if (s && s.dataset.s === 'ai') { if (window.MXAI) MXAI.open('consult'); else { ST.ai = []; showSheet('ai'); } }
@@ -548,7 +544,6 @@
         ${S.staff ? `<button class="mrow" type="button" data-pf="admin">${svg('shield', 18)}<span><b>Панель администратора</b><small>${u.role === 'admin' ? 'Статистика, обращения, пользователи, настройки' : 'Обращения пользователей'}</small></span>${svg('chev', 16)}</button>` : ''}
         <button class="mrow" type="button" data-pf="cases">${svg('case', 18)}<span><b>Мои дела</b><small>${cases.length ? 'Дел: ' + cases.length + ' · сроки ответа на претензию' : 'Сохраните дело после аудита'}</small></span>${svg('chev', 16)}</button>
         ${S.health && S.health.botName ? `<button class="mrow" type="button" data-pf="invite">${svg('users', 18)}<span><b>Пригласить друга</b><small>${u.invited ? 'Приглашено: ' + u.invited : 'Поделитесь бесплатной проверкой'}</small></span>${svg('chev', 16)}</button>` : ''}
-        <button class="mrow" type="button" data-pf="menu">${svg('gear', 18)}<span><b>Настройки</b><small>Язык, страна, уведомления</small></span>${svg('chev', 16)}</button>
         <button class="mrow" type="button" data-pf="wipe">${svg('trash', 18)}<span><b class="tdanger" style="border:0">Удалить мои данные на устройстве</b><small>Черновик, дела, настройки</small></span></button>
         <p class="tmute" style="text-align:center;margin-top:1rem">MAISONAX — справочный сервис, не заменяет юриста.</p>`;
       b.onclick = async e => {
@@ -756,7 +751,6 @@
     <div id="hCards"></div>
     <div class="msec">Частые проверки</div>
     <div class="hgrid">${TILES.map(t => `<button type="button" class="htile" data-hct="${t[0]}">${svg(t[1], 20)}<b>${t[2]}</b></button>`).join('')}</div>
-    <div class="hshort">${[['pricing', 'gem', 'Тарифы'], ['faq', 'help', 'Вопросы'], ['cases', 'case', 'Мои дела'], ['about', 'journal', 'О сервисе']].map(x => `<button type="button" data-h="v:${x[0]}"><span>${svg(x[1], 22)}</span><small>${x[2]}</small></button>`).join('')}</div>
     <p class="hfoot">${svg('shield', 14)}<span>Текст договора не покидает устройство · выводы со ссылками на закон</span></p>
   </section>`);
   // выбор типа договора с главного экрана — через исходные карточки

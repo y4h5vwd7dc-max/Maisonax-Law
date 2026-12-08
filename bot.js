@@ -4,7 +4,78 @@
    /queue (очередь), /stats (сводка), /shift (смена), /leave (выйти из режима ответа). */
 'use strict';
 module.exports = function createBot(o) {
-  const { core, tg, save, WEBAPP_URL } = o;
+  const { core, save, WEBAPP_URL } = o;
+  const tgRaw = o.tg;
+
+  /* ───────── фирменные эмодзи: набор t.me/addemoji/TgAndroidIcons ─────────
+     Обычные эмодзи в текстах и кнопках бота заменяются значками из набора (по полю emoji каждого значка).
+     Telegram показывает их, если у владельца бота есть Telegram Premium (Bot API 9.4); иначе остаются обычные эмодзи. */
+  const EMO_SET = o.EMOJI_SET || process.env.EMOJI_SET || 'TgAndroidIcons';
+  const EMO_ON = (process.env.CUSTOM_EMOJI || 'on') !== 'off';
+  const emoS = () => { const D = db(); D.bot = D.bot || {}; return (D.bot.emo = D.bot.emo || {}); };
+  const cps = e => Array.from(String(e).replace(/\uFE0F/g, ''));
+  let emoRe = null, emoKey = '';
+  async function emoLoad(force) {
+    const E = emoS();
+    if (!force && E.at && Date.now() - E.at < 7 * 864e5) return E;
+    const r = await tgRaw('getStickerSet', { name: EMO_SET }).catch(() => null);
+    E.at = Date.now();
+    if (r && r.ok) { const map = {}; for (const st of (r.result && r.result.stickers) || []) { const k = st.emoji && cps(st.emoji).join(''); if (k && st.custom_emoji_id && !map[k]) map[k] = st.custom_emoji_id; } E.map = map; E.title = r.result.title; E.err = ''; }
+    else E.err = (r && r.description) || 'нет ответа';
+    save(); return E;
+  }
+  function emoReady() {
+    if (!EMO_ON) return null; const E = emoS(); if (!E.map || !Object.keys(E.map).length) return null;
+    if (E.off && Date.now() - E.off < 864e5) return null; // Telegram отказал — сутки шлём обычные эмодзи, потом пробуем снова
+    const key = Object.keys(E.map).join('|'); if (key !== emoKey) {
+      emoKey = key; const keys = Object.keys(E.map).sort((a, b) => b.length - a.length);
+      emoRe = new RegExp(keys.map(k => Array.from(k).map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\uFE0F?') + '\uFE0F?').join('|'), 'gu');
+    }
+    return E.map;
+  }
+  const emoId = (map, e) => map[cps(e).join('')];
+  // HTML: эмодзи вне тегов и не внутри <code>/<pre>/<a> → <tg-emoji>
+  function emoHtml(html, map) {
+    let skip = 0;
+    return String(html).split(/(<[^>]+>)/).map(part => {
+      if (/^</.test(part)) { if (/^<(code|pre|a)\b/i.test(part)) skip++; else if (/^<\/(code|pre|a)>/i.test(part) && skip) skip--; return part; }
+      return skip ? part : part.replace(emoRe, e => { const id = emoId(map, e); return id ? `<tg-emoji emoji-id="${id}">${e}</tg-emoji>` : e; });
+    }).join('');
+  }
+  // RichText: строка → массив строк и значков
+  function emoRT(v, map) {
+    if (typeof v === 'string') { const out = []; let last = 0; v.replace(emoRe, (e, i) => { const id = emoId(map, e); if (!id) return e; if (i > last) out.push(v.slice(last, i)); out.push({ type: 'custom_emoji', custom_emoji_id: id, alternative_text: e }); last = i + e.length; return e; }); if (!out.length) return v; if (last < v.length) out.push(v.slice(last)); return out; }
+    if (Array.isArray(v)) return [].concat(...v.map(x => { const y = emoRT(x, map); return Array.isArray(y) && typeof x === 'string' ? y : [y]; }));
+    if (v && typeof v === 'object' && v.type !== 'code' && v.type !== 'pre' && v.type !== 'custom_emoji' && 'text' in v) return Object.assign({}, v, { text: emoRT(v.text, map) });
+    return v;
+  }
+  function emoBlocks(x, map) {
+    if (Array.isArray(x)) return x.map(y => emoBlocks(y, map));
+    if (!x || typeof x !== 'object') return x;
+    const o2 = {}; for (const k of Object.keys(x)) o2[k] = k === 'text' ? emoRT(x[k], map) : emoBlocks(x[k], map); return o2;
+  }
+  // кнопки клавиатур: значок из набора вместо эмодзи в начале подписи
+  function emoKb(m, map) {
+    const fix = b => { if (!b || typeof b.text !== 'string' || b.icon_custom_emoji_id) return b; emoRe.lastIndex = 0; const mm = emoRe.exec(b.text); emoRe.lastIndex = 0; if (!mm || mm.index !== 0) return b; const id = emoId(map, mm[0]); if (!id) return b; const t = b.text.slice(mm[0].length).trim(); return t ? Object.assign({}, b, { text: t, icon_custom_emoji_id: id }) : b; };
+    if (m && m.inline_keyboard) return Object.assign({}, m, { inline_keyboard: m.inline_keyboard.map(r => r.map(fix)) });
+    if (m && m.keyboard) return Object.assign({}, m, { keyboard: m.keyboard.map(r => r.map(b => typeof b === 'string' ? b : fix(b))) });
+    return m;
+  }
+  const EMO_METHODS = { sendMessage: 1, editMessageText: 1, sendRichMessage: 1, sendPhoto: 1, sendDocument: 1, editMessageReplyMarkup: 1, editMessageCaption: 1 };
+  async function tg(method, body) {
+    const map = EMO_METHODS[method] && body ? emoReady() : null;
+    if (!map) return tgRaw(method, body);
+    const b2 = Object.assign({}, body);
+    if (typeof b2.text === 'string' && b2.parse_mode === 'HTML') b2.text = emoHtml(b2.text, map);
+    if (typeof b2.caption === 'string' && b2.parse_mode === 'HTML') b2.caption = emoHtml(b2.caption, map);
+    if (b2.rich_message) b2.rich_message = emoBlocks(b2.rich_message, map);
+    if (b2.reply_markup) b2.reply_markup = emoKb(b2.reply_markup, map);
+    const r = await tgRaw(method, b2);
+    if (r && r.ok) return r;
+    const plain = await tgRaw(method, body); // без значков
+    if (plain && plain.ok) { const E = emoS(); E.off = Date.now(); E.offWhy = String((r && r.description) || '').slice(0, 160); save(); console.warn('[emoji] Telegram не принял значки набора:', E.offWhy); }
+    return plain;
+  }
   const db = () => o.db();
   const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const quote = s => `<blockquote>${esc(String(s).slice(0, 700))}</blockquote>`;
@@ -487,6 +558,7 @@ module.exports = function createBot(o) {
   const rl = new Map();
   const tooFast = id => { const n = Date.now(), a = (rl.get(id) || []).filter(x => n - x < 10000); a.push(n); rl.set(id, a); return a.length > 8; };
   async function onUpdate(up) {
+    if (EMO_ON) { const E = emoS(); if (!E.at || Date.now() - E.at > 7 * 864e5) await emoLoad().catch(() => {}); }
     const D = db();
     if (up.pre_checkout_query) return o.onPreCheckout(up.pre_checkout_query);
     if (up.callback_query) return onCallback(up.callback_query);
@@ -516,6 +588,11 @@ module.exports = function createBot(o) {
     if (cmd === '/check') return send(u.id, tx(l, 'check_go'), kb([[app(tx(l, 'b_check'), 'check', 'success')]]));
     if (cmd === '/invite') return sendInvite(u, l);
     if (staff) {
+      if (cmd === '/emoji') {
+        const E = await emoLoad(/обнов|refresh/i.test(text) || !emoS().map).catch(() => emoS()); const keys = Object.keys(E.map || {});
+        const st = !EMO_ON ? 'выключены (CUSTOM_EMOJI=off)' : E.err ? 'набор не загрузился: ' + esc(E.err) : E.off && Date.now() - E.off < 864e5 ? 'Telegram пока не принимает значки (нужен Telegram Premium у владельца бота). Повторная попытка через сутки.' : 'включены';
+        return send(u.id, `🎨 <b>Фирменные эмодзи</b>\nНабор: <b>${esc(E.title || EMO_SET)}</b> · значков: <b>${keys.length}</b>\nСтатус: ${st}${keys.length ? '\n\nЗаменяются эмодзи: ' + keys.slice(0, 80).join(' ') : ''}\n\n<i>Обновить набор: /emoji обновить</i>`);
+      }
       if (cmd === '/stats' || cmd === '/admin') return sendStats(u);
       if (cmd === '/queue') return sendQueue(u);
       if (cmd === '/richtest') { const t0 = D.tickets[D.tickets.length - 1]; if (!t0) return send(u.id, 'Нет обращений для примера.'); const r = await tg('sendRichMessage', { chat_id: u.id, rich_message: { blocks: cardBlocks(t0).concat(kbBlocks(cardKb(t0, u)) || []) } }); return legacySend(u.id, r.ok ? '✅ Rich Messages работают: карточка выше отправлена как rich-сообщение.' : '⚠️ Telegram не принял rich-сообщение: ' + esc(r.description || '?') + '\nБот продолжит работать в обычном HTML-режиме.'); }
@@ -658,8 +735,9 @@ module.exports = function createBot(o) {
             for (const id of f.ids) { const bu = U(id), bl = LG(bu); if (!bu || bu.blocked || bu.botNews === false) continue; const r = await send(id, tx(bl, 'news', { title: esc(b.title || tx(bl, 'news_t')), text: esc(b.text) }), kb([b.button ? [app(tx(bl, 'b_open'), '', 'primary')] : [], [cb(tx(bl, 'unsub'), 'news:off')]])); if (r && r.ok) okN++; await new Promise(x => setTimeout(x, 45)); }
             b.delivered = okN; b.doneAt = Date.now(); save();
   }
-  const STAFF_CMDS = [{ command: 'queue', description: 'Очередь обращений' }, { command: 'stats', description: 'Сводка' }, { command: 'shift', description: 'На смене / не на смене' }, { command: 'leave', description: 'Выйти из режима ответа' }, { command: 'help', description: 'Помощь' }];
+  const STAFF_CMDS = [{ command: 'queue', description: 'Очередь обращений' }, { command: 'emoji', description: 'Фирменные эмодзи' }, { command: 'stats', description: 'Сводка' }, { command: 'shift', description: 'На смене / не на смене' }, { command: 'leave', description: 'Выйти из режима ответа' }, { command: 'help', description: 'Помощь' }];
   async function setup(name) {
+    await emoLoad(true).catch(() => {});
     BOTNAME = name || '';
     if (!https) console.warn('[bot] WEBAPP_URL должен начинаться с https:// — иначе кнопки приложения не появятся');
     else await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'MAISONAX', web_app: { url: WEBAPP_URL } } });
@@ -673,5 +751,5 @@ module.exports = function createBot(o) {
   }
 
   const setName = n => { BOTNAME = n || ''; };
-  return { handleFx, onUpdate, setup, setName, runBroadcast, send, cardText, cardKb, cardBlocks, autoBlocks, T, tx };
+  return { emoLoad, emoStatus: () => emoS(), handleFx, onUpdate, setup, setName, runBroadcast, send, cardText, cardKb, cardBlocks, autoBlocks, T, tx };
 };
